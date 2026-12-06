@@ -194,7 +194,7 @@ Her dosya tek parça hâlinde çalışır: bir hata olursa hiçbir değişiklik 
    - **iPhone:** Safari'de **Paylaş** → **Ana Ekrana Ekle**.
 
    Sonra Haber Var ana ekrandaki simgesinden uygulama gibi açılır.
-10. **💤 Uzun süredir yazmayanlar:** Son 3 sayıda ne yazmış ne oy vermiş üyelere yeni sayı ve hatırlatma e-postaları (ve telefon bildirimleri) "Hayatta mısın, Can? Bir süredir yazmıyorsun…" diye gider. Kimlerin bu durumda olduğunu yönetici **Grup ayarları → Üyeler**'de "Son 3 sayıda yok" etiketiyle görür. Biri tekrar yazınca "Kim daha çok?" listesine hemen girer; etiket de yazdığı sayı yayımlanınca kendiliğinden kalkar.
+10. **💤 Uzun süredir yazmayanlar:** Son 3 sayıda ne yazmış ne oy vermiş üyelere yeni sayı e-postası (ve telefon bildirimi) "Hayatta mısın, Can? Son üç sayı sensiz çıktı." diye, hatırlatma "Hâlâ hayatta mısın? Bu sayı da sensiz çıkmak üzere." diye gider. Kimlerin bu durumda olduğunu yönetici **Grup ayarları → Üyeler**'de "Son 3 sayıda yok" etiketiyle görür. Biri tekrar yazınca "Kim daha çok?" listesine hemen girer; etiket de yazdığı sayı yayımlanınca kendiliğinden kalkar.
 11. **🔔 Bildirimler:** Gruplar sayfasındaki karttan **Bildirimleri aç**'a dokun ya da **Profil → Bildirim ayarları**'nda **Mobil bildirimler** anahtarını aç. Yeni sayıda, son gün hatırlatmasında, gazete çıkınca ve yanıtına yorum ya da tepki gelince telefona bildirim gelir (yorum yazdığın bir yere yeni yorum gelince de). Aynı yanıta gelen tepkiler tek bildirimde toplanır. **Deneme bildirimi gönder** ile hemen deneyebilirsin. Android'de ve bilgisayarda doğrudan tarayıcıda çalışır. iPhone'da ise Apple'ın kuralı gereği önce Haber Var'ı ana ekrana ekleyip oradan açmak gerekir (iOS 16.4 ve sonrası).
 
 ---

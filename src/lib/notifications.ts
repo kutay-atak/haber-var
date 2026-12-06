@@ -293,7 +293,7 @@ function pushMessage(kind: EmailKind, issue: IssueRow, locale: Locale, stats: Is
       title: groupName,
       body: active
         ? t(`${label} başladı. Son teslim: ${deadline}.`, `${label} has started. Deadline: ${deadline}.`)
-        : t(`Hayatta mısın? ${label} başladı, tek satır yeter.`, `Still alive? ${label} has started; one line is enough.`),
+        : t(`Hayatta mısın? Son üç sayı sensiz çıktı. ${label} başladı.`, `Still alive? The last three issues came out without you. ${label} has started.`),
     };
   }
   if (kind === "reminder") {
@@ -305,7 +305,7 @@ function pushMessage(kind: EmailKind, issue: IssueRow, locale: Locale, stats: Is
         ? t(`${label} için son ${left}. Yanıtların kayıtlı.`, `${left} left for ${label}. Your answers are saved.`)
         : active
           ? t(`${label} için son ${left}. Henüz yazmadın.`, `${left} left for ${label}. You haven't written yet.`)
-          : t(`Hayatta mısın? ${label} için son ${left}.`, `Still alive? ${left} left for ${label}.`),
+          : t(`Hâlâ hayatta mısın? Bu sayı da sensiz çıkmak üzere: son ${left}.`, `Still alive? This one is about to come out without you too: ${left} left.`),
     };
   }
   const summaryLine = stats ? ` ${statsSentence(stats, locale)}` : "";

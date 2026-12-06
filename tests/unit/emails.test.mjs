@@ -25,7 +25,8 @@ describe("new-issue email", () => {
     const email = issueOpenEmail({ ...ctx(), questions: ["Soru 1"], active: false });
     assert.equal(email.subject, "Kuzenler: hayatta mısın? 12. sayı başladı");
     assert.match(email.text, /Hayatta mısın, Can\?/);
-    assert.match(email.text, /son üç sayıda senden haber alamadık/);
+    assert.match(email.text, /Son üç sayı sensiz çıktı\./);
+    assert.doesNotMatch(email.text, /yeter|lütfen|bekliyor/i, "no pleading");
     assert.match(email.text, /Soru 1/);
     assert.match(email.html, /Hayatta mısın, Can\?/);
   });
@@ -60,6 +61,7 @@ describe("reminder email", () => {
     const email = reminder(false, false);
     assert.equal(email.subject, "Kuzenler: hayatta mısın? Son 1 gün");
     assert.match(email.text, /Hâlâ hayatta mısın, Can\?/);
-    assert.match(email.text, /Son üç sayıda yoktun/);
+    assert.match(email.text, /Bu sayı da sensiz çıkmak üzere\./);
+    assert.doesNotMatch(email.text, /yeter|lütfen|bekliyor/i, "no pleading");
   });
 });

@@ -119,14 +119,7 @@ export function issueOpenEmail(ctx: IssueEmailContext & { deadline: string; ques
           ? t(`Hayatta mısın, ${ctx.name}?`, `Still alive, ${ctx.name}?`)
           : t(`Yeni sayı başladı, ${ctx.name}`, `A new issue has started, ${ctx.name}`),
         paragraphs: [
-          ...(away
-            ? [
-                t(
-                  "Bir süredir yazmıyorsun; son üç sayıda senden haber alamadık. Tek satır ya da bir fotoğraf bile yeter.",
-                  "You haven't written in a while; we haven't heard from you in the last three issues. One line or a single photo is enough.",
-                ),
-              ]
-            : []),
+          ...(away ? [t("Son üç sayı sensiz çıktı.", "The last three issues came out without you.")] : []),
           t(`"${ctx.groupName}" grubunda ${ctx.issueLabel} için sorular hazır.`, `The questions for ${ctx.issueLabel} in "${ctx.groupName}" are ready.`),
           t(`Son teslim: ${ctx.deadline}.`, `Deadline: ${ctx.deadline}.`),
           t("Bu sayının soruları:", "This issue's questions:"),
@@ -160,14 +153,7 @@ export function reminderEmail(ctx: IssueEmailContext & { deadline: string; timeL
             ? t(`Hâlâ hayatta mısın, ${ctx.name}?`, `Still alive, ${ctx.name}?`)
             : t(`Henüz yazmadın, ${ctx.name}`, `You haven't written yet, ${ctx.name}`),
         paragraphs: [
-          ...(away
-            ? [
-                t(
-                  "Son üç sayıda yoktun, bu sayıda da henüz yazmadın. Grup senden haber bekliyor; tek satır yeter.",
-                  "You missed the last three issues and haven't written in this one yet. The group wants to hear from you; one line is enough.",
-                ),
-              ]
-            : []),
+          ...(away ? [t("Bu sayı da sensiz çıkmak üzere.", "This one is about to come out without you too.")] : []),
           t(
             `"${ctx.groupName}" grubunun gazetesi ${ctx.deadline} tarihinde yayımlanacak.`,
             `The "${ctx.groupName}" newspaper will be published on ${ctx.deadline}.`,

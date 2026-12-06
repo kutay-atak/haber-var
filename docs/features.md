@@ -119,7 +119,7 @@ Haber Var sends three kinds of notification, each at most once per person per is
 1. **"A new issue has started"**, with the questions and the deadline.
 2. **One reminder** in the last 48 hours, to every member (those who haven't taken part yet are told so).
 
-Members who missed the last three issues get a different tone in the first two: *"Still alive, Can? You haven't written in a while…"*, by email and on the phone. Admins see who that applies to in the member list (*Missed the last 3 issues*).
+Members who missed the last three issues get a different tone in the first two, by email and on the phone: *"Still alive, Can? The last three issues came out without you."* and, near the deadline, *"Still alive? This one is about to come out without you too."* Admins see who that applies to in the member list (*Missed the last 3 issues*).
 3. **"The newspaper is out!"**, with a short summary such as "4 friends took part: 15 answers, 6 photos, 1 voice note and 9 votes."
 
 An optional backup copies the whole database (weekly) and every photo, video and voice note (daily) to the owner's Google Drive (setup in [Instructions.md](../Instructions.md)). Anyone can turn emails off from their profile; phone notifications are switched on or off per device, independently of email. A daily scheduled job starts recurring issues, publishes issues whose deadline has passed and sends the reminders. Starting or publishing an issue notifies everyone right away.
