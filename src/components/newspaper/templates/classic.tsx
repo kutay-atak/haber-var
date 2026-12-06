@@ -52,7 +52,7 @@ export function ClassicTemplate({ data, sections, d, cover }: TemplateProps) {
 
   const entries = (s: NewsSection, { skipMediaId, rail = false }: { skipMediaId?: string; rail?: boolean } = {}) => (
     <div className="np-flow mt-6">
-      {s.entries.map((e, ei) => {
+      {s.entries.map((e) => {
         const entry = skipMediaId ? { ...e, media: e.media.filter((m) => m.id !== skipMediaId) } : e;
         return (
           <div key={e.id} className="mb-7 print:mb-5">
@@ -67,7 +67,7 @@ export function ClassicTemplate({ data, sections, d, cover }: TemplateProps) {
             <EntryText
               entry={entry}
               d={d}
-              dropCap={!rail && ei === 0}
+              dropCap={!rail}
               hyphenate={d.pageLayout === "mosaic"}
               className="mt-2"
               headingClassName="italic"
