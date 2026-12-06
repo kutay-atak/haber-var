@@ -6,6 +6,7 @@ import { formatDateTime, timeLeft } from "@/lib/format";
 import { isLocale, translator, type Locale } from "@/lib/i18n";
 import { issueLabel } from "@/lib/issues";
 import { sendPush, type PushMessage, type PushTarget } from "@/lib/push";
+import { activeMemberIdsOrAll } from "@/lib/activity";
 import { appUrl } from "@/lib/server-env";
 import { REACTIONS } from "@/lib/social";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -14,6 +15,7 @@ import type { ReactionKey } from "@/lib/types";
 // E-posta kuralları:
 //  • Sayı başlayınca herkese "yeni sayı" e-postası.
 //  • Son 48 saatte herkese tek bir hatırlatma; yazmış olana "henüz yazmadın" denmez.
+//  • Son 3 sayıda yazmamış olana yeni sayı ve hatırlatmada "hayatta mısın?" diye sorulur (lib/activity.ts).
 //  • Sayı yayımlanınca herkese "gazete yayında" e-postası.
 // Her e-posta email_log tablosuna yazılır; aynı e-posta asla iki kez gitmez.
 // Telefon bildirimleri aynı kurallarla, bildirimleri açmış cihazlara gider ve
@@ -127,6 +129,12 @@ async function processIssue(admin: SupabaseClient, issue: IssueRow, summary: Not
   const msLeft = new Date(issue.deadline_at).getTime() - Date.now();
   let questions: string[] | null = null;
   let writers: Set<string> | null = null;
+  // Son 3 sayıda yazmayanlara "hayatta mısın?" (null: okunamadı, herkes aktif sayılır).
+  let active: Set<string> | null | undefined;
+  const isActive = async (userId: string) => {
+    if (active === undefined) active = await activeMemberIdsOrAll(issue.group_id, admin);
+    return active?.has(userId) ?? true;
+  };
 
   for (const person of recipients) {
     if (!sent.has(`${person.user_id}:issue_open`)) {
@@ -141,6 +149,7 @@ async function processIssue(admin: SupabaseClient, issue: IssueRow, summary: Not
           name: person.display_name,
           deadline: formatDateTime(issue.deadline_at, person.locale),
           questions,
+          active: await isActive(person.user_id),
         }),
         summary,
       );
@@ -155,6 +164,7 @@ async function processIssue(admin: SupabaseClient, issue: IssueRow, summary: Not
           ...base(person),
           name: person.display_name,
           wrote: writers.has(person.user_id),
+          active: await isActive(person.user_id),
           deadline: formatDateTime(issue.deadline_at, person.locale),
           timeLeft:
             timeLeft(issue.deadline_at, Date.now(), person.locale) ?? translator(person.locale)("birkaç dakika", "a few minutes"),
@@ -219,6 +229,7 @@ async function processIssuePush(admin: SupabaseClient, issue: IssueRow, summary:
     const msLeft = new Date(issue.deadline_at).getTime() - Date.now();
     let writers: Set<string> | null = null;
     let stats: IssueStats | null | undefined;
+    let active: Set<string> | null | undefined;
 
     for (const person of people) {
       let kind: EmailKind | null = null;
@@ -234,7 +245,9 @@ async function processIssuePush(admin: SupabaseClient, issue: IssueRow, summary:
         kind = "reminder";
       }
       const wrote = writers?.has(person.user_id) ?? false;
-      if (kind) await deliverPush(admin, issue, person, kind, devices.get(person.user_id) ?? [], stats ?? null, summary, wrote);
+      if (kind && kind !== "published" && active === undefined) active = await activeMemberIdsOrAll(issue.group_id, admin);
+      const isActive = active?.has(person.user_id) ?? true;
+      if (kind) await deliverPush(admin, issue, person, kind, devices.get(person.user_id) ?? [], stats ?? null, summary, wrote, isActive);
     }
   } catch (error) {
     console.error("[bildirim]", issue.id, error);
@@ -251,6 +264,7 @@ async function deliverPush(
   stats: IssueStats | null,
   summary: NotificationSummary,
   wrote: boolean,
+  active: boolean,
 ) {
   const { data: claimed } = await admin
     .from("push_log")
@@ -258,7 +272,7 @@ async function deliverPush(
     .select("user_id");
   if (!claimed?.length) return;
 
-  const result = await sendPush(admin, devices, pushMessage(kind, issue, person.locale, stats, wrote));
+  const result = await sendPush(admin, devices, pushMessage(kind, issue, person.locale, stats, wrote, active));
   if (result.sent) {
     summary.pushed[kind] += 1;
   } else if (result.failed) {
@@ -267,7 +281,7 @@ async function deliverPush(
   }
 }
 
-function pushMessage(kind: EmailKind, issue: IssueRow, locale: Locale, stats: IssueStats | null, wrote: boolean): PushMessage {
+function pushMessage(kind: EmailKind, issue: IssueRow, locale: Locale, stats: IssueStats | null, wrote: boolean, active: boolean): PushMessage {
   const t = translator(locale);
   const groupName = issue.groups?.name ?? t("Grubun", "Your group");
   const label = issueLabel(issue, t);
@@ -277,7 +291,9 @@ function pushMessage(kind: EmailKind, issue: IssueRow, locale: Locale, stats: Is
     return {
       ...base,
       title: groupName,
-      body: t(`${label} başladı. Son teslim: ${deadline}.`, `${label} has started. Deadline: ${deadline}.`),
+      body: active
+        ? t(`${label} başladı. Son teslim: ${deadline}.`, `${label} has started. Deadline: ${deadline}.`)
+        : t(`Hayatta mısın? ${label} başladı, tek satır yeter.`, `Still alive? ${label} has started; one line is enough.`),
     };
   }
   if (kind === "reminder") {
@@ -287,7 +303,9 @@ function pushMessage(kind: EmailKind, issue: IssueRow, locale: Locale, stats: Is
       title: groupName,
       body: wrote
         ? t(`${label} için son ${left}. Yanıtların kayıtlı.`, `${left} left for ${label}. Your answers are saved.`)
-        : t(`${label} için son ${left}. Henüz yazmadın.`, `${left} left for ${label}. You haven't written yet.`),
+        : active
+          ? t(`${label} için son ${left}. Henüz yazmadın.`, `${left} left for ${label}. You haven't written yet.`)
+          : t(`Hayatta mısın? ${label} için son ${left}.`, `Still alive? ${left} left for ${label}.`),
     };
   }
   const summaryLine = stats ? ` ${statsSentence(stats, locale)}` : "";

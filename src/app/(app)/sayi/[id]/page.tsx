@@ -25,6 +25,7 @@ import { parseDesign } from "@/lib/design";
 import { requestTime } from "@/lib/format";
 import { effectiveStatus, issueLabel, templateFromSlug, TEMPLATES, templateText } from "@/lib/issues";
 import { runNotifications } from "@/lib/notifications";
+import { activeMemberIdsOrAll, whoCandidates } from "@/lib/activity";
 import { appUrl } from "@/lib/server-env";
 import { isUuid } from "@/lib/utils";
 import { translator } from "@/lib/i18n";
@@ -149,15 +150,17 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
   }
 
   // ── Açık: yanıt yazma ───────────────────────────────────────────────────
-  const [questions, mine, myVotes, writerIds, members] = await Promise.all([
+  const [questions, mine, myVotes, writerIds, members, active] = await Promise.all([
     getIssueQuestions(issue.id),
     getMyAnswers(issue.id, user.id),
     getMyVotes(issue.id, user.id),
     getParticipantIds(issue.id),
     getMembers(issue.group_id),
+    activeMemberIdsOrAll(issue.group_id),
   ]);
   const byQuestion = new Map(mine.map((a) => [a.questionId, a]));
   const writers = members.filter((m) => writerIds.includes(m.user_id));
+  const voteMembers = whoCandidates(members, active, writerIds, Object.values(myVotes).map((v) => v?.votedUserId));
   const issueUrl = `${appUrl()}/sayi/${issue.id}`;
 
   return (
@@ -222,7 +225,7 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
           media: byQuestion.get(q.id)?.media ?? [],
           vote: myVotes[q.id] ?? null,
         }))}
-        members={members.map((m) => ({
+        members={voteMembers.map((m) => ({
           id: m.user_id,
           name: m.profiles?.display_name ?? t("Arkadaş", "Friend"),
           avatarUrl: m.profiles?.avatar_url ?? null,

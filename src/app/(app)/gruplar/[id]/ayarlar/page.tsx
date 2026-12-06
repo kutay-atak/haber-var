@@ -12,6 +12,7 @@ import { Container } from "@/components/ui/container";
 import { requireUser } from "@/lib/auth";
 import { getActiveInviteToken, getGroupPageData, getSchedule } from "@/lib/data/groups";
 import { templateText } from "@/lib/issues";
+import { activeMemberIdsOrAll } from "@/lib/activity";
 import { appUrl } from "@/lib/server-env";
 import { isUuid } from "@/lib/utils";
 import { getLocale, getT } from "@/lib/i18n-server";
@@ -29,7 +30,8 @@ export default async function GroupSettingsPage({ params }: PageProps<"/gruplar/
   const data = await getGroupPageData(id, user.id);
   if (!data) notFound();
   if (data.myRole !== "admin") redirect(`/gruplar/${id}`);
-  const [token, schedule] = await Promise.all([getActiveInviteToken(id), getSchedule(id)]);
+  const [token, schedule, active] = await Promise.all([getActiveInviteToken(id), getSchedule(id), activeMemberIdsOrAll(id)]);
+  const inactiveIds = active ? data.members.filter((m) => !active.has(m.user_id)).map((m) => m.user_id) : [];
   const locale = await getLocale();
   const t = translator(locale);
 
@@ -73,7 +75,7 @@ export default async function GroupSettingsPage({ params }: PageProps<"/gruplar/
 
       <Card className="space-y-3">
         <SectionTitle>{t("Üyeler", "Members")}</SectionTitle>
-        <MemberManager groupId={id} members={data.members} myId={user.id} />
+        <MemberManager groupId={id} members={data.members} myId={user.id} inactiveIds={inactiveIds} />
       </Card>
 
       <Card className="space-y-3 border-[#f3c9c2]">

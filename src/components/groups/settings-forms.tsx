@@ -30,7 +30,18 @@ export function GroupSettingsForm({ group }: { group: Group }) {
   );
 }
 
-export function MemberManager({ groupId, members, myId }: { groupId: string; members: Member[]; myId: string }) {
+export function MemberManager({
+  groupId,
+  members,
+  myId,
+  inactiveIds = [],
+}: {
+  groupId: string;
+  members: Member[];
+  myId: string;
+  /** Son 3 yayımlanmış sayıda ne yazan ne oy veren üyeler. */
+  inactiveIds?: string[];
+}) {
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   const t = useT();
@@ -69,6 +80,9 @@ export function MemberManager({ groupId, members, myId }: { groupId: string; mem
               </span>
               {m.role === "admin" ? <Badge tone="sky">{t("Yönetici", "Admin")}</Badge> : null}
               {m.role === "editor" ? <Badge tone="sage">{t("Editör", "Editor")}</Badge> : null}
+              {inactiveIds.includes(m.user_id) ? (
+                <Badge tone="neutral">{t("Son 3 sayıda yok", "Missed the last 3 issues")}</Badge>
+              ) : null}
               <div className="flex items-center gap-1">
                 <select
                   value={m.role}

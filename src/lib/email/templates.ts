@@ -104,15 +104,29 @@ const footer = (ctx: IssueEmailContext) =>
     `You're getting this email because you're a member of "${ctx.groupName}". You can change your notification settings here: ${ctx.profileUrl}`,
   );
 
-export function issueOpenEmail(ctx: IssueEmailContext & { deadline: string; questions: string[] }) {
+/** active: son 3 sayının birinde yazmış ya da oy vermiş (bkz. lib/activity.ts). Değilse "hayatta mısın?" diye sorar. */
+export function issueOpenEmail(ctx: IssueEmailContext & { deadline: string; questions: string[]; active?: boolean }) {
   const t = translator(ctx.locale);
+  const away = ctx.active === false;
   return {
-    subject: t(`${ctx.groupName}: ${ctx.issueLabel} başladı`, `${ctx.groupName}: ${ctx.issueLabel} has started`),
+    subject: away
+      ? t(`${ctx.groupName}: hayatta mısın? ${ctx.issueLabel} başladı`, `${ctx.groupName}: still alive? ${ctx.issueLabel} has started`)
+      : t(`${ctx.groupName}: ${ctx.issueLabel} başladı`, `${ctx.groupName}: ${ctx.issueLabel} has started`),
     ...renderEmail(
       {
         preheader: t(`Son teslim: ${ctx.deadline}.`, `Deadline: ${ctx.deadline}.`),
-        heading: t(`Yeni sayı başladı, ${ctx.name}`, `A new issue has started, ${ctx.name}`),
+        heading: away
+          ? t(`Hayatta mısın, ${ctx.name}?`, `Still alive, ${ctx.name}?`)
+          : t(`Yeni sayı başladı, ${ctx.name}`, `A new issue has started, ${ctx.name}`),
         paragraphs: [
+          ...(away
+            ? [
+                t(
+                  "Bir süredir yazmıyorsun; son üç sayıda senden haber alamadık. Tek satır ya da bir fotoğraf bile yeter.",
+                  "You haven't written in a while; we haven't heard from you in the last three issues. One line or a single photo is enough.",
+                ),
+              ]
+            : []),
           t(`"${ctx.groupName}" grubunda ${ctx.issueLabel} için sorular hazır.`, `The questions for ${ctx.issueLabel} in "${ctx.groupName}" are ready.`),
           t(`Son teslim: ${ctx.deadline}.`, `Deadline: ${ctx.deadline}.`),
           t("Bu sayının soruları:", "This issue's questions:"),
@@ -126,18 +140,34 @@ export function issueOpenEmail(ctx: IssueEmailContext & { deadline: string; ques
   };
 }
 
-/** Herkese gider; yazmış olana "henüz yazmadın" denmez. */
-export function reminderEmail(ctx: IssueEmailContext & { deadline: string; timeLeft: string; wrote: boolean }) {
+/**
+ * Herkese gider; yazmış olana "henüz yazmadın" denmez. Son 3 sayıda da yazmamış olana
+ * (active === false) "hayatta mısın?" diye sorulur.
+ */
+export function reminderEmail(ctx: IssueEmailContext & { deadline: string; timeLeft: string; wrote: boolean; active?: boolean }) {
   const t = translator(ctx.locale);
+  const away = !ctx.wrote && ctx.active === false;
   return {
-    subject: t(`${ctx.groupName}: son ${ctx.timeLeft}`, `${ctx.groupName}: ${ctx.timeLeft} left`),
+    subject: away
+      ? t(`${ctx.groupName}: hayatta mısın? Son ${ctx.timeLeft}`, `${ctx.groupName}: still alive? ${ctx.timeLeft} left`)
+      : t(`${ctx.groupName}: son ${ctx.timeLeft}`, `${ctx.groupName}: ${ctx.timeLeft} left`),
     ...renderEmail(
       {
         preheader: t(`Gazete ${ctx.deadline} tarihinde yayımlanacak.`, `The newspaper will be published on ${ctx.deadline}.`),
         heading: ctx.wrote
           ? t(`Son ${ctx.timeLeft}, ${ctx.name}`, `${ctx.timeLeft} left, ${ctx.name}`)
-          : t(`Henüz yazmadın, ${ctx.name}`, `You haven't written yet, ${ctx.name}`),
+          : away
+            ? t(`Hâlâ hayatta mısın, ${ctx.name}?`, `Still alive, ${ctx.name}?`)
+            : t(`Henüz yazmadın, ${ctx.name}`, `You haven't written yet, ${ctx.name}`),
         paragraphs: [
+          ...(away
+            ? [
+                t(
+                  "Son üç sayıda yoktun, bu sayıda da henüz yazmadın. Grup senden haber bekliyor; tek satır yeter.",
+                  "You missed the last three issues and haven't written in this one yet. The group wants to hear from you; one line is enough.",
+                ),
+              ]
+            : []),
           t(
             `"${ctx.groupName}" grubunun gazetesi ${ctx.deadline} tarihinde yayımlanacak.`,
             `The "${ctx.groupName}" newspaper will be published on ${ctx.deadline}.`,

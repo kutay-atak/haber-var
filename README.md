@@ -169,13 +169,14 @@ One scheduled request per day (`/api/cron`, 07:00 UTC) runs four idempotent stag
 flowchart LR
     A["1 · Schedules<br/>open recurring issues whose date has come<br/>(skips if another issue is still running)"]
     B["2 · Publication<br/>status open → published<br/>where deadline_at ≤ now"]
-    C["3 · Notifications<br/>new-issue · 48 h reminder · published<br/>email + push, exactly once per person per kind"]
+    C["3 · Notifications<br/>new-issue · 48 h reminder · published<br/>email + push, exactly once per person per kind<br/>'still alive?' tone for inactive members"]
     D["4 · Backup<br/>Mondays: full DB export<br/>daily: new media → Google Drive"]
     A --> B --> C --> D
 ```
 
 - Stages 1–3 also run immediately when an admin starts or publishes an issue, so members are not kept waiting for the next morning.
 - Exactly-once delivery comes from the `email_log` / `push_log` primary keys, not from in-memory state, so a failed or repeated run is safe.
+- **Active writers** (`src/lib/activity.ts`): a member is active if they answered or voted in at least one of the last three published issues; newcomers are active until three issues have started since they joined. The rule shapes who appears as a candidate in "most likely to…" votes and switches inactive members' new-issue and reminder messages to a "still alive?" tone. It is a pure function over the participation tables and is unit-tested.
 - Comment and reaction notifications are event-driven (sent after the write, outside the request path) and grouped per thread so a phone shows one notification per conversation.
 - The backup stage is time-boxed; media that does not fit in the window continues the next day. A table that fails to export is recorded in the dump's `_errors` without blocking the rest.
 

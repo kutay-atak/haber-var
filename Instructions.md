@@ -181,7 +181,7 @@ Her dosya tek parça hâlinde çalışır: bir hata olursa hiçbir değişiklik 
 3. **Yeni sayı hazırla** → editörlerin önerdiği sorular otomatik olarak eklenir. Kalanları havuzdan seç (🎲 "Rastgele 5 soru" da var) ya da kendin yaz. Her soru için tür seçebilirsin:
    - ✍️ **Yazılı:** metin, fotoğraf, video ve isteğe bağlı sesli notla yanıtlanır.
    - 📊 **Anket:** 2-6 seçenek, tek dokunuşla oy.
-   - 🏆 **Kim daha çok?:** herkes gruptan birine oy verir.
+   - 🏆 **Kim daha çok?:** herkes gruptan birine oy verir. Listede **aktif yazarlar** çıkar: son 3 yayımlanmış sayının en az birinde yanıt yazmış ya da oy vermiş olanlar, bir de bu sayıda yazan ya da oy veren herkes. Gruba yeni katılan, katıldıktan sonra 3 sayı başlayana kadar aktif sayılır.
 
    Son teslim tarihini ve gazete şablonunu belirle → **Sayıyı başlat**. Herkese e-posta gider.
 4. Herkes yazar ve oy verir. **Yanıtlar ve oylar süre dolana kadar gizli kalır**; sadece "kim katıldı" görünür. Yazmak yerine değil, yazının yanında **🎙️ Sesli not ekle** düğmesiyle 2 dakikaya kadar ses kaydı da eklenebilir.
@@ -194,7 +194,8 @@ Her dosya tek parça hâlinde çalışır: bir hata olursa hiçbir değişiklik 
    - **iPhone:** Safari'de **Paylaş** → **Ana Ekrana Ekle**.
 
    Sonra Haber Var ana ekrandaki simgesinden uygulama gibi açılır.
-10. **🔔 Bildirimler:** Gruplar sayfasındaki karttan **Bildirimleri aç**'a dokun ya da **Profil → Bildirim ayarları**'nda **Mobil bildirimler** anahtarını aç. Yeni sayıda, son gün hatırlatmasında, gazete çıkınca ve yanıtına yorum ya da tepki gelince telefona bildirim gelir (yorum yazdığın bir yere yeni yorum gelince de). Aynı yanıta gelen tepkiler tek bildirimde toplanır. **Deneme bildirimi gönder** ile hemen deneyebilirsin. Android'de ve bilgisayarda doğrudan tarayıcıda çalışır. iPhone'da ise Apple'ın kuralı gereği önce Haber Var'ı ana ekrana ekleyip oradan açmak gerekir (iOS 16.4 ve sonrası).
+10. **💤 Uzun süredir yazmayanlar:** Son 3 sayıda ne yazmış ne oy vermiş üyelere yeni sayı ve hatırlatma e-postaları (ve telefon bildirimleri) "Hayatta mısın, Can? Bir süredir yazmıyorsun…" diye gider. Kimlerin bu durumda olduğunu yönetici **Grup ayarları → Üyeler**'de "Son 3 sayıda yok" etiketiyle görür. Biri tekrar yazınca "Kim daha çok?" listesine hemen girer; etiket de yazdığı sayı yayımlanınca kendiliğinden kalkar.
+11. **🔔 Bildirimler:** Gruplar sayfasındaki karttan **Bildirimleri aç**'a dokun ya da **Profil → Bildirim ayarları**'nda **Mobil bildirimler** anahtarını aç. Yeni sayıda, son gün hatırlatmasında, gazete çıkınca ve yanıtına yorum ya da tepki gelince telefona bildirim gelir (yorum yazdığın bir yere yeni yorum gelince de). Aynı yanıta gelen tepkiler tek bildirimde toplanır. **Deneme bildirimi gönder** ile hemen deneyebilirsin. Android'de ve bilgisayarda doğrudan tarayıcıda çalışır. iPhone'da ise Apple'ın kuralı gereği önce Haber Var'ı ana ekrana ekleyip oradan açmak gerekir (iOS 16.4 ve sonrası).
 
 ---
 

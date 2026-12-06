@@ -184,8 +184,8 @@ export function VoteCard({
       <p className="mt-3 rounded-2xl bg-sand/60 px-4 py-2.5 text-sm text-ink-soft">
         {kind === "who"
           ? t(
-              "Oylar gizlidir; gazetede yalnızca kimin kaç oy aldığı görünür.",
-              "Votes are secret; the newspaper only shows how many votes each person got.",
+              "Listede son üç sayıda ya da bu sayıda yazanlar var. Oylar gizlidir; gazetede yalnızca kimin kaç oy aldığı görünür.",
+              "The list shows people who took part in the last three issues or in this one. Votes are secret; the newspaper only shows how many votes each person got.",
             )
           : t(
               "Sonuçlar gazete çıkınca, seçenekleri seçenlerin adlarıyla birlikte görünür.",

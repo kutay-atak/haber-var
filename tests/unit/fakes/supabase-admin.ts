@@ -1,5 +1,5 @@
 // In-memory stand-in for the Supabase admin client. Supports the subset of the
-// query builder the server code uses: select / eq / neq / in / order / range /
+// query builder the server code uses: select / eq / neq / in / order / range / limit /
 // single / maybeSingle / upsert, plus auth.admin.getUserById and listUsers.
 // Nested selects ("profiles ( display_name )") are not interpreted: rows are
 // returned as stored, so test data embeds the joined objects directly.
@@ -37,6 +37,7 @@ function query(table: string) {
       return builder;
     },
     range: (from: number, to: number) => ((range = [from, to]), builder),
+    limit: (count: number) => ((rows = rows.slice(0, count)), builder),
     single: async () => ({ data: rows[0] ?? null, error: rows.length === 1 ? null : { message: `expected one row in ${table}, got ${rows.length}` } }),
     maybeSingle: async () => ({ data: rows[0] ?? null, error: null }),
     upsert: async (row: Row, options: { onConflict?: string } = {}) => {
