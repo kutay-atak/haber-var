@@ -322,6 +322,10 @@
     padding: 0.06em 0.1em 0 0;
     color: var(--np-accent);
   }
+  /* Ön sayfanın dar yan sütunlarında daha küçük: satırlar fazla daralmasın. */
+  .np-front-rail .np-dropcap::first-letter {
+    font-size: 2.6em;
+  }
   .np-marker {
     background-image: linear-gradient(
       transparent 58%,

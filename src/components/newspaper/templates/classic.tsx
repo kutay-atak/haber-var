@@ -67,7 +67,7 @@ export function ClassicTemplate({ data, sections, d, cover }: TemplateProps) {
             <EntryText
               entry={entry}
               d={d}
-              dropCap={!rail}
+              dropCap
               hyphenate={d.pageLayout === "mosaic"}
               className="mt-2"
               headingClassName="italic"
