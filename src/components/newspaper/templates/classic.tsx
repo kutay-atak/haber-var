@@ -50,7 +50,7 @@ export function ClassicTemplate({ data, sections, d, cover }: TemplateProps) {
   // "Gazete sayfası gibi" düzende birinci sayfa gerçek bir gazete gibi kurulur.
   const front = d.pageLayout === "mosaic" ? frontPage(sections) : null;
 
-  const entries = (s: NewsSection, { skipMediaId, rail = false }: { skipMediaId?: string; rail?: boolean } = {}) => (
+  const entries = (s: NewsSection, { skipMediaId }: { skipMediaId?: string } = {}) => (
     <div className="np-flow mt-6">
       {s.entries.map((e) => {
         const entry = skipMediaId ? { ...e, media: e.media.filter((m) => m.id !== skipMediaId) } : e;
@@ -88,7 +88,7 @@ export function ClassicTemplate({ data, sections, d, cover }: TemplateProps) {
         <h2 className={cn("mt-1 leading-[1.08]", rail ? "text-xl leading-tight" : big ? "text-4xl @2xl:text-6xl" : "text-3xl @2xl:text-4xl")}>
           {s.title}
         </h2>
-        {s.vote ? <VoteResults vote={s.vote} d={d} className="mt-6" /> : s.entries.length ? entries(s, { rail }) : <EmptySection d={d} />}
+        {s.vote ? <VoteResults vote={s.vote} d={d} className="mt-6" /> : s.entries.length ? entries(s) : <EmptySection d={d} />}
       </section>
     );
   };
