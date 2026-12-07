@@ -31,7 +31,7 @@ npm run build
 All three must pass, and so must the tests:
 
 ```bash
-npm run test:unit    # notification, backup and mirror logic against in-memory fakes
+npm run test:unit    # notification, backup and mirror logic against in-memory fakes; translations
 npm run test:sql     # migrations + row-level security against Postgres (PG* env vars, or --local, see tests/sql/run.sh)
 npm run test:e2e     # Playwright against a production build; run `npx playwright install chromium` once
 ```
@@ -41,7 +41,7 @@ GitHub Actions runs the same four jobs on every pull request. If you change a po
 ## Conventions
 
 - **TypeScript, strict.** No `any` unless a third-party type forces it, and then with a comment.
-- **Two languages.** Every user-facing string goes through `t("Türkçe", "English")` (see `src/components/i18n.tsx` and `src/lib/i18n.ts`). Turkish is the source language; write both.
+- **Four languages.** Every user-facing string goes through `t("Türkçe", "English")` (see `src/components/i18n.tsx` and `src/lib/i18n.ts`). Turkish is the source language; write both, then add the Dutch and French lines to `src/lib/messages/nl.ts` and `fr.ts`, keyed by the English text (`{0}`, `{1}` stand for the `${…}` parts). `npm run test:unit` lists anything missing. In French, put a non-breaking space (`\u00a0`) before `? ! : ;` and inside « ». A new pool question needs a line in `src/lib/question-bank-en.ts`, `-nl.ts` and `-fr.ts`.
 - **Plain language.** Interface copy is short, warm and concrete. Avoid filler ("Lütfen", "Harika!", exclamation marks).
 - **Database changes are migrations.** Add a new file under `supabase/migrations/` named `YYYYMMDDHHMMSS_short_name.sql`. Migrations must be **idempotent** (safe to run twice: `if not exists`, `create or replace`, `where not exists`) and must **never delete or rewrite user data**. Update the migration table in Instructions.md.
 - **Security lives in the database.** Access rules are row-level security policies and security-definer functions, not `if` statements in the UI. If you add a table, add its policies in the same migration and think about who may read it before and after an issue is published.

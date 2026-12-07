@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
-import { useLocale } from "@/components/i18n";
+import { useLocale, useT } from "@/components/i18n";
 import { TEMPLATE_IDS, TEMPLATES, templateText } from "@/lib/issues";
 import type { TemplateId } from "@/lib/types";
 
@@ -11,10 +11,11 @@ export function TemplateSelect({ basePath, template }: { basePath: string; templ
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const locale = useLocale();
+  const t = useT();
 
   return (
     <label className="flex items-center gap-2 rounded-full border border-line bg-paper py-1 pl-4 pr-1 shadow-soft">
-      <span className="text-sm font-bold text-ink-soft">{locale === "en" ? "Style" : "Görünüm"}</span>
+      <span className="text-sm font-bold text-ink-soft">{t("Görünüm", "Style")}</span>
       <select
         value={template}
         disabled={pending}

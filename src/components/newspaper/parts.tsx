@@ -61,7 +61,8 @@ export const cardCount = (n: number) => ({ "--np-n": String(Math.max(n, 1)) }) a
 /** Künye satırı için: "4 yazar" / "4 contributors". */
 export function contributorCount(data: NewspaperData, d: ResolvedDesign) {
   const n = data.contributors.length;
-  return tx(d)(`${n} yazar`, n === 1 ? "1 contributor" : `${n} contributors`);
+  const t = tx(d);
+  return n === 1 ? t("1 yazar", "1 contributor") : t(`${n} yazar`, `${n} contributors`);
 }
 
 /** "Sayı 7 · 25 Ekim 2026" (tarih gizlenebilir). */

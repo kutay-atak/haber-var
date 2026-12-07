@@ -26,10 +26,10 @@ export default async function EditIssuePage({ params }: PageProps<"/sayi/[id]/du
   const locale = await getLocale();
   const t = translator(locale);
   const [questions, bank, usedIds, queue, members] = await Promise.all([
-    getIssueQuestions(id),
+    getIssueQuestions(id, locale),
     getQuestionBank(issue.group_id, locale),
     getUsedQuestionIds(issue.group_id),
-    getQuestionQueue(issue.group_id),
+    getQuestionQueue(issue.group_id, locale),
     getMembers(issue.group_id),
   ]);
   const people = Object.fromEntries(

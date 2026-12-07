@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { authErrorMessage } from "@/lib/errors";
 import type { T } from "@/lib/i18n";
-import { getT } from "@/lib/i18n-server";
+import { getLocale, getT } from "@/lib/i18n-server";
 import { appUrl } from "@/lib/server-env";
 import { createClient } from "@/lib/supabase/server";
 import { safeNext } from "@/lib/utils";
@@ -63,7 +63,7 @@ export async function signUp(_prev: FormState, formData: FormData): Promise<Form
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
-    options: { data: { full_name: parsed.data.name, locale: t("tr", "en") } },
+    options: { data: { full_name: parsed.data.name, locale: await getLocale() } },
   });
   if (error) return { error: authErrorMessage(error.message, t) };
 

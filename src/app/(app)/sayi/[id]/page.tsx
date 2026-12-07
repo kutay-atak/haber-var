@@ -97,7 +97,7 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
 
   // ── Taslak (yöneticiler ve editörler görür, sadece yöneticiler düzenler) ──
   if (status === "draft") {
-    const questions = await getIssueQuestions(issue.id);
+    const questions = await getIssueQuestions(issue.id, locale);
     return (
       <Container size="sm" className="space-y-6">
         <Link href={backToGroup.href} className="text-sm font-bold text-ink-soft hover:text-ink">
@@ -151,7 +151,7 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
 
   // ── Açık: yanıt yazma ───────────────────────────────────────────────────
   const [questions, mine, myVotes, writerIds, members, active] = await Promise.all([
-    getIssueQuestions(issue.id),
+    getIssueQuestions(issue.id, locale),
     getMyAnswers(issue.id, user.id),
     getMyVotes(issue.id, user.id),
     getParticipantIds(issue.id),

@@ -52,7 +52,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/gr
     current ? getParticipantIds(current.id) : Promise.resolve([]),
     isAdmin ? getActiveInviteToken(group.id) : Promise.resolve(null),
     getSchedule(group.id),
-    isEditor ? getQuestionQueue(group.id) : Promise.resolve([]),
+    isEditor ? getQuestionQueue(group.id, locale) : Promise.resolve([]),
     isEditor ? getQuestionBank(group.id, locale) : Promise.resolve([]),
   ]);
   const isNew = query.yeni === "1";

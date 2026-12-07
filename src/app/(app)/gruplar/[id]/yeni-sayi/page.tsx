@@ -33,7 +33,7 @@ export default async function NewIssuePage({ params }: PageProps<"/gruplar/[id]/
 
   const locale = await getLocale();
   const t = translator(locale);
-  const [bank, usedIds, queue] = await Promise.all([getQuestionBank(id, locale), getUsedQuestionIds(id), getQuestionQueue(id)]);
+  const [bank, usedIds, queue] = await Promise.all([getQuestionBank(id, locale), getUsedQuestionIds(id), getQuestionQueue(id, locale)]);
   const people = Object.fromEntries(
     data.members.map((m) => [m.user_id, { name: m.profiles?.display_name ?? t("Arkadaş", "Friend"), avatarUrl: m.profiles?.avatar_url ?? null }]),
   );

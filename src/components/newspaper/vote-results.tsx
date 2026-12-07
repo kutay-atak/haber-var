@@ -53,7 +53,7 @@ function Donut({ options, total, label }: { options: VoteOption[]; total: number
 function PollResults({ vote, d }: { vote: Results; d: ResolvedDesign }) {
   const say = tx(d);
   const order = ranks(vote.options);
-  const votesWord = (n: number) => say("oy", n === 1 ? "vote" : "votes");
+  const votesWord = (n: number) => (n === 1 ? say("oy", "vote") : say("oy", "votes"));
   return (
     <div className="grid items-center gap-6 @2xl:grid-cols-[auto_minmax(0,1fr)] @2xl:gap-10">
       <Donut options={vote.options} total={vote.total} label={votesWord(vote.total)} />
@@ -102,7 +102,7 @@ function WhoResults({ vote, d }: { vote: Results; d: ResolvedDesign }) {
   const order = ranks(vote.options);
   const top = vote.options.slice(0, 3);
   const best = vote.options[0]?.votes ?? 0;
-  const votesWord = (n: number) => say("oy", n === 1 ? "vote" : "votes");
+  const votesWord = (n: number) => (n === 1 ? say("oy", "vote") : say("oy", "votes"));
   // Kürsü: ikinci solda, birinci ortada, üçüncü sağda.
   const podium = top.length === 3 ? [top[1], top[0], top[2]] : top.length === 2 ? [top[1], top[0]] : top;
   // Kürsü yüksekliği oy sayısıyla orantılı: 3rem (en az) ile 8rem (birinci) arası.
@@ -174,7 +174,7 @@ export function VoteResults({ vote, d, className }: { vote: Results; d: Resolved
           {vote.kind === "poll" ? `📊 ${say("Anket", "Poll")}` : `🏆 ${say("Kim daha çok?", "Most likely to…")}`}
         </span>
         <span className="np-small np-muted">
-          {vote.total} {say("oy", vote.total === 1 ? "vote" : "votes")}
+          {vote.total} {vote.total === 1 ? say("oy", "vote") : say("oy", "votes")}
         </span>
       </div>
       {empty ? (

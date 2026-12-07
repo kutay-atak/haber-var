@@ -113,5 +113,6 @@ export function isTemplateId(value: unknown): value is TemplateId {
 /** Şablonun seçili dildeki adı ve açıklaması. */
 export function templateText(id: TemplateId, locale: Locale): { name: string; description: string } {
   const tpl = TEMPLATES[id];
-  return locale === "en" ? { name: tpl.nameEn, description: tpl.descriptionEn } : { name: tpl.name, description: tpl.description };
+  const t = translator(locale);
+  return { name: t(tpl.name, tpl.nameEn), description: t(tpl.description, tpl.descriptionEn) };
 }

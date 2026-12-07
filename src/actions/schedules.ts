@@ -61,7 +61,9 @@ export async function saveSchedule(groupId: string, input: ScheduleInput): Promi
       month_day: s.frequency === "monthly" ? s.monthDay : null,
       duration_days: s.durationDays,
       question_count: s.questionCount,
-      locale: await getLocale(),
+      // Veritabanı burada yalnızca tr/en kabul ediyor. Havuz soruları zaten her okuyana kendi
+      // dilinde gösterildiği için Hollandaca ve Fransızca yöneticilerin sayıları İngilizce kaydedilir.
+      locale: (await getLocale()) === "tr" ? "tr" : "en",
       next_run_at: nextRunAt,
       updated_by: user.id,
       updated_at: new Date().toISOString(),

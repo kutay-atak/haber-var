@@ -22,6 +22,8 @@ import { EntrySocial } from "../social";
 const SHOUTS = {
   tr: ["ŞOK!", "FLAŞ!", "İDDİA", "ÖZEL", "BOMBA!", "SKANDAL"],
   en: ["SHOCK!", "FLASH!", "RUMOUR", "EXCLUSIVE", "BOMBSHELL!", "SCANDAL"],
+  nl: ["SCHOK!", "NIEUWSFLITS!", "GERUCHT", "EXCLUSIEF", "SENSATIE!", "SCHANDAAL"],
+  fr: ["CHOC\u00a0!", "FLASH\u00a0!", "RUMEUR", "EXCLUSIF", "BOMBE\u00a0!", "SCANDALE"],
 };
 
 export function TabloidTemplate({ data, sections, d, cover }: TemplateProps) {

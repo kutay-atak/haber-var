@@ -107,7 +107,6 @@ function Comment({ comment, canDelete, onDelete }: { comment: SocialComment; can
 export function EntrySocial({ responseId, questionId, className }: { responseId?: string; questionId?: string; className?: string }) {
   const social = useContext(SocialContext);
   const t = useT();
-  const locale = useLocale();
   const [pickerOpen, setPickerOpen] = useState(false);
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [draft, setDraft] = useState("");
@@ -146,12 +145,12 @@ export function EntrySocial({ responseId, questionId, className }: { responseId?
               type="button"
               onClick={() => social.react(responseId, r.key)}
               aria-pressed={mine}
-              title={`${locale === "en" ? r.en : r.tr}: ${names.join(", ")}`}
+              title={`${t(r.tr, r.en)}: ${names.join(", ")}`}
               className={cn(pill, mine ? "np-social-on" : "np-rule hover:opacity-80")}
             >
               <span aria-hidden="true">{r.emoji}</span>
               <span className="tabular-nums">{people.length}</span>
-              <span className="sr-only">{locale === "en" ? r.en : r.tr}</span>
+              <span className="sr-only">{t(r.tr, r.en)}</span>
             </button>
           );
         }) : null}
@@ -198,11 +197,11 @@ export function EntrySocial({ responseId, questionId, className }: { responseId?
                   setPickerOpen(false);
                 }}
                 aria-pressed={mine}
-                title={locale === "en" ? r.en : r.tr}
+                title={t(r.tr, r.en)}
                 className={cn("rounded-full px-2 py-1 text-xl leading-none transition hover:scale-125", mine && "np-social-on")}
               >
                 <span aria-hidden="true">{r.emoji}</span>
-                <span className="sr-only">{locale === "en" ? r.en : r.tr}</span>
+                <span className="sr-only">{t(r.tr, r.en)}</span>
               </button>
             );
           })}

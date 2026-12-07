@@ -4,8 +4,10 @@ import { isEmailConfigured, sendEmail } from "@/lib/email/send";
 import { issueOpenEmail, publishedEmail, reminderEmail } from "@/lib/email/templates";
 import { formatDateTime, timeLeft } from "@/lib/format";
 import { isLocale, translator, type Locale } from "@/lib/i18n";
+import "@/lib/messages";
 import { issueLabel } from "@/lib/issues";
 import { sendPush, type PushMessage, type PushTarget } from "@/lib/push";
+import { bankText } from "@/lib/question-bank";
 import { activeMemberIdsOrAll } from "@/lib/activity";
 import { appUrl } from "@/lib/server-env";
 import { REACTIONS } from "@/lib/social";
@@ -148,7 +150,8 @@ async function processIssue(admin: SupabaseClient, issue: IssueRow, summary: Not
           ...base(person),
           name: person.display_name,
           deadline: formatDateTime(issue.deadline_at, person.locale),
-          questions,
+          // Havuzdan gelen sorular alıcının dilinde.
+          questions: questions.map((text) => bankText("question", text, person.locale)),
           active: await isActive(person.user_id),
         }),
         summary,
@@ -362,7 +365,7 @@ async function issueWriters(admin: SupabaseClient, issueId: string): Promise<Set
   return new Set([...rows.map((r) => r.user_id), ...voters]);
 }
 
-interface IssueStats {
+export interface IssueStats {
   writers: number;
   answers: number;
   photos: number;
@@ -387,21 +390,20 @@ async function issueStats(admin: SupabaseClient, issueId: string): Promise<Issue
 }
 
 /** "4 arkadaş katıldı: 15 yanıt, 6 fotoğraf, 2 video ve 9 oy." */
-function statsSentence(stats: IssueStats, locale: Locale): string {
-  const en = locale === "en";
-  const n = (count: number, tr: string, one: string, many: string) => `${count} ${en ? (count === 1 ? one : many) : tr}`;
+export function statsSentence(stats: IssueStats, locale: Locale): string {
+  const t = translator(locale);
   const parts = [
-    stats.answers ? n(stats.answers, "yanıt", "answer", "answers") : null,
-    stats.photos ? n(stats.photos, "fotoğraf", "photo", "photos") : null,
-    stats.videos ? n(stats.videos, "video", "video", "videos") : null,
-    stats.audios ? n(stats.audios, "sesli not", "voice note", "voice notes") : null,
-    stats.votes ? n(stats.votes, "oy", "vote", "votes") : null,
-  ].filter(Boolean);
-  const and = en ? "and" : "ve";
-  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} ${and} ${parts.at(-1)}` : parts[0];
-  return en
-    ? `${n(stats.writers, "", "friend", "friends")} took part: ${list}.`
-    : `${stats.writers} arkadaş katıldı: ${list}.`;
+    stats.answers ? `${stats.answers} ${stats.answers === 1 ? t("yanıt", "answer") : t("yanıt", "answers")}` : null,
+    stats.photos ? `${stats.photos} ${stats.photos === 1 ? t("fotoğraf", "photo") : t("fotoğraf", "photos")}` : null,
+    stats.videos ? `${stats.videos} ${stats.videos === 1 ? t("video", "video") : t("video", "videos")}` : null,
+    stats.audios ? `${stats.audios} ${stats.audios === 1 ? t("sesli not", "voice note") : t("sesli not", "voice notes")}` : null,
+    stats.votes ? `${stats.votes} ${stats.votes === 1 ? t("oy", "vote") : t("oy", "votes")}` : null,
+  ].filter((part): part is string => part !== null);
+  const head = parts.slice(0, -1).join(", ");
+  const list = parts.length > 1 ? t(`${head} ve ${parts.at(-1)}`, `${head} and ${parts.at(-1)}`) : parts[0];
+  return stats.writers === 1
+    ? t(`1 arkadaş katıldı: ${list}.`, `1 friend took part: ${list}.`)
+    : t(`${stats.writers} arkadaş katıldı: ${list}.`, `${stats.writers} friends took part: ${list}.`);
 }
 
 /**
@@ -524,7 +526,9 @@ export async function notifyReaction(responseId: string, reactorId: string) {
         ? names[0]
         : names.length === 2
           ? t(`${names[0]} ve ${names[1]}`, `${names[0]} and ${names[1]}`)
-          : t(`${names[0]}, ${names[1]} ve ${more} kişi daha`, `${names[0]}, ${names[1]} and ${more} ${more === 1 ? "other" : "others"}`);
+          : more === 1
+            ? t(`${names[0]}, ${names[1]} ve 1 kişi daha`, `${names[0]}, ${names[1]} and 1 other`)
+            : t(`${names[0]}, ${names[1]} ve ${more} kişi daha`, `${names[0]}, ${names[1]} and ${more} others`);
     const given = new Set(reactions.map((r) => r.emoji));
     const emojis = REACTIONS.filter((r) => given.has(r.key)).map((r) => r.emoji).join("");
     await sendPush(admin, devices, {

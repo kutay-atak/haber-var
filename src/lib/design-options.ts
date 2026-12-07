@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import { translator, type Locale } from "@/lib/i18n";
 import type { TemplateId } from "@/lib/types";
 
 // Gazete tasarım stüdyosundaki tüm seçenekler. Yeni bir palet, yazı tipi ya da
@@ -224,5 +224,5 @@ const OPTION_NAMES_EN: Record<string, string> = {
 };
 
 export function optionName(name: string, locale: Locale): string {
-  return locale === "en" ? (OPTION_NAMES_EN[name] ?? name) : name;
+  return translator(locale)(name, OPTION_NAMES_EN[name] ?? name);
 }

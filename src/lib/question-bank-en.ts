@@ -1,5 +1,5 @@
 // Hazır soru havuzunun (supabase/migrations/ içindeki soru havuzu satırları) İngilizceleri.
-// Anahtar Türkçe metin; İngilizce arayüzde havuz bu metinlerle gösterilir ve sayıya öyle kopyalanır.
+// Anahtar Türkçe metin; kullanımı için bkz. question-bank.ts.
 
 export const CATEGORY_EN: Record<string, string> = {
   Isınma: "Warm-up",
@@ -184,7 +184,6 @@ export const QUESTION_EN: Record<string, string> = {
   "Kim bavulunda en çok yiyecek taşır?": "Who packs the most food in their suitcase?",
 };
 
-
 /** Hazır anket seçeneklerinin İngilizceleri. */
 export const OPTION_EN: Record<string, string> = {
   Deniz: "The beach",
@@ -224,13 +223,3 @@ export const OPTION_EN: Record<string, string> = {
   Yurtdışında: "Abroad",
   "Tatil yok": "No holiday",
 };
-
-/** Hazır bir soruyu (metin, kategori, seçenekler) İngilizceye çevirir; grubun kendi soruları olduğu gibi kalır. */
-export function translateBankQuestion<Q extends { text: string; category?: string; options: string[] | null }>(q: Q): Q {
-  return {
-    ...q,
-    text: QUESTION_EN[q.text] ?? q.text,
-    ...(q.category !== undefined ? { category: CATEGORY_EN[q.category] ?? q.category } : {}),
-    options: q.options ? q.options.map((o) => OPTION_EN[o] ?? o) : null,
-  };
-}

@@ -24,10 +24,6 @@ interface UploadItem {
   previewUrl?: string;
 }
 
-const STAGE_LABEL = {
-  compressing: ["Küçültülüyor", "Compressing"],
-  uploading: ["Yükleniyor", "Uploading"],
-} as const;
 
 export function QuestionCard({
   index,
@@ -320,7 +316,7 @@ export function QuestionCard({
                 </span>
               )}
               <span className="absolute inset-x-2 bottom-2 rounded-xl bg-white/95 px-2 py-1.5 text-center text-xs font-bold shadow">
-                {t(STAGE_LABEL[u.stage][0], STAGE_LABEL[u.stage][1])} {u.progress > 0 ? t(`%${Math.round(u.progress * 100)}`, `${Math.round(u.progress * 100)}%`) : "…"}
+                {u.stage === "compressing" ? t("Küçültülüyor", "Compressing") : t("Yükleniyor", "Uploading")} {u.progress > 0 ? t(`%${Math.round(u.progress * 100)}`, `${Math.round(u.progress * 100)}%`) : "…"}
                 <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-sand">
                   <span
                     className={cn("block h-full rounded-full", u.stage === "compressing" ? "bg-mustard" : "bg-sage")}

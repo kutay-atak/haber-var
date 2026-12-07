@@ -1,4 +1,4 @@
-import { INTL_LOCALE, type Locale } from "@/lib/i18n";
+import { INTL_LOCALE, translator, type Locale } from "@/lib/i18n";
 import type { CSSProperties } from "react";
 import { z } from "zod";
 import {
@@ -207,7 +207,7 @@ export function resolveDesign(
     template,
     locale,
     title: design.mastheadTitle || fallbackTitle,
-    tagline: design.tagline || (locale === "en" ? t.taglineEn : t.tagline),
+    tagline: design.tagline || translator(locale)(t.tagline, t.taglineEn),
     editorNote: design.editorNote,
     editorSignature: design.editorSignature,
     closingNote: design.closingNote,

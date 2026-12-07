@@ -32,6 +32,8 @@ export function formatDateTime(iso: string, locale: Locale = "tr", timeZone: str
 const UNITS: Record<Locale, { day: [string, string]; hour: [string, string]; minute: [string, string] }> = {
   tr: { day: ["gün", "gün"], hour: ["saat", "saat"], minute: ["dakika", "dakika"] },
   en: { day: ["day", "days"], hour: ["hour", "hours"], minute: ["minute", "minutes"] },
+  nl: { day: ["dag", "dagen"], hour: ["uur", "uur"], minute: ["minuut", "minuten"] },
+  fr: { day: ["jour", "jours"], hour: ["heure", "heures"], minute: ["minute", "minutes"] },
 };
 
 /** "3 gün 4 saat", "5 saat 12 dakika", "8 dakika". Süre geçtiyse null. */
@@ -52,5 +54,5 @@ export function timeLeft(iso: string, now: number, locale: Locale = "tr"): strin
 export function formatBytes(bytes: number, locale: Locale = "tr"): string {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   const mb = (bytes / (1024 * 1024)).toFixed(1);
-  return `${locale === "tr" ? mb.replace(".", ",") : mb} MB`;
+  return `${locale === "en" ? mb : mb.replace(".", ",")} MB`;
 }

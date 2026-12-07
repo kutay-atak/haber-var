@@ -2,7 +2,8 @@ import "server-only";
 import QRCode from "qrcode";
 import { audioUrl, imageSrcSet, imageUrl, videoPosterUrl, videoUrl } from "@/lib/cloudinary-url";
 import type { NewsAnswer, NewsMedia, NewsPerson, NewspaperData, NewsQuestion, VoteResults } from "@/lib/newspaper";
-import { getT } from "@/lib/i18n-server";
+import { getLocale, getT } from "@/lib/i18n-server";
+import { localizeQuestion } from "@/lib/question-bank";
 import { createClient } from "@/lib/supabase/server";
 import type { Issue, MediaRow, PersonSummary, QuestionKind, ReactionKey } from "@/lib/types";
 
@@ -95,6 +96,7 @@ export async function getNewspaperData(
   groupName: string,
 ): Promise<NewspaperData> {
   const t = await getT();
+  const locale = await getLocale();
   const supabase = await createClient();
   const [questionsRes, votesRes, whoRes, participantsRes, membersRes] = await Promise.all([
     // reactions tablosu yanıtlarla profiller arasında ikinci bir bağ kurduğu için
@@ -128,7 +130,9 @@ export async function getNewspaperData(
   const whoCounts = (whoRes.data ?? []) as WhoCount[];
 
   const questions: NewsQuestion[] = await Promise.all(
-    ((questionsRes.data ?? []) as unknown as Row[]).map(async (q) => {
+    // Havuzdan gelen sorular (ve anket seçenekleri) okuyanın dilinde.
+    ((questionsRes.data ?? []) as unknown as Row[]).map(async (row) => {
+      const q = localizeQuestion(row, "question_text", locale);
       const rows = [...(q.responses ?? [])]
         .filter((r) => r.body.trim() || r.response_media?.length)
         .sort((a, b) => a.updated_at.localeCompare(b.updated_at));

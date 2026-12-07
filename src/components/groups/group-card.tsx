@@ -34,7 +34,7 @@ export async function GroupCard({ group, now }: { group: GroupListItem; now: num
       <div className="mt-5 flex flex-1 items-end justify-between gap-3">
         <div className="space-y-2">
           <AvatarStack people={people} />
-          <p className="text-sm font-semibold text-ink-soft">{group.members.length} {t("kişi", group.members.length === 1 ? "person" : "people")}</p>
+          <p className="text-sm font-semibold text-ink-soft">{group.members.length} {group.members.length === 1 ? t("kişi", "person") : t("kişi", "people")}</p>
         </div>
         <ArrowRight
           className="size-5 text-ink-soft transition group-hover:translate-x-1 group-hover:text-terracotta-deep"

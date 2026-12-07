@@ -1,6 +1,6 @@
 import "server-only";
 import type { Locale } from "@/lib/i18n";
-import { translateBankQuestion } from "@/lib/question-bank-en";
+import { localizeQuestion, translateBankQuestion } from "@/lib/question-bank";
 import { createClient } from "@/lib/supabase/server";
 import type { BankQuestion, Issue, IssueQuestion, MediaRow, MemberRole, QueuedQuestion } from "@/lib/types";
 
@@ -38,7 +38,8 @@ export async function getIssue(issueId: string, userId: string): Promise<IssueWi
   return { ...(issue as Issue), group: groups as unknown as IssueWithGroup["group"], myRole: membership.role };
 }
 
-export async function getIssueQuestions(issueId: string): Promise<IssueQuestion[]> {
+/** Sayının soruları; havuzdan gelenler okuyanın dilinde. */
+export async function getIssueQuestions(issueId: string, locale: Locale): Promise<IssueQuestion[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("issue_questions")
@@ -46,7 +47,7 @@ export async function getIssueQuestions(issueId: string): Promise<IssueQuestion[
     .eq("issue_id", issueId)
     .order("position");
   if (error) throw error;
-  return (data ?? []) as IssueQuestion[];
+  return ((data ?? []) as IssueQuestion[]).map((q) => localizeQuestion(q, "question_text", locale));
 }
 
 export interface MyVote {
@@ -69,7 +70,7 @@ export async function getMyVotes(issueId: string, userId: string): Promise<Recor
 }
 
 /** Editörlerin sıradaki sayı için önerdiği sorular (sadece editörler ve yöneticiler görebilir). */
-export async function getQuestionQueue(groupId: string): Promise<QueuedQuestion[]> {
+export async function getQuestionQueue(groupId: string, locale: Locale): Promise<QueuedQuestion[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("question_queue")
@@ -77,7 +78,7 @@ export async function getQuestionQueue(groupId: string): Promise<QueuedQuestion[
     .eq("group_id", groupId)
     .order("created_at");
   if (error) throw error;
-  return (data ?? []) as unknown as QueuedQuestion[];
+  return ((data ?? []) as unknown as QueuedQuestion[]).map((q) => localizeQuestion(q, "text", locale));
 }
 
 export interface MyAnswer {
@@ -120,8 +121,8 @@ export async function getQuestionBank(groupId: string, locale: Locale = "tr"): P
     .order("created_at");
   if (error) throw error;
   const rows = (data ?? []) as BankQuestion[];
-  if (locale !== "en") return rows;
-  return rows.map((q) => (q.group_id ? q : translateBankQuestion(q)));
+  if (locale === "tr") return rows;
+  return rows.map((q) => (q.group_id ? q : translateBankQuestion(q, locale)));
 }
 
 /** Bu grupta daha önce sorulmuş havuz sorularının kimlikleri. */

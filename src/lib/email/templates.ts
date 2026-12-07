@@ -1,5 +1,6 @@
 import "server-only";
 import { translator, type Locale } from "@/lib/i18n";
+import "@/lib/messages";
 
 // E-posta istemcileri modern CSS'i desteklemez; bu yüzden tablo tabanlı,
 // satır içi stilli, sade bir şablon kullanıyoruz.

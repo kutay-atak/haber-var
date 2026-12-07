@@ -1,6 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { translateBankQuestion } from "@/lib/question-bank-en";
+import { translateBankQuestion } from "@/lib/question-bank";
 import { nextRunAfterRun, scheduledDeadline } from "@/lib/schedules";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { IssueSchedule, QuestionKind } from "@/lib/types";
@@ -70,7 +70,7 @@ async function pickQuestions(admin: SupabaseClient, schedule: IssueSchedule): Pr
     if (picked.length >= schedule.question_count) break;
     if (q.kind !== "text" && kinds.has(q.kind)) continue;
     kinds.add(q.kind);
-    const shown = schedule.locale === "en" && !q.group_id ? translateBankQuestion(q) : q;
+    const shown = q.group_id ? q : translateBankQuestion(q, schedule.locale);
     picked.push({ text: shown.text, kind: q.kind, options: shown.options, source_id: q.id });
   }
   return picked;

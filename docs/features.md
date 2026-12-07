@@ -23,7 +23,7 @@ The result reads less like a chat log and more like a keepsake.
 ## A tour of the app
 
 ### Getting in
-- **Turkish or English.** The whole app, the newspaper templates and the emails are available in both languages. The TR | EN switch is in the header and on your profile; each person's emails arrive in the language they picked.
+- **Turkish, English, Dutch or French.** The whole app, the newspaper templates, the ready-made questions and the emails are available in all four languages. The TR | EN | NL | FR switch is in the header and on your profile; each person's emails arrive in the language they picked. Questions from the pool appear in each reader's own language; questions a group writes itself stay as written.
 - **Sign up with Google, or with email and password.** There are no magic links and no "check your inbox to confirm" step. You're in as soon as you register.
 - Forgot your password? A reset link arrives by email.
 

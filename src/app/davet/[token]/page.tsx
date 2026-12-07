@@ -69,7 +69,9 @@ export default async function InvitePage({ params, searchParams }: PageProps<"/d
               </p>
               <h1 className="text-3xl font-semibold">{preview.group_name}</h1>
               {preview.group_description ? <p className="text-ink-soft">{preview.group_description}</p> : null}
-              <p className="text-sm font-bold text-ink-soft">{t(`${preview.member_count} kişi şimdiden burada`, `${preview.member_count} ${preview.member_count === 1 ? "person is" : "people are"} already here`)}
+              <p className="text-sm font-bold text-ink-soft">{preview.member_count === 1
+                  ? t("1 kişi şimdiden burada", "1 person is already here")
+                  : t(`${preview.member_count} kişi şimdiden burada`, `${preview.member_count} people are already here`)}
               </p>
             </div>
             <p className="rounded-2xl bg-sand/70 px-4 py-3 text-sm text-ink-soft">

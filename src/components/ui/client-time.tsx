@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useLocale } from "@/components/i18n";
+import { useLocale, useT } from "@/components/i18n";
 import { APP_TIME_ZONE, formatDateTime, timeLeft } from "@/lib/format";
 
 const noopSubscribe = () => () => {};
@@ -55,7 +55,7 @@ export function Countdown({
 }) {
   const now = useNow(serverNow);
   const locale = useLocale();
-  const en = locale === "en";
+  const t = useT();
   const left = timeLeft(iso, now, locale);
-  return <span>{left ? `${left} ${suffix ?? (en ? "left" : "kaldı")}` : (expired ?? (en ? "Time's up" : "Süre doldu"))}</span>;
+  return <span>{left ? `${left} ${suffix ?? t("kaldı", "left")}` : (expired ?? t("Süre doldu", "Time's up"))}</span>;
 }

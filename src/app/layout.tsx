@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { LocaleProvider } from "@/components/i18n";
 import { PwaSetup } from "@/components/pwa/pwa";
-import { getLocale, getT } from "@/lib/i18n-server";
+import { CATALOGS, getLocale, getT } from "@/lib/i18n-server";
 import { INSTALL_PROMPT_SCRIPT } from "@/lib/pwa";
 import { caveat, fraunces, nunito } from "./fonts";
 import "./globals.css";
@@ -36,7 +36,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_SCRIPT }} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <LocaleProvider locale={locale}>{children}</LocaleProvider>
+        <LocaleProvider locale={locale} catalog={CATALOGS[locale]}>
+          {children}
+        </LocaleProvider>
         <PwaSetup />
       </body>
     </html>

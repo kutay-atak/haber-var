@@ -2,6 +2,9 @@ import "server-only";
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
 import { isLocale, LOCALE_COOKIE, localeFromAcceptLanguage, translator, type Locale, type T } from "@/lib/i18n";
+import { CATALOGS } from "@/lib/messages";
+
+export { CATALOGS };
 
 /** Ziyaretçinin dili: önce seçtiği dil (çerez), yoksa tarayıcısının dili. */
 export const getLocale = cache(async (): Promise<Locale> => {

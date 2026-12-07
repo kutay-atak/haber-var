@@ -1,18 +1,25 @@
 "use client";
 
 import { createContext, useContext, type ReactNode } from "react";
-import { DEFAULT_LOCALE, translator, type Locale, type T } from "@/lib/i18n";
+import { DEFAULT_LOCALE, registerCatalog, translator, type Catalog, type Locale, type T } from "@/lib/i18n";
 
-const LocaleContext = createContext<Locale>(DEFAULT_LOCALE);
+const LocaleContext = createContext<{ locale: Locale; catalog?: Catalog }>({ locale: DEFAULT_LOCALE });
 
-export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
-  return <LocaleContext.Provider value={locale}>{children}</LocaleContext.Provider>;
+/**
+ * Sunucu seçili dili ve (Hollandaca/Fransızcaysa) o dilin tablosunu verir; diğer dillerin
+ * tabloları tarayıcıya hiç gelmez.
+ */
+export function LocaleProvider({ locale, catalog, children }: { locale: Locale; catalog?: Catalog; children: ReactNode }) {
+  // React dışındaki tarayıcı kodu (documentT) da aynı tabloyu kullansın.
+  if (catalog) registerCatalog(locale, catalog);
+  return <LocaleContext.Provider value={{ locale, catalog }}>{children}</LocaleContext.Provider>;
 }
 
 export function useLocale(): Locale {
-  return useContext(LocaleContext);
+  return useContext(LocaleContext).locale;
 }
 
 export function useT(): T {
-  return translator(useContext(LocaleContext));
+  const { locale, catalog } = useContext(LocaleContext);
+  return translator(locale, catalog);
 }

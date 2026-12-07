@@ -274,12 +274,15 @@ export function IssueForm({ groupId, issueId, nextNumber, initial, bank, usedIds
 
         {!issueId && queue.length ? (
           <Alert tone="info">
-            {t(
-              `Editörlerin sıraya eklediği ${Math.min(queue.length, MAX_QUESTIONS_PER_ISSUE)} soru eklendi. İstemediğini çıkarabilirsin; çıkardığın sorular sırada kalır.`,
-              queue.length === 1
-                ? "1 question from the editors' queue was added. You can remove it; removed questions stay in the queue."
-                : `${Math.min(queue.length, MAX_QUESTIONS_PER_ISSUE)} questions from the editors' queue were added. You can remove any; removed ones stay in the queue.`,
-            )}
+            {queue.length === 1
+              ? t(
+                  "Editörlerin sıraya eklediği 1 soru eklendi. İstemediğini çıkarabilirsin; çıkardığın sorular sırada kalır.",
+                  "1 question from the editors' queue was added. You can remove it; removed questions stay in the queue.",
+                )
+              : t(
+                  `Editörlerin sıraya eklediği ${Math.min(queue.length, MAX_QUESTIONS_PER_ISSUE)} soru eklendi. İstemediğini çıkarabilirsin; çıkardığın sorular sırada kalır.`,
+                  `${Math.min(queue.length, MAX_QUESTIONS_PER_ISSUE)} questions from the editors' queue were added. You can remove any; removed ones stay in the queue.`,
+                )}
           </Alert>
         ) : null}
 

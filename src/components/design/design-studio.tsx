@@ -242,7 +242,7 @@ export function DesignStudio({ mode, targetId, initialTemplate, initialDesign, d
             />
             <div>
               <ControlLabel>{t("Slogan", "Tagline")}</ControlLabel>
-              <Input value={design.tagline} maxLength={100} placeholder={locale === "en" ? defaults.taglineEn : defaults.tagline} onChange={(e) => set("tagline", e.target.value)} />
+              <Input value={design.tagline} maxLength={100} placeholder={t(defaults.tagline, defaults.taglineEn)} onChange={(e) => set("tagline", e.target.value)} />
             </div>
             {mode === "group" ? (
               <p className="rounded-xl bg-sand/70 px-3 py-2 text-xs text-ink-soft">

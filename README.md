@@ -6,7 +6,7 @@
 
 Every few weeks a group answers the same handful of questions: text, photos, a short video, a voice note, a poll, a "most likely to…" vote. Answers stay sealed until a deadline, then everything is typeset into a newspaper the whole group reads at once. *Haber Var* is Turkish for "there's news".
 
-It has run a real newspaper for one group since October 2026, in Turkish and English, on the free tiers of Vercel, Supabase, Cloudinary and Cloudflare.
+It has run a real newspaper for one group since October 2026 on the free tiers of Vercel, Supabase, Cloudinary and Cloudflare. It speaks Turkish, English, Dutch and French.
 
 - **Feature tour (what members see):** [docs/features.md](docs/features.md)
 - **Setup guide (Turkish, 30–45 min, no cost):** [Instructions.md](Instructions.md)
@@ -209,11 +209,11 @@ Design decisions that make this feasible later rather than painful:
 - **TypeScript in strict mode** end to end; database row types mirrored in `src/lib/types.ts`.
 - **Two-layer validation:** Zod schemas in server actions, `check` constraints, triggers and security-definer functions in Postgres.
 - **Idempotent, additive migrations** that never delete or rewrite user data; a running issue's answers survive every deployment.
-- **Internationalisation at the string level:** every user-facing string is written in Turkish and English at the call site, including 142 question prompts and all email templates; each member's emails arrive in their own language.
+- **Internationalisation in four languages:** strings are written in Turkish and English at the call site; Dutch and French come from catalogs keyed by the English text. A test walks the source with the TypeScript compiler and fails if any string lacks a translation. The 142 pool questions exist in all four languages and appear in each reader's own language, as do the emails.
 - **Typesetting as code:** nine newspaper templates driven by design tokens (CSS custom properties), container queries so a template responds to the newspaper's width rather than the viewport, and print CSS that keeps each question on one page and hyphenates justified columns.
 - **Three layers of automated tests, run on every push by GitHub Actions** (`.github/workflows/ci.yml`):
   - `tests/sql/`: the migrations are applied to a fresh Postgres 16 on top of a small Supabase stand-in, three of them a second time to prove idempotency, and 170+ assertions exercise the policies and functions as different users (outsider, member, editor, admin; before and after publication; secret ballots).
-  - `tests/unit/`: the notification and backup pipelines and the Cloudflare mirror run against in-memory fakes of Supabase, Web Push, Google Drive and Cloudinary (`node --test`, no extra framework).
+  - `tests/unit/`: the notification and backup pipelines and the Cloudflare mirror run against in-memory fakes of Supabase, Web Push, Google Drive and Cloudinary (`node --test`, no extra framework); the translation checks cover every interface string and every pool question in all four languages.
   - `tests/e2e/`: Playwright drives a production build at phone and desktop widths through the pages that need no account: landing, privacy, the nine templates in the design-studio demo, print view, offline page and manifest.
   - Plus `eslint`, `tsc --noEmit` and a full `next build`.
 - **Operational honesty:** every background failure is logged with a stable prefix (`[bildirim]`, `[yedek]`, `[giriş]`) and surfaced to the owner where possible, rather than swallowed.

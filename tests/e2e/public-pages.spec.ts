@@ -29,6 +29,28 @@ test.describe("landing page", () => {
     await expect(page.getByRole("link", { name: "Log in" })).toBeVisible();
     await expect(page.locator('footer a[href="/gizlilik"]')).toHaveText("Privacy");
   });
+
+  test("speaks Dutch and French too", async ({ page, context, baseURL }) => {
+    for (const [locale, login, privacy] of [
+      ["nl", "Inloggen", "Privacy"],
+      ["fr", "Se connecter", "Confidentialité"],
+    ]) {
+      await context.addCookies([{ name: "hv-locale", value: locale, url: baseURL! }]);
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.getByRole("link", { name: login })).toBeVisible();
+      await expect(page.locator('footer a[href="/gizlilik"]')).toHaveText(privacy);
+      expect(await noHorizontalScroll(page)).toBe(true);
+    }
+  });
+
+  test("the language buttons switch the page", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "NL", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Inloggen" })).toBeVisible();
+    await page.getByRole("button", { name: "FR", exact: true }).click();
+    await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible();
+  });
 });
 
 test.describe("privacy page", () => {
@@ -55,6 +77,14 @@ test.describe("design studio demo", () => {
       expect(errors).toEqual([]);
     });
   }
+
+  test("the sample issue follows the language", async ({ page, context, baseURL }) => {
+    await context.addCookies([{ name: "hv-locale", value: "fr", url: baseURL! }]);
+    await page.goto("/sablonlar?gorunum=gazete");
+    const paper = page.locator(".np-root");
+    await expect(paper).toContainText("Le Club des Cousins");
+    await expect(paper).toContainText("Qu'est-ce qui t'a le plus fait rire ce mois-ci");
+  });
 
   test("an unknown slug falls back to the classic template", async ({ page }) => {
     await page.goto("/sablonlar?gorunum=yok-boyle-bir-sey");
