@@ -12,7 +12,7 @@ export async function AppHeader({ profile }: { profile: Profile | null }) {
   const name = profile?.display_name ?? t("Ben", "Me");
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line/70 bg-cream/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         <Link href="/gruplar" aria-label={t("Gruplarım", "My groups")}>
           <Logo />
         </Link>
@@ -26,11 +26,12 @@ export async function AppHeader({ profile }: { profile: Profile | null }) {
           <LanguageSwitcher />
           <details className="group relative">
             <summary
-              className="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 pr-3 transition hover:bg-sand [&::-webkit-details-marker]:hidden"
+              className="flex cursor-pointer list-none items-center gap-2 rounded-full p-1 transition hover:bg-sand sm:pr-3 [&::-webkit-details-marker]:hidden"
               aria-label={t("Hesap menüsü", "Account menu")}
             >
               <Avatar name={name} src={profile?.avatar_url} size="sm" />
-              <span className="max-w-32 truncate text-sm font-bold">{name}</span>
+              {/* Telefonda dil düğmelerine yer kalsın diye ad gizli; avatar menüyü açar. */}
+              <span className="hidden max-w-32 truncate text-sm font-bold sm:inline">{name}</span>
             </summary>
             <div className="absolute right-0 mt-2 w-52 overflow-hidden rounded-2xl border border-line bg-paper p-1.5 shadow-lift">
               <Link
