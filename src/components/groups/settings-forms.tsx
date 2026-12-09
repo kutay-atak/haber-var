@@ -1,14 +1,16 @@
 "use client";
 
 import { UserMinus } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useActionState, useState, useTransition } from "react";
-import { deleteGroup, removeMember, setMemberRole, updateGroup } from "@/actions/groups";
+import { deleteGroup, removeMember, setMemberRole, setNewYearTheme, updateGroup } from "@/actions/groups";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { Switch } from "@/components/ui/switch";
 import type { Group, Member, MemberRole } from "@/lib/types";
 import { useT } from "@/components/i18n";
 
@@ -111,6 +113,44 @@ export function MemberManager({
           );
         })}
       </ul>
+    </div>
+  );
+}
+
+/** Yılbaşı teması: açıkken grubun üyeleri uygulamada kar, ışıklar ve logoda şapka görür. */
+export function NewYearThemeSwitch({ groupId, initialOn }: { groupId: string; initialOn: boolean }) {
+  const t = useT();
+  const router = useRouter();
+  const [on, setOn] = useState(initialOn);
+  const [error, setError] = useState<string | null>(null);
+  const [saving, startSaving] = useTransition();
+
+  function toggle(next: boolean) {
+    setOn(next);
+    setError(null);
+    startSaving(async () => {
+      const result = await setNewYearTheme(groupId, next);
+      if (!result.ok) {
+        setOn(!next);
+        setError(result.error);
+        return;
+      }
+      router.refresh();
+    });
+  }
+
+  return (
+    <div className="space-y-3">
+      <label className="flex cursor-pointer items-start justify-between gap-4">
+        <span className="text-sm text-ink-soft">
+          {t(
+            "Açıkken grubun tüm üyeleri uygulamada yağan kar, yılbaşı ışıkları ve logoda bir Noel Baba şapkası görür. Gazete ve PDF'i değişmez.",
+            "When it's on, everyone in the group sees falling snow, New Year lights and a Santa hat on the logo. The newspaper and its PDF stay the same.",
+          )}
+        </span>
+        <Switch checked={on} onChange={toggle} label={t("Yılbaşı teması", "New Year theme")} disabled={saving} />
+      </label>
+      {error ? <Alert tone="error">{error}</Alert> : null}
     </div>
   );
 }

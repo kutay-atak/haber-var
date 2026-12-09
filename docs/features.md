@@ -33,6 +33,7 @@ The result reads less like a chat log and more like a keepsake.
 - Admins can **renew the invite link** at any time, and the old one stops working.
 - **Three roles.** Admins manage the group and its issues. **Editors** help shape the next issue by suggesting questions (see below). Members write and read. Admins choose each person's role in the group settings, and a group always keeps at least one admin.
 - Groups hold up to 50 people.
+- **New Year theme.** An admin can switch it on in the group settings: everyone in the group then sees gently falling snow, twinkling lights under the header and a Santa hat on the logo. The newspaper and its PDF stay the same, and the snow stays off on devices set to reduce motion.
 
 ### Issues
 An *issue* (in Turkish, *sayı*) is one edition of the group's newspaper.

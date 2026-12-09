@@ -7,14 +7,15 @@ import type { Profile } from "@/lib/types";
 import { getT } from "@/lib/i18n-server";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
-export async function AppHeader({ profile }: { profile: Profile | null }) {
+/** newYear: grupta yılbaşı teması açık; logoda şapka, altta ışıklar. */
+export async function AppHeader({ profile, newYear = false }: { profile: Profile | null; newYear?: boolean }) {
   const t = await getT();
   const name = profile?.display_name ?? t("Ben", "Me");
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line/70 bg-cream/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         <Link href="/gruplar" aria-label={t("Gruplarım", "My groups")}>
-          <Logo />
+          <Logo hat={newYear} />
         </Link>
         <nav className="flex items-center gap-1 sm:gap-3">
           <Link
@@ -54,6 +55,7 @@ export async function AppHeader({ profile }: { profile: Profile | null }) {
           </details>
         </nav>
       </div>
+      {newYear ? <div className="hv-lights" aria-hidden="true" /> : null}
     </header>
   );
 }

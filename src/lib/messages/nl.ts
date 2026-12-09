@@ -767,4 +767,6 @@ export const NL: Record<string, string> = {
   "Sad": "Verdrietig",
   "Applause": "Applaus",
   "Fire": "Te gek",
+  "New Year theme": "Nieuwjaarsthema",
+  "When it's on, everyone in the group sees falling snow, New Year lights and a Santa hat on the logo. The newspaper and its PDF stay the same.": "Als dit aanstaat, ziet iedereen in de groep vallende sneeuw, nieuwjaarslichtjes en een kerstmuts op het logo. De krant en de pdf blijven hetzelfde.",
 };

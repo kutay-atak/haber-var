@@ -1,3 +1,4 @@
+import { SantaHat } from "@/components/new-year";
 import { cn } from "@/lib/utils";
 
 /** Katlanmış küçük bir gazete ve "Haber Var" yazısı. */
@@ -13,10 +14,14 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className }: { className?: string }) {
+/** hat: yılbaşı teması açıkken gazetenin köşesinde Noel Baba şapkası. */
+export function Logo({ className, hat = false }: { className?: string; hat?: boolean }) {
   return (
     <span className={cn("inline-flex items-center gap-2", className)}>
-      <LogoMark />
+      <span className="relative flex shrink-0">
+        <LogoMark />
+        {hat ? <SantaHat className="absolute -left-2 -top-3 w-6 -rotate-[20deg]" /> : null}
+      </span>
       <span className="font-display text-[1.45rem] font-bold leading-none tracking-tight">
         Haber <span className="text-terracotta-deep">Var</span>
       </span>

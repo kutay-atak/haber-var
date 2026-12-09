@@ -11,6 +11,7 @@ import type { T } from "@/lib/i18n";
 import { getT } from "@/lib/i18n-server";
 import { mediaPrefix } from "@/lib/media/limits";
 import { createClient } from "@/lib/supabase/server";
+import { withAppTheme } from "@/lib/theme";
 import { isUuid } from "@/lib/utils";
 import type { MemberRole } from "@/lib/types";
 
@@ -118,6 +119,26 @@ export async function setMemberRole(groupId: string, userId: string, role: Membe
   if (error) return { ok: false, error: dbErrorMessage(error, t) };
   if (!data?.length) return { ok: false, error: notAdmin(t) };
   revalidatePath(`/gruplar/${groupId}`, "layout");
+  return { ok: true };
+}
+
+/** Yılbaşı temasını açar ya da kapatır (sadece yöneticiler). Grubun tüm üyeleri görür. */
+export async function setNewYearTheme(groupId: string, on: boolean): Promise<{ ok: true } | { ok: false; error: string }> {
+  const t = await getT();
+  await requireUser();
+  if (!isUuid(groupId) || typeof on !== "boolean") return { ok: false, error: invalid(t) };
+  const supabase = await createClient();
+  const { data: group, error: readError } = await supabase.from("groups").select("default_design").eq("id", groupId).maybeSingle();
+  if (readError) return { ok: false, error: dbErrorMessage(readError, t) };
+  if (!group) return { ok: false, error: notAdmin(t) };
+  const { data, error } = await supabase
+    .from("groups")
+    .update({ default_design: withAppTheme(group.default_design, on ? "newyear" : null) })
+    .eq("id", groupId)
+    .select("id");
+  if (error) return { ok: false, error: dbErrorMessage(error, t) };
+  if (!data?.length) return { ok: false, error: notAdmin(t) };
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

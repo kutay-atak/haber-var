@@ -767,4 +767,6 @@ export const FR: Record<string, string> = {
   "Sad": "Triste",
   "Applause": "Bravo",
   "Fire": "Génial",
+  "New Year theme": "Thème du Nouvel An",
+  "When it's on, everyone in the group sees falling snow, New Year lights and a Santa hat on the logo. The newspaper and its PDF stay the same.": "Quand il est activé, tout le groupe voit de la neige qui tombe, des guirlandes lumineuses et un bonnet de père Noël sur le logo. Le journal et son PDF ne changent pas.",
 };

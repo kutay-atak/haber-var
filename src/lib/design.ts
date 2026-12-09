@@ -12,6 +12,7 @@ import {
   type ShapeId,
 } from "@/lib/design-options";
 import type { NewsMedia, NewsPerson, NewspaperData, VoteResults } from "@/lib/newspaper";
+import { appThemeOf, withAppTheme } from "@/lib/theme";
 import type { TemplateId } from "@/lib/types";
 
 // Gazete tasarım ayarları. Veritabanında issues.design ve groups.default_design
@@ -70,9 +71,12 @@ export function parseDesign(raw: unknown): NewspaperDesign {
 
 export const DEFAULT_DESIGN: NewspaperDesign = parseDesign({});
 
-/** Grubun varsayılanına sadece her sayıda tekrar edecek ayarlar geçer. */
-export function toGroupDefault(design: NewspaperDesign): NewspaperDesign {
-  return { ...design, editorNote: "", cover: "auto" };
+/**
+ * Grubun varsayılanına sadece her sayıda tekrar edecek ayarlar geçer. previous: grubun şu anki
+ * varsayılanı; içindeki uygulama teması (yılbaşı) korunur.
+ */
+export function toGroupDefault(design: NewspaperDesign, previous?: unknown): Record<string, unknown> {
+  return withAppTheme({ ...design, editorNote: "", cover: "auto" }, appThemeOf(previous));
 }
 
 // ── Renk yardımcıları ─────────────────────────────────────────────────────

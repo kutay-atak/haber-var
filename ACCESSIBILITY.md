@@ -16,6 +16,7 @@ Haber Var is meant for groups that include grandparents as well as teenagers, so
 - Standard buttons are at least 44 px tall; small secondary buttons (36 px) are kept for low-stakes actions such as "Later".
 - Text can be enlarged in the browser; layouts use relative units and container queries, and the newspaper offers three text sizes in the design studio.
 - Photos carry alternative text derived from the question and author; decorative emoji are hidden from assistive technology with `aria-hidden`.
+- The optional New Year theme is decoration only: it never blocks taps or clicks, is hidden from screen readers, stays out of print, and its snow stays off when the system asks for reduced motion.
 - Four languages (Turkish, English, Dutch, French) are available for the interface, the question pool and emails. The page's `lang` attribute follows the chosen language, so screen readers pronounce the text correctly.
 
 ## Known limitations

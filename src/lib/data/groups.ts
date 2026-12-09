@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
+import type { AppTheme } from "@/lib/theme";
 import type { Group, Issue, IssueSchedule, Member, MemberRole } from "@/lib/types";
 
 export type IssueSummary = Pick<
@@ -100,4 +101,14 @@ export async function getSchedule(groupId: string): Promise<IssueSchedule | null
     .eq("group_id", groupId)
     .maybeSingle();
   return (data as IssueSchedule | null) ?? null;
+}
+
+/**
+ * Üyesi olduğun gruplardan birinde yönetici yılbaşı temasını açtıysa "newyear" (RLS sadece kendi
+ * gruplarını gösterir). Süs olduğu için okunamazsa tema kapalı sayılır, sayfa bozulmaz.
+ */
+export async function getMyAppTheme(): Promise<AppTheme | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("groups").select("theme:default_design->>appTheme");
+  return (data ?? []).some((g) => g.theme === "newyear") ? "newyear" : null;
 }

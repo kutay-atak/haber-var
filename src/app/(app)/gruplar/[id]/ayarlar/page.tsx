@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { InviteCard } from "@/components/groups/invite-card";
 import { ScheduleCard } from "@/components/groups/schedule-card";
-import { DeleteGroupForm, GroupSettingsForm, MemberManager } from "@/components/groups/settings-forms";
+import { DeleteGroupForm, GroupSettingsForm, MemberManager, NewYearThemeSwitch } from "@/components/groups/settings-forms";
 import { TemplateThumb } from "@/components/issues/template-picker";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, SectionTitle } from "@/components/ui/card";
@@ -17,6 +17,7 @@ import { appUrl } from "@/lib/server-env";
 import { isUuid } from "@/lib/utils";
 import { getLocale, getT } from "@/lib/i18n-server";
 import { translator } from "@/lib/i18n";
+import { appThemeOf } from "@/lib/theme";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -64,6 +65,11 @@ export default async function GroupSettingsPage({ params }: PageProps<"/gruplar/
             </ButtonLink>
           </div>
         </div>
+      </Card>
+
+      <Card className="space-y-4">
+        <SectionTitle>🎄 {t("Yılbaşı teması", "New Year theme")}</SectionTitle>
+        <NewYearThemeSwitch groupId={id} initialOn={appThemeOf(data.group.default_design) === "newyear"} />
       </Card>
 
       <Card className="space-y-4">
