@@ -67,10 +67,13 @@ export default async function GroupSettingsPage({ params }: PageProps<"/gruplar/
         </div>
       </Card>
 
-      <Card className="space-y-4">
-        <SectionTitle>🎄 {t("Yılbaşı teması", "New Year theme")}</SectionTitle>
-        <NewYearThemeSwitch groupId={id} initialOn={appThemeOf(data.group.default_design) === "newyear"} />
-      </Card>
+      {/* Sadece grubu kuran kişi görür (diğer yöneticiler değil); sunucu tarafı da aynı kontrolü yapar. */}
+      {data.group.created_by === user.id ? (
+        <Card className="space-y-4">
+          <SectionTitle>🎄 {t("Yılbaşı teması", "New Year theme")}</SectionTitle>
+          <NewYearThemeSwitch groupId={id} initialOn={appThemeOf(data.group.default_design) === "newyear"} />
+        </Card>
+      ) : null}
 
       <Card className="space-y-4">
         <SectionTitle>🔁 {t("Otomatik sayılar", "Automatic issues")}</SectionTitle>

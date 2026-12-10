@@ -122,15 +122,27 @@ export async function setMemberRole(groupId: string, userId: string, role: Membe
   return { ok: true };
 }
 
-/** Yılbaşı temasını açar ya da kapatır (sadece yöneticiler). Grubun tüm üyeleri görür. */
+/**
+ * Yılbaşı temasını açar ya da kapatır; grubun tüm üyeleri görür. Sadece grubu kuran kişi değiştirebilir,
+ * diğer yöneticiler ayarı görmez bile.
+ */
 export async function setNewYearTheme(groupId: string, on: boolean): Promise<{ ok: true } | { ok: false; error: string }> {
   const t = await getT();
-  await requireUser();
+  const user = await requireUser();
   if (!isUuid(groupId) || typeof on !== "boolean") return { ok: false, error: invalid(t) };
   const supabase = await createClient();
-  const { data: group, error: readError } = await supabase.from("groups").select("default_design").eq("id", groupId).maybeSingle();
+  const { data: group, error: readError } = await supabase
+    .from("groups")
+    .select("default_design, created_by")
+    .eq("id", groupId)
+    .maybeSingle();
   if (readError) return { ok: false, error: dbErrorMessage(readError, t) };
-  if (!group) return { ok: false, error: notAdmin(t) };
+  if (!group || group.created_by !== user.id) {
+    return {
+      ok: false,
+      error: t("Yılbaşı temasını sadece grubu kuran kişi değiştirebilir.", "Only the person who created the group can change the New Year theme."),
+    };
+  }
   const { data, error } = await supabase
     .from("groups")
     .update({ default_design: withAppTheme(group.default_design, on ? "newyear" : null) })

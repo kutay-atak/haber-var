@@ -548,9 +548,41 @@
   }
 }
 
-/* ── Yılbaşı teması (grup ayarlarından yönetici açar) ──────────────────────
-   Yağan kar ve üst çubuğun altında yanıp sönen ışıklar. Sadece süs: tıklamaları
-   engellemez, baskıda görünmez, hareketi azaltmayı seçenlerde kar yağmaz. */
+/* ── Yılbaşı teması (grubu kuran kişi grup ayarlarından açar) ──────────────
+   Yılbaşı renkleri, yağan kar ve üst çubuğun altında yanıp sönen ışıklar. Sadece süs:
+   tıklamaları engellemez, baskıda görünmez, hareketi azaltmayı seçenlerde kar yağmaz. */
+
+/* Yılbaşı paleti: tema açıkken (kar katmanı .hv-newyear sayfadayken, bkz. components/new-year.tsx)
+   uygulamanın renkleri değişir. Roller aynı kalır: terracotta → yılbaşı kırmızısı, sage → çam
+   yeşili, mustard → altın, krem → kar beyazı. Her yazı/arka plan çifti varsayılan paletteki kadar
+   ya da daha okunaklı (AA ≥ 4.5). Gazete kendi --np-* renklerini kullandığı için değişmez. */
+:root:has(.hv-newyear) {
+  --color-cream: #f3f6fb;
+  --color-paper: #ffffff;
+  --color-sand: #e8eef6;
+  --color-line: #d5dfeb;
+
+  --color-terracotta: #d9473c;
+  --color-terracotta-deep: #b52a22;
+  --color-terracotta-ink: #92211a;
+  --color-terracotta-soft: #fbe3e0;
+  --color-sage: #5aa37c;
+  --color-sage-deep: #1f6a45;
+  --color-sage-soft: #dcefe3;
+  --color-mustard: #f3cb5f;
+  --color-mustard-ink: #765008;
+  --color-mustard-soft: #fcf1cf;
+  --color-sky: #a7c7e7;
+  --color-sky-ink: #285a86;
+  --color-sky-soft: #e2eefa;
+  --color-blush: #f7dde2;
+  --color-blush-ink: #93364f;
+}
+:root:has(.hv-newyear) body {
+  /* Defter noktaları yerine buz mavisi, biraz daha iri "kar" noktaları */
+  background-image: radial-gradient(rgb(70 110 160 / 0.09) 1.2px, transparent 1.3px);
+}
+
 .hv-snow {
   position: fixed;
   inset: 0;

@@ -53,7 +53,7 @@ export interface GroupPageData {
 export const getGroupPageData = cache(async (groupId: string, userId: string): Promise<GroupPageData | null> => {
   const supabase = await createClient();
   const [groupRes, membersRes, issuesRes] = await Promise.all([
-    supabase.from("groups").select("id, name, description, default_template, default_design, created_at").eq("id", groupId).maybeSingle(),
+    supabase.from("groups").select("id, name, description, default_template, default_design, created_by, created_at").eq("id", groupId).maybeSingle(),
     supabase.from("group_members").select(MEMBER_FIELDS).eq("group_id", groupId).order("joined_at"),
     supabase.from("issues").select(ISSUE_SUMMARY).eq("group_id", groupId).order("number", { ascending: false }),
   ]);
@@ -104,7 +104,7 @@ export async function getSchedule(groupId: string): Promise<IssueSchedule | null
 }
 
 /**
- * Üyesi olduğun gruplardan birinde yönetici yılbaşı temasını açtıysa "newyear" (RLS sadece kendi
+ * Üyesi olduğun gruplardan birinde kurucusu yılbaşı temasını açtıysa "newyear" (RLS sadece kendi
  * gruplarını gösterir). Süs olduğu için okunamazsa tema kapalı sayılır, sayfa bozulmaz.
  */
 export async function getMyAppTheme(): Promise<AppTheme | null> {

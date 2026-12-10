@@ -768,5 +768,7 @@ export const FR: Record<string, string> = {
   "Applause": "Bravo",
   "Fire": "Génial",
   "New Year theme": "Thème du Nouvel An",
-  "When it's on, everyone in the group sees falling snow, New Year lights and a Santa hat on the logo. The newspaper and its PDF stay the same.": "Quand il est activé, tout le groupe voit de la neige qui tombe, des guirlandes lumineuses et un bonnet de père Noël sur le logo. Le journal et son PDF ne changent pas.",
+  "When it's on, everyone in the group sees the app in New Year colors, with falling snow, string lights and a Santa hat on the logo. The newspaper and its PDF stay the same.": "Quand il est activé, tout le groupe voit l'application aux couleurs du Nouvel An, avec de la neige qui tombe, des guirlandes lumineuses et un bonnet de père Noël sur le logo. Le journal et son PDF ne changent pas.",
+  "Only you see this setting, because you created the group; other admins don't.": "Ce réglage n'est visible que par toi, car c'est toi qui as créé le groupe\u00a0; les autres administrateurs ne le voient pas.",
+  "Only the person who created the group can change the New Year theme.": "Seule la personne qui a créé le groupe peut changer le thème du Nouvel An.",
 };

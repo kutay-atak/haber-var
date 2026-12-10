@@ -33,6 +33,8 @@ export interface Group {
   default_template: TemplateId;
   /** Gazete tasarım stüdyosu ayarları (bkz. src/lib/design.ts) */
   default_design: unknown;
+  /** Grubu kuran kişi (hesabı silinirse null) */
+  created_by: string | null;
   created_at: string;
 }
 

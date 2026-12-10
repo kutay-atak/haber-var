@@ -768,5 +768,7 @@ export const NL: Record<string, string> = {
   "Applause": "Applaus",
   "Fire": "Te gek",
   "New Year theme": "Nieuwjaarsthema",
-  "When it's on, everyone in the group sees falling snow, New Year lights and a Santa hat on the logo. The newspaper and its PDF stay the same.": "Als dit aanstaat, ziet iedereen in de groep vallende sneeuw, nieuwjaarslichtjes en een kerstmuts op het logo. De krant en de pdf blijven hetzelfde.",
+  "When it's on, everyone in the group sees the app in New Year colors, with falling snow, string lights and a Santa hat on the logo. The newspaper and its PDF stay the same.": "Als dit aanstaat, ziet iedereen in de groep de app in nieuwjaarskleuren, met vallende sneeuw, lichtjes en een kerstmuts op het logo. De krant en de pdf blijven hetzelfde.",
+  "Only you see this setting, because you created the group; other admins don't.": "Alleen jij ziet deze instelling, omdat jij de groep hebt aangemaakt; andere beheerders niet.",
+  "Only the person who created the group can change the New Year theme.": "Alleen wie de groep heeft aangemaakt, kan het nieuwjaarsthema wijzigen.",
 };

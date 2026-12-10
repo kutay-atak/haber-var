@@ -117,7 +117,7 @@ export function MemberManager({
   );
 }
 
-/** Yılbaşı teması: açıkken grubun üyeleri uygulamada kar, ışıklar ve logoda şapka görür. */
+/** Yılbaşı teması: açıkken grubun üyeleri uygulamayı yılbaşı renkleriyle, kar, ışıklar ve logoda şapkayla görür. */
 export function NewYearThemeSwitch({ groupId, initialOn }: { groupId: string; initialOn: boolean }) {
   const t = useT();
   const router = useRouter();
@@ -144,12 +144,18 @@ export function NewYearThemeSwitch({ groupId, initialOn }: { groupId: string; in
       <label className="flex cursor-pointer items-start justify-between gap-4">
         <span className="text-sm text-ink-soft">
           {t(
-            "Açıkken grubun tüm üyeleri uygulamada yağan kar, yılbaşı ışıkları ve logoda bir Noel Baba şapkası görür. Gazete ve PDF'i değişmez.",
-            "When it's on, everyone in the group sees falling snow, New Year lights and a Santa hat on the logo. The newspaper and its PDF stay the same.",
+            "Açıkken grubun tüm üyeleri uygulamayı yılbaşı renkleriyle görür: yağan kar, ışıklar ve logoda Noel Baba şapkası. Gazete ve PDF'i değişmez.",
+            "When it's on, everyone in the group sees the app in New Year colors, with falling snow, string lights and a Santa hat on the logo. The newspaper and its PDF stay the same.",
           )}
         </span>
         <Switch checked={on} onChange={toggle} label={t("Yılbaşı teması", "New Year theme")} disabled={saving} />
       </label>
+      <p className="text-xs text-ink-soft">
+        {t(
+          "Bu ayarı grubu kuran kişi olarak yalnızca sen görürsün; diğer yöneticiler göremez.",
+          "Only you see this setting, because you created the group; other admins don't.",
+        )}
+      </p>
       {error ? <Alert tone="error">{error}</Alert> : null}
     </div>
   );

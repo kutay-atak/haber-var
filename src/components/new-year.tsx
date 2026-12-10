@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
-// Yılbaşı teması: grubun yöneticisi ayarlardan açınca üyelerin ekranında yağan kar,
+// Yılbaşı teması: grubu kuran kişi ayarlardan açınca üyelerin ekranında yağan kar,
 // üst çubukta ışıklar (globals.css: .hv-snow, .hv-lights) ve logoda bir Noel Baba şapkası.
 
 /** Sabit "rastgele" sayılar: kar taneleri her sayfada aynı yerlerden başlar. */
@@ -22,7 +22,7 @@ const FLAKES = Array.from({ length: 28 }, (_, i) => ({
 
 export function Snowfall() {
   return (
-    <div className="hv-snow" aria-hidden="true">
+    <div className="hv-snow hv-newyear" aria-hidden="true">
       {FLAKES.map((f, i) => (
         <span
           key={i}
