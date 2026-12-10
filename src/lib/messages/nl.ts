@@ -775,6 +775,10 @@ export const NL: Record<string, string> = {
   "Valentine's Day": "Valentijnsdag",
   "Celebration": "Feest",
   "Halloween": "Halloween",
-  "The theme you pick decorates the app for everyone in the group: colors, floating decorations, the top bar and the logo. The newspaper and its PDF stay the same.": "Het thema dat je kiest, versiert de app voor iedereen in de groep: kleuren, zwevende versieringen, de bovenbalk en het logo. De krant en de pdf blijven hetzelfde.",
+  "Automatic (by date)": "Automatisch (op datum)",
+  "Right now: {0}": "Nu: {0}",
+  "No theme right now.": "Nu geen thema.",
+  "The theme decorates the app for everyone in the group: colors, the top bar, the logo and decorations that float for 5 seconds each time the app opens. The newspaper and its PDF stay the same.": "Het thema versiert de app voor iedereen in de groep: kleuren, de bovenbalk, het logo en versieringen die 5 seconden zweven telkens als de app opent. De krant en de pdf blijven hetzelfde.",
+  "On Automatic, the theme turns itself on and off by date: New Year from 1 December to 3 January, Valentine's Day from 7 to 15 February, Halloween from 24 October to 1 November, and Celebration around the group's anniversary. If you pick a theme yourself, it stays on whatever the date.": "Op Automatisch gaat het thema vanzelf aan en uit op datum: Nieuwjaar van 1 december tot 3 januari, Valentijnsdag van 7 tot 15 februari, Halloween van 24 oktober tot 1 november, en Feest rond de verjaardag van de groep. Kies je zelf een thema, dan blijft het aan, wat de datum ook is.",
   "Only the person who created the group can change the app theme.": "Alleen wie de groep heeft aangemaakt, kan het app-thema wijzigen.",
 };

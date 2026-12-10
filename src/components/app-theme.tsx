@@ -1,12 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { AppTheme } from "@/lib/theme";
+import { ThemeIntro } from "@/components/theme-intro";
 import { cn } from "@/lib/utils";
 
-// Uygulama temaları (grubu kuran kişi grup ayarlarından seçer). Her temanın üç süsü var:
-//  • ThemeEffects: ekranda süzülen kar, kalpler, konfeti ya da yarasalar (globals.css: .hv-fx)
-//  • ThemeGarland: üst çubuğun altında asılı ışıklar, kalpler, flamalar ya da balkabakları
+// Uygulama temaları (grubu kuran kişi grup ayarlarından seçer ya da tarihe göre kendiliğinden
+// açılır; bkz. lib/theme.ts). Her temanın üç süsü var:
+//  • ThemeEffects: ekranda süzülen kar, kalpler, konfeti ya da yarasalar (globals.css: .hv-fx);
+//    dikkat dağıtmasınlar diye yalnızca uygulama açıldıktan sonraki ilk 5 saniye
+//  • ThemeGarland: üst çubuğun altında asılı ışıklar, kalpler, flamalar ya da balkabakları;
+//    ışıklar da ilk 5 saniye yanıp söner, sonra sabit kalır
 //  • LogoAccessory: logodaki küçük gazeteye Noel Baba şapkası, kalp, parti ya da cadı şapkası
-// Renk paletleri globals.css'te; süs katmanındaki .hv-theme-… sınıfına bakarlar.
+// Renk paletleri globals.css'te; ThemeEffects'in koyduğu .hv-theme-… işaretine bakarlar.
 
 /** Sabit "rastgele" sayılar: süsler her sayfada aynı yerlerden başlar, sunucu ve tarayıcı aynı HTML'i üretir. */
 const random = (i: number, salt: number) => {
@@ -113,22 +117,30 @@ function pieces(theme: AppTheme): Piece[] {
   }
 }
 
-/** Ekranın üstünde süzülen süsler. Tıklamaları engellemez; .hv-theme-… sınıfı renk paletini de açar. */
+/**
+ * Ekranın üstünde süzülen süsler: yalnızca uygulama açıldıktan (ya da tema değiştikten) sonraki ilk
+ * 5 saniye. Tıklamaları engellemez. Gizli .hv-theme-… işareti sayfada kalır, renk paletini o açar.
+ */
 export function ThemeEffects({ theme }: { theme: AppTheme }) {
   return (
-    <div className={`hv-fx hv-theme-${theme}`} aria-hidden="true">
-      {pieces(theme).map((p, i) => (
-        <span key={i} style={p.style}>
-          {p.shape}
-        </span>
-      ))}
-    </div>
+    <>
+      <span hidden className={`hv-theme-${theme}`} />
+      <ThemeIntro key={theme}>
+        <div className={`hv-fx hv-fx-${theme}`} aria-hidden="true">
+          {pieces(theme).map((p, i) => (
+            <span key={i} style={p.style}>
+              {p.shape}
+            </span>
+          ))}
+        </div>
+      </ThemeIntro>
+    </>
   );
 }
 
 // ── Üst çubuğun altındaki süsleme: 96×18'lik desen yan yana tekrarlanır ───────────────────
 // Her katman ayrı bir desen; "twinkle" (ışık gibi yanıp söner) ya da "glow" (yavaşça parlar)
-// katmanlar CSS ile canlanır. "late" katman yarım tur geriden gelir.
+// katmanlar CSS ile ilk 5 saniye canlanır. "late" katman yarım tur geriden gelir.
 
 interface GarlandLayer {
   shapes: ReactNode;
@@ -229,7 +241,8 @@ const GARLANDS: Record<AppTheme, GarlandLayer[]> = {
 export function ThemeGarland({ theme }: { theme: AppTheme }) {
   const layers = GARLANDS[theme];
   return (
-    <svg className="hv-garland" aria-hidden="true" focusable="false">
+    // key: tema değişince süsleme yeniden kurulur, ışıklar yeniden 5 saniye yanıp söner.
+    <svg key={theme} className="hv-garland" aria-hidden="true" focusable="false">
       <defs>
         {layers.map((layer, i) => (
           <pattern key={i} id={`hv-garland-${i}`} width="96" height="18" patternUnits="userSpaceOnUse">

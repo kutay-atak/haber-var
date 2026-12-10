@@ -17,7 +17,8 @@ import { appUrl } from "@/lib/server-env";
 import { isUuid } from "@/lib/utils";
 import { getLocale, getT } from "@/lib/i18n-server";
 import { translator } from "@/lib/i18n";
-import { appThemeOf } from "@/lib/theme";
+import { requestTime } from "@/lib/format";
+import { seasonalTheme, themeChoiceOf } from "@/lib/theme";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
@@ -71,7 +72,11 @@ export default async function GroupSettingsPage({ params }: PageProps<"/gruplar/
       {data.group.created_by === user.id ? (
         <Card className="space-y-4">
           <SectionTitle>🎨 {t("Uygulama teması", "App theme")}</SectionTitle>
-          <AppThemeSelect groupId={id} initial={appThemeOf(data.group.default_design)} />
+          <AppThemeSelect
+            groupId={id}
+            initial={themeChoiceOf(data.group.default_design)}
+            autoToday={seasonalTheme(requestTime(), data.group.created_at)}
+          />
         </Card>
       ) : null}
 

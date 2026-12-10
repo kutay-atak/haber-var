@@ -16,7 +16,7 @@ Haber Var is meant for groups that include grandparents as well as teenagers, so
 - Standard buttons are at least 44 px tall; small secondary buttons (36 px) are kept for low-stakes actions such as "Later".
 - Text can be enlarged in the browser; layouts use relative units and container queries, and the newspaper offers three text sizes in the design studio.
 - Photos carry alternative text derived from the question and author; decorative emoji are hidden from assistive technology with `aria-hidden`.
-- The optional app themes (New Year, Valentine's Day, Celebration, Halloween) are decoration only: they never block taps or clicks, are hidden from screen readers, stay out of print, and their floating decorations stay off when the system asks for reduced motion. Each theme's colors keep every text/background pair at least as readable as the default palette (WCAG AA), and focus rings stay at 3:1 or more.
+- The optional app themes (New Year, Valentine's Day, Celebration, Halloween) are decoration only: they never block taps or clicks, are hidden from screen readers and stay out of print. Their motion stops within 5 seconds (WCAG 2.2.2): the floating decorations fade out and are removed, and the garland's lights stop blinking. Nothing moves at all when the system asks for reduced motion. Each theme's colors keep every text/background pair at least as readable as the default palette (WCAG AA), and focus rings stay at 3:1 or more.
 - Four languages (Turkish, English, Dutch, French) are available for the interface, the question pool and emails. The page's `lang` attribute follows the chosen language, so screen readers pronounce the text correctly.
 
 ## Known limitations

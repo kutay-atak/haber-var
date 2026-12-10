@@ -11,7 +11,7 @@ import type { T } from "@/lib/i18n";
 import { getT } from "@/lib/i18n-server";
 import { mediaPrefix } from "@/lib/media/limits";
 import { createClient } from "@/lib/supabase/server";
-import { isAppTheme, withAppTheme } from "@/lib/theme";
+import { isThemeChoice, withThemeChoice } from "@/lib/theme";
 import { isUuid } from "@/lib/utils";
 import type { MemberRole } from "@/lib/types";
 
@@ -123,13 +123,13 @@ export async function setMemberRole(groupId: string, userId: string, role: Membe
 }
 
 /**
- * Uygulama temasını seçer (null: tema yok); grubun tüm üyeleri görür. Sadece grubu kuran kişi
- * değiştirebilir, diğer yöneticiler ayarı görmez bile.
+ * Uygulama temasını seçer: otomatik (tarihe göre), yok ya da bir tema; grubun tüm üyeleri görür.
+ * Sadece grubu kuran kişi değiştirebilir, diğer yöneticiler ayarı görmez bile.
  */
-export async function setAppTheme(groupId: string, theme: string | null): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function setAppTheme(groupId: string, choice: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const t = await getT();
   const user = await requireUser();
-  if (!isUuid(groupId) || (theme !== null && !isAppTheme(theme))) return { ok: false, error: invalid(t) };
+  if (!isUuid(groupId) || !isThemeChoice(choice)) return { ok: false, error: invalid(t) };
   const supabase = await createClient();
   const { data: group, error: readError } = await supabase
     .from("groups")
@@ -145,7 +145,7 @@ export async function setAppTheme(groupId: string, theme: string | null): Promis
   }
   const { data, error } = await supabase
     .from("groups")
-    .update({ default_design: withAppTheme(group.default_design, theme) })
+    .update({ default_design: withThemeChoice(group.default_design, choice) })
     .eq("id", groupId)
     .select("id");
   if (error) return { ok: false, error: dbErrorMessage(error, t) };

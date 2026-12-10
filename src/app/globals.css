@@ -551,10 +551,11 @@
 /* ── Uygulama temaları (grubu kuran kişi grup ayarlarından seçer) ──────────
    Her tema: renk paleti, ekranda süzülen süsler (.hv-fx), üst çubuğun altında bir süsleme
    (.hv-garland) ve logoda bir aksesuar; bkz. components/app-theme.tsx. Sadece süs: tıklamaları
-   engellemez, ekran okuyuculardan gizlidir, baskıda görünmez, hareketi azaltmayı seçenlerde
-   süzülen süsler gizlenir.
+   engellemez, ekran okuyuculardan gizlidir, baskıda görünmez. Hareket yalnızca uygulama
+   açıldıktan sonraki ilk 5 saniye: süzülen süsler sonra kaybolur, süslemenin ışıkları sabitlenir.
+   Hareketi azaltmayı seçenlerde hiç hareket yok.
 
-   Paletler, tema seçiliyken (süs katmanının .hv-theme-… sınıfı sayfadayken) uygulamanın
+   Paletler, tema açıkken (ThemeEffects'in gizli .hv-theme-… işareti sayfadayken) uygulamanın
    renklerini değiştirir. Roller aynı kalır: terracotta ana renk, sage başarı yeşili, sky bilgi
    rengi… Her yazı/arka plan çifti varsayılan paletteki kadar ya da daha okunaklı (AA ≥ 4.5),
    odak halkası ≥ 3:1. Gazete kendi --np-* renklerini kullandığı için değişmez. */
@@ -658,13 +659,21 @@
 }
 
 /* Süzülen süsler: her parçanın yeri, hızı (--dur), gecikmesi (--delay) ve yana kayması
-   (--drift) bileşende; hareket burada. */
+   (--drift) bileşende; hareket burada. Katman açıldıktan 5 saniye sonra solarak kaybolur;
+   bileşen de o anda onu sayfadan kaldırır (theme-intro.tsx). */
 .hv-fx {
   position: fixed;
   inset: 0;
   z-index: 40;
   overflow: hidden;
   pointer-events: none;
+  animation: hv-fx-out 0.8s ease-in 4.2s forwards;
+}
+@keyframes hv-fx-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 .hv-fx > span {
   position: absolute;
@@ -681,7 +690,7 @@
   height: 100%;
 }
 /* Kar taneleri yukarıdan düşer */
-.hv-theme-newyear > span {
+.hv-fx-newyear > span {
   top: -12px;
   border-radius: 9999px;
   background: #fff;
@@ -689,17 +698,17 @@
   animation-name: hv-fall;
 }
 /* Kalpler aşağıdan yukarı süzülür */
-.hv-theme-valentine > span {
+.hv-fx-valentine > span {
   top: 100%;
   animation-name: hv-rise;
 }
 /* Konfeti dönerek düşer */
-.hv-theme-celebration > span {
+.hv-fx-celebration > span {
   top: -16px;
   animation-name: hv-tumble;
 }
 /* Yarasalar soldan sağa geçerken hafifçe inip kalkar ve kanat çırpar */
-.hv-theme-halloween > span {
+.hv-fx-halloween > span {
   left: -48px;
   animation-name: hv-fly, hv-bob;
   animation-duration: var(--dur), var(--bob);
@@ -707,7 +716,7 @@
   animation-timing-function: linear, ease-in-out;
   animation-direction: normal, alternate;
 }
-.hv-theme-halloween svg {
+.hv-fx-halloween svg {
   transform-origin: 50% 40%;
   animation: hv-flap var(--flap, 0.6s) ease-in-out infinite alternate;
 }
@@ -745,7 +754,8 @@
   }
 }
 
-/* Üst çubuğun altındaki süsleme */
+/* Üst çubuğun altındaki süsleme: ışıklar 5 saniye yanıp söner (çift sayıda tur, sonunda yanık
+   kalırlar), sonra sabit. */
 .hv-garland {
   position: absolute;
   inset-inline: 0;
@@ -756,13 +766,13 @@
   pointer-events: none;
 }
 .hv-garland .hv-twinkle {
-  animation: hv-twinkle 1.6s ease-in-out infinite alternate;
+  animation: hv-twinkle 1.25s ease-in-out 4 alternate;
 }
 .hv-garland .hv-glow {
-  animation: hv-glow 2.4s ease-in-out infinite alternate;
+  animation: hv-glow 2.5s ease-in-out 2 alternate;
 }
 .hv-garland .hv-late {
-  animation-delay: -1.6s;
+  animation-delay: -1.25s;
 }
 @keyframes hv-twinkle {
   to {
@@ -778,6 +788,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hv-fx {
     display: none;
+  }
+  .hv-garland * {
+    animation: none;
   }
 }
 @media print {

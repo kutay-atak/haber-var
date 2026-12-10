@@ -775,6 +775,10 @@ export const FR: Record<string, string> = {
   "Valentine's Day": "Saint-Valentin",
   "Celebration": "Fête",
   "Halloween": "Halloween",
-  "The theme you pick decorates the app for everyone in the group: colors, floating decorations, the top bar and the logo. The newspaper and its PDF stay the same.": "Le thème que tu choisis décore l'application pour tout le groupe\u00a0: couleurs, décorations flottantes, barre du haut et logo. Le journal et son PDF ne changent pas.",
+  "Automatic (by date)": "Automatique (selon la date)",
+  "Right now: {0}": "En ce moment\u00a0: {0}",
+  "No theme right now.": "Aucun thème en ce moment.",
+  "The theme decorates the app for everyone in the group: colors, the top bar, the logo and decorations that float for 5 seconds each time the app opens. The newspaper and its PDF stay the same.": "Le thème décore l'application pour tout le groupe\u00a0: couleurs, barre du haut, logo et décorations qui flottent 5\u00a0secondes à chaque ouverture de l'application. Le journal et son PDF ne changent pas.",
+  "On Automatic, the theme turns itself on and off by date: New Year from 1 December to 3 January, Valentine's Day from 7 to 15 February, Halloween from 24 October to 1 November, and Celebration around the group's anniversary. If you pick a theme yourself, it stays on whatever the date.": "En mode Automatique, le thème s'active et se désactive tout seul selon la date\u00a0: Nouvel An du 1er décembre au 3 janvier, Saint-Valentin du 7 au 15 février, Halloween du 24 octobre au 1er novembre, et Fête autour de l'anniversaire du groupe. Si tu choisis toi-même un thème, il reste actif quelle que soit la date.",
   "Only the person who created the group can change the app theme.": "Seule la personne qui a créé le groupe peut changer le thème de l'application.",
 };

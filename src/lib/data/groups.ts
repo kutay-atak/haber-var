@@ -1,7 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
-import { type AppTheme, isAppTheme } from "@/lib/theme";
+import { requestTime } from "@/lib/format";
+import { type AppTheme, effectiveTheme, toThemeChoice } from "@/lib/theme";
 import type { Group, Issue, IssueSchedule, Member, MemberRole } from "@/lib/types";
 
 export type IssueSummary = Pick<
@@ -104,12 +105,20 @@ export async function getSchedule(groupId: string): Promise<IssueSchedule | null
 }
 
 /**
- * Üyesi olduğun gruplardan birinde kurucusu bir uygulama teması seçtiyse o tema (RLS sadece kendi
- * gruplarını gösterir; birden çok grupta farklı tema varsa en eski grubunki). Süs olduğu için
- * okunamazsa tema yok sayılır, sayfa bozulmaz.
+ * Uygulamanın şu anki teması: üyesi olduğun gruplardan, kurucusunun seçimine ve bugünün tarihine
+ * göre teması açık olan ilkininki (RLS sadece kendi gruplarını gösterir; birden çok grupta farklı
+ * tema açıksa en eski grubunki). Süs olduğu için okunamazsa tema yok sayılır, sayfa bozulmaz.
  */
 export async function getMyAppTheme(): Promise<AppTheme | null> {
   const supabase = await createClient();
-  const { data } = await supabase.from("groups").select("theme:default_design->>appTheme").order("created_at");
-  return (data ?? []).map((g) => g.theme).find(isAppTheme) ?? null;
+  const { data } = await supabase
+    .from("groups")
+    .select("created_at, choice:default_design->>appTheme")
+    .order("created_at");
+  const now = requestTime();
+  for (const group of data ?? []) {
+    const theme = effectiveTheme(toThemeChoice(group.choice), now, group.created_at);
+    if (theme) return theme;
+  }
+  return null;
 }

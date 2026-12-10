@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { type AppTheme, isAppTheme } from "@/lib/theme";
+import { APP_THEMES, type AppTheme, isThemeChoice, type ThemeChoice } from "@/lib/theme";
 import type { Group, Member, MemberRole } from "@/lib/types";
 import { useT } from "@/components/i18n";
 
@@ -117,30 +117,46 @@ export function MemberManager({
   );
 }
 
-/** Uygulama teması: grubun tüm üyeleri uygulamayı seçilen temanın renkleri ve süsleriyle görür. */
-export function AppThemeSelect({ groupId, initial }: { groupId: string; initial: AppTheme | null }) {
+/**
+ * Uygulama teması: grubun tüm üyeleri uygulamayı temanın renkleri ve süsleriyle görür. autoToday:
+ * Otomatik seçiliyken bugün açık olan tema (sunucu hesaplar).
+ */
+export function AppThemeSelect({
+  groupId,
+  initial,
+  autoToday,
+}: {
+  groupId: string;
+  initial: ThemeChoice;
+  autoToday: AppTheme | null;
+}) {
   const t = useT();
   const router = useRouter();
-  const [theme, setTheme] = useState<AppTheme | null>(initial);
+  const [choice, setChoice] = useState<ThemeChoice>(initial);
   const [error, setError] = useState<string | null>(null);
   const [saving, startSaving] = useTransition();
 
-  const options: { value: AppTheme | ""; label: string }[] = [
-    { value: "", label: t("Yok (normal görünüm)", "None (standard look)") },
-    { value: "newyear", label: `🎄 ${t("Yılbaşı", "New Year")}` },
-    { value: "valentine", label: `💘 ${t("Sevgililer Günü", "Valentine's Day")}` },
-    { value: "celebration", label: `🎉 ${t("Kutlama", "Celebration")}` },
-    { value: "halloween", label: `🎃 ${t("Cadılar Bayramı", "Halloween")}` },
+  const names: Record<AppTheme, string> = {
+    newyear: `🎄 ${t("Yılbaşı", "New Year")}`,
+    valentine: `💘 ${t("Sevgililer Günü", "Valentine's Day")}`,
+    celebration: `🎉 ${t("Kutlama", "Celebration")}`,
+    halloween: `🎃 ${t("Cadılar Bayramı", "Halloween")}`,
+  };
+  const options: { value: ThemeChoice; label: string }[] = [
+    { value: "auto", label: `🗓️ ${t("Otomatik (tarihe göre)", "Automatic (by date)")}` },
+    { value: "none", label: t("Yok (normal görünüm)", "None (standard look)") },
+    ...APP_THEMES.map((theme) => ({ value: theme, label: names[theme] })),
   ];
+  const today = autoToday ? names[autoToday] : null;
 
-  function choose(next: AppTheme | null) {
-    const previous = theme;
-    setTheme(next);
+  function choose(next: ThemeChoice) {
+    const previous = choice;
+    setChoice(next);
     setError(null);
     startSaving(async () => {
       const result = await setAppTheme(groupId, next);
       if (!result.ok) {
-        setTheme(previous);
+        setChoice(previous);
         setError(result.error);
         return;
       }
@@ -152,16 +168,16 @@ export function AppThemeSelect({ groupId, initial }: { groupId: string; initial:
     <div className="space-y-3">
       <p className="text-sm text-ink-soft">
         {t(
-          "Seçtiğin tema grubun tüm üyelerinin uygulamasını süsler: renkler, ekranda süzülen süsler, üst çubuk ve logo. Gazete ve PDF'i değişmez.",
-          "The theme you pick decorates the app for everyone in the group: colors, floating decorations, the top bar and the logo. The newspaper and its PDF stay the same.",
+          "Tema grubun tüm üyelerinin uygulamasını süsler: renkler, üst çubuk, logo ve uygulama her açıldığında 5 saniye süzülen süsler. Gazete ve PDF'i değişmez.",
+          "The theme decorates the app for everyone in the group: colors, the top bar, the logo and decorations that float for 5 seconds each time the app opens. The newspaper and its PDF stay the same.",
         )}
       </p>
       <label className="block max-w-xs space-y-1.5">
         <span className="text-sm font-bold">{t("Tema", "Theme")}</span>
         <select
-          value={theme ?? ""}
+          value={choice}
           disabled={saving}
-          onChange={(e) => choose(isAppTheme(e.target.value) ? e.target.value : null)}
+          onChange={(e) => choose(isThemeChoice(e.target.value) ? e.target.value : "auto")}
           className="min-h-11 w-full cursor-pointer rounded-xl border-2 border-line bg-white px-3 font-semibold text-ink focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-terracotta/15 disabled:opacity-60"
         >
           {options.map((o) => (
@@ -171,6 +187,17 @@ export function AppThemeSelect({ groupId, initial }: { groupId: string; initial:
           ))}
         </select>
       </label>
+      {choice === "auto" ? (
+        <p className="text-sm font-semibold">
+          {today ? t(`Şu an: ${today}`, `Right now: ${today}`) : t("Şu an tema yok.", "No theme right now.")}
+        </p>
+      ) : null}
+      <p className="text-xs text-ink-soft">
+        {t(
+          "Otomatik seçiliyken tema tarihine göre kendiliğinden açılıp kapanır: Yılbaşı 1 Aralık–3 Ocak, Sevgililer Günü 7–15 Şubat, Cadılar Bayramı 24 Ekim–1 Kasım, Kutlama da grubun kuruluş yıl dönümü civarında. Bir temayı kendin seçersen tarih ne olursa olsun açık kalır.",
+          "On Automatic, the theme turns itself on and off by date: New Year from 1 December to 3 January, Valentine's Day from 7 to 15 February, Halloween from 24 October to 1 November, and Celebration around the group's anniversary. If you pick a theme yourself, it stays on whatever the date.",
+        )}
+      </p>
       <p className="text-xs text-ink-soft">
         {t(
           "Bu ayarı grubu kuran kişi olarak yalnızca sen görürsün; diğer yöneticiler göremez.",
