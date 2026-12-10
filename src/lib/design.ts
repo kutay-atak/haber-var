@@ -73,7 +73,7 @@ export const DEFAULT_DESIGN: NewspaperDesign = parseDesign({});
 
 /**
  * Grubun varsayılanına sadece her sayıda tekrar edecek ayarlar geçer. previous: grubun şu anki
- * varsayılanı; içindeki uygulama teması (yılbaşı) korunur.
+ * varsayılanı; içindeki uygulama teması (yılbaşı, kutlama…) korunur.
  */
 export function toGroupDefault(design: NewspaperDesign, previous?: unknown): Record<string, unknown> {
   return withAppTheme({ ...design, editorNote: "", cover: "auto" }, appThemeOf(previous));

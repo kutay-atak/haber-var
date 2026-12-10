@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { InviteCard } from "@/components/groups/invite-card";
 import { ScheduleCard } from "@/components/groups/schedule-card";
-import { DeleteGroupForm, GroupSettingsForm, MemberManager, NewYearThemeSwitch } from "@/components/groups/settings-forms";
+import { AppThemeSelect, DeleteGroupForm, GroupSettingsForm, MemberManager } from "@/components/groups/settings-forms";
 import { TemplateThumb } from "@/components/issues/template-picker";
 import { ButtonLink } from "@/components/ui/button";
 import { Card, SectionTitle } from "@/components/ui/card";
@@ -70,8 +70,8 @@ export default async function GroupSettingsPage({ params }: PageProps<"/gruplar/
       {/* Sadece grubu kuran kişi görür (diğer yöneticiler değil); sunucu tarafı da aynı kontrolü yapar. */}
       {data.group.created_by === user.id ? (
         <Card className="space-y-4">
-          <SectionTitle>🎄 {t("Yılbaşı teması", "New Year theme")}</SectionTitle>
-          <NewYearThemeSwitch groupId={id} initialOn={appThemeOf(data.group.default_design) === "newyear"} />
+          <SectionTitle>🎨 {t("Uygulama teması", "App theme")}</SectionTitle>
+          <AppThemeSelect groupId={id} initial={appThemeOf(data.group.default_design)} />
         </Card>
       ) : null}
 

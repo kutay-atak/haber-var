@@ -3,14 +3,14 @@
 import { UserMinus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useActionState, useState, useTransition } from "react";
-import { deleteGroup, removeMember, setMemberRole, setNewYearTheme, updateGroup } from "@/actions/groups";
+import { deleteGroup, removeMember, setAppTheme, setMemberRole, updateGroup } from "@/actions/groups";
 import { Alert } from "@/components/ui/alert";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { Switch } from "@/components/ui/switch";
+import { type AppTheme, isAppTheme } from "@/lib/theme";
 import type { Group, Member, MemberRole } from "@/lib/types";
 import { useT } from "@/components/i18n";
 
@@ -117,21 +117,30 @@ export function MemberManager({
   );
 }
 
-/** Yılbaşı teması: açıkken grubun üyeleri uygulamayı yılbaşı renkleriyle, kar, ışıklar ve logoda şapkayla görür. */
-export function NewYearThemeSwitch({ groupId, initialOn }: { groupId: string; initialOn: boolean }) {
+/** Uygulama teması: grubun tüm üyeleri uygulamayı seçilen temanın renkleri ve süsleriyle görür. */
+export function AppThemeSelect({ groupId, initial }: { groupId: string; initial: AppTheme | null }) {
   const t = useT();
   const router = useRouter();
-  const [on, setOn] = useState(initialOn);
+  const [theme, setTheme] = useState<AppTheme | null>(initial);
   const [error, setError] = useState<string | null>(null);
   const [saving, startSaving] = useTransition();
 
-  function toggle(next: boolean) {
-    setOn(next);
+  const options: { value: AppTheme | ""; label: string }[] = [
+    { value: "", label: t("Yok (normal görünüm)", "None (standard look)") },
+    { value: "newyear", label: `🎄 ${t("Yılbaşı", "New Year")}` },
+    { value: "valentine", label: `💘 ${t("Sevgililer Günü", "Valentine's Day")}` },
+    { value: "celebration", label: `🎉 ${t("Kutlama", "Celebration")}` },
+    { value: "halloween", label: `🎃 ${t("Cadılar Bayramı", "Halloween")}` },
+  ];
+
+  function choose(next: AppTheme | null) {
+    const previous = theme;
+    setTheme(next);
     setError(null);
     startSaving(async () => {
-      const result = await setNewYearTheme(groupId, next);
+      const result = await setAppTheme(groupId, next);
       if (!result.ok) {
-        setOn(!next);
+        setTheme(previous);
         setError(result.error);
         return;
       }
@@ -141,14 +150,26 @@ export function NewYearThemeSwitch({ groupId, initialOn }: { groupId: string; in
 
   return (
     <div className="space-y-3">
-      <label className="flex cursor-pointer items-start justify-between gap-4">
-        <span className="text-sm text-ink-soft">
-          {t(
-            "Açıkken grubun tüm üyeleri uygulamayı yılbaşı renkleriyle görür: yağan kar, ışıklar ve logoda Noel Baba şapkası. Gazete ve PDF'i değişmez.",
-            "When it's on, everyone in the group sees the app in New Year colors, with falling snow, string lights and a Santa hat on the logo. The newspaper and its PDF stay the same.",
-          )}
-        </span>
-        <Switch checked={on} onChange={toggle} label={t("Yılbaşı teması", "New Year theme")} disabled={saving} />
+      <p className="text-sm text-ink-soft">
+        {t(
+          "Seçtiğin tema grubun tüm üyelerinin uygulamasını süsler: renkler, ekranda süzülen süsler, üst çubuk ve logo. Gazete ve PDF'i değişmez.",
+          "The theme you pick decorates the app for everyone in the group: colors, floating decorations, the top bar and the logo. The newspaper and its PDF stay the same.",
+        )}
+      </p>
+      <label className="block max-w-xs space-y-1.5">
+        <span className="text-sm font-bold">{t("Tema", "Theme")}</span>
+        <select
+          value={theme ?? ""}
+          disabled={saving}
+          onChange={(e) => choose(isAppTheme(e.target.value) ? e.target.value : null)}
+          className="min-h-11 w-full cursor-pointer rounded-xl border-2 border-line bg-white px-3 font-semibold text-ink focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-terracotta/15 disabled:opacity-60"
+        >
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
+              {o.label}
+            </option>
+          ))}
+        </select>
       </label>
       <p className="text-xs text-ink-soft">
         {t(

@@ -33,7 +33,13 @@ The result reads less like a chat log and more like a keepsake.
 - Admins can **renew the invite link** at any time, and the old one stops working.
 - **Three roles.** Admins manage the group and its issues. **Editors** help shape the next issue by suggesting questions (see below). Members write and read. Admins choose each person's role in the group settings, and a group always keeps at least one admin.
 - Groups hold up to 50 people.
-- **New Year theme.** Only the person who created the group can switch it on, in the group settings (other admins don't see the setting): everyone in the group then sees the app in New Year colors (red, evergreen, gold on snowy white) with gently falling snow, twinkling lights under the header and a Santa hat on the logo. The newspaper and its PDF stay the same, and the snow stays off on devices set to reduce motion.
+- **App themes.** The person who created the group can pick a theme from a dropdown in the group settings (other admins don't see the setting). Everyone in the group then sees the app in the theme's colors, with floating decorations, a garland under the header and an accessory on the logo:
+  - **New Year:** red, evergreen and gold on snowy white; falling snow, twinkling lights, a Santa hat.
+  - **Valentine's Day:** pinks and rose red; hearts drifting upwards, a string of hearts, a heart on the logo.
+  - **Celebration:** purple, turquoise and yellow; tumbling confetti, colorful bunting, a party hat.
+  - **Halloween:** pumpkin orange and purple; bats flying across, pumpkins and purple lights, a witch's hat.
+
+  The newspaper and its PDF stay the same, and the floating decorations stay off on devices set to reduce motion.
 
 ### Issues
 An *issue* (in Turkish, *sayı*) is one edition of the group's newspaper.

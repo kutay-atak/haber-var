@@ -2,20 +2,22 @@ import { LogOut, UserRound } from "lucide-react";
 import Link from "next/link";
 import { SignOutForm } from "@/components/pwa/sign-out-form";
 import { Avatar } from "@/components/ui/avatar";
+import { ThemeGarland } from "@/components/app-theme";
 import { Logo } from "@/components/ui/logo";
+import type { AppTheme } from "@/lib/theme";
 import type { Profile } from "@/lib/types";
 import { getT } from "@/lib/i18n-server";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
-/** newYear: grupta yılbaşı teması açık; logoda şapka, altta ışıklar. */
-export async function AppHeader({ profile, newYear = false }: { profile: Profile | null; newYear?: boolean }) {
+/** theme: gruplarından birinde uygulama teması seçili; logoda aksesuar, altta süsleme. */
+export async function AppHeader({ profile, theme = null }: { profile: Profile | null; theme?: AppTheme | null }) {
   const t = await getT();
   const name = profile?.display_name ?? t("Ben", "Me");
   return (
     <header className="no-print sticky top-0 z-30 border-b border-line/70 bg-cream/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         <Link href="/gruplar" aria-label={t("Gruplarım", "My groups")}>
-          <Logo hat={newYear} />
+          <Logo theme={theme} />
         </Link>
         <nav className="flex items-center gap-1 sm:gap-3">
           <Link
@@ -55,7 +57,7 @@ export async function AppHeader({ profile, newYear = false }: { profile: Profile
           </details>
         </nav>
       </div>
-      {newYear ? <div className="hv-lights" aria-hidden="true" /> : null}
+      {theme ? <ThemeGarland theme={theme} /> : null}
     </header>
   );
 }

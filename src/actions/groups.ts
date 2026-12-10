@@ -11,7 +11,7 @@ import type { T } from "@/lib/i18n";
 import { getT } from "@/lib/i18n-server";
 import { mediaPrefix } from "@/lib/media/limits";
 import { createClient } from "@/lib/supabase/server";
-import { withAppTheme } from "@/lib/theme";
+import { isAppTheme, withAppTheme } from "@/lib/theme";
 import { isUuid } from "@/lib/utils";
 import type { MemberRole } from "@/lib/types";
 
@@ -123,13 +123,13 @@ export async function setMemberRole(groupId: string, userId: string, role: Membe
 }
 
 /**
- * Yılbaşı temasını açar ya da kapatır; grubun tüm üyeleri görür. Sadece grubu kuran kişi değiştirebilir,
- * diğer yöneticiler ayarı görmez bile.
+ * Uygulama temasını seçer (null: tema yok); grubun tüm üyeleri görür. Sadece grubu kuran kişi
+ * değiştirebilir, diğer yöneticiler ayarı görmez bile.
  */
-export async function setNewYearTheme(groupId: string, on: boolean): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function setAppTheme(groupId: string, theme: string | null): Promise<{ ok: true } | { ok: false; error: string }> {
   const t = await getT();
   const user = await requireUser();
-  if (!isUuid(groupId) || typeof on !== "boolean") return { ok: false, error: invalid(t) };
+  if (!isUuid(groupId) || (theme !== null && !isAppTheme(theme))) return { ok: false, error: invalid(t) };
   const supabase = await createClient();
   const { data: group, error: readError } = await supabase
     .from("groups")
@@ -140,12 +140,12 @@ export async function setNewYearTheme(groupId: string, on: boolean): Promise<{ o
   if (!group || group.created_by !== user.id) {
     return {
       ok: false,
-      error: t("Yılbaşı temasını sadece grubu kuran kişi değiştirebilir.", "Only the person who created the group can change the New Year theme."),
+      error: t("Uygulama temasını sadece grubu kuran kişi değiştirebilir.", "Only the person who created the group can change the app theme."),
     };
   }
   const { data, error } = await supabase
     .from("groups")
-    .update({ default_design: withAppTheme(group.default_design, on ? "newyear" : null) })
+    .update({ default_design: withAppTheme(group.default_design, theme) })
     .eq("id", groupId)
     .select("id");
   if (error) return { ok: false, error: dbErrorMessage(error, t) };
