@@ -133,7 +133,7 @@ Design notes:
 - **Natural keys where they encode a rule.** `votes` is keyed by `(issue_question_id, user_id)`: one vote per person per question, enforced by the table itself. `email_log` and `push_log` are keyed by `(issue_id, user_id, kind)`, which is what makes notifications exactly-once.
 - **Closed vocabularies are enforced** by Postgres enums (`issue_status`, `media_kind`, `member_role`) or check constraints (question kind, reaction emoji), so analysis never has to guess at free-text categories.
 - **Timestamps everywhere.** `created_at` and `updated_at` on answers, `deadline_at` and `published_at` on issues, `created_at` on votes, reactions and comments: every behavioural event is datable relative to its issue.
-- **Migrations are idempotent and additive.** Seven SQL files in `supabase/migrations/` build the schema; each can be re-run safely and none rewrites user data.
+- **Migrations are idempotent and additive.** Eight SQL files in `supabase/migrations/` build the schema; each can be re-run safely and none rewrites user data.
 
 ---
 
@@ -212,7 +212,7 @@ Design decisions that make this feasible later rather than painful:
 - **Internationalisation in four languages:** strings are written in Turkish and English at the call site; Dutch and French come from catalogs keyed by the English text. A test walks the source with the TypeScript compiler and fails if any string lacks a translation. The 142 pool questions exist in all four languages and appear in each reader's own language, as do the emails.
 - **Typesetting as code:** nine newspaper templates driven by design tokens (CSS custom properties), container queries so a template responds to the newspaper's width rather than the viewport, and print CSS that keeps each question on one page and hyphenates justified columns.
 - **Three layers of automated tests, run on every push by GitHub Actions** (`.github/workflows/ci.yml`):
-  - `tests/sql/`: the migrations are applied to a fresh Postgres 16 on top of a small Supabase stand-in, three of them a second time to prove idempotency, and 170+ assertions exercise the policies and functions as different users (outsider, member, editor, admin; before and after publication; secret ballots).
+  - `tests/sql/`: the migrations are applied to a fresh Postgres 16 on top of a small Supabase stand-in, four of them a second time to prove idempotency, and 170+ assertions exercise the policies and functions as different users (outsider, member, editor, admin; before and after publication; secret ballots).
   - `tests/unit/`: the notification and backup pipelines and the Cloudflare mirror run against in-memory fakes of Supabase, Web Push, Google Drive and Cloudinary (`node --test`, no extra framework); the translation checks cover every interface string and every pool question in all four languages.
   - `tests/e2e/`: Playwright drives a production build at phone and desktop widths through the pages that need no account: landing, privacy, the nine templates in the design-studio demo, print view, offline page and manifest.
   - Plus `eslint`, `tsc --noEmit` and a full `next build`.
@@ -245,7 +245,7 @@ src/
     ├── schedule-runner.ts    Recurring issues
     ├── backup.ts             Google Drive backup
     └── supabase/             Clients and session middleware
-supabase/migrations/          Schema, policies, functions, question pool (7 files)
+supabase/migrations/          Schema, policies, functions, question pool (8 files)
 cloudflare-worker.js          Mirror address for networks that block vercel.app
 tests/                        SQL policy tests · unit tests with fakes · Playwright browser tests
 docs/features.md              Feature tour

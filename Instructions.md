@@ -52,7 +52,7 @@ npm install
 ### 2. Supabase (veritabanı + giriş)
 
 1. <https://supabase.com> → **New project**. Bölge olarak **Frankfurt (eu-central-1)** seç. Veritabanı şifresini bir yere kaydet.
-2. Sol menüden **SQL Editor** → **New query**. Şu yedi dosyanın içeriğini **sırayla**, her biri için ayrı bir sorguya yapıştırıp **Run** de:
+2. Sol menüden **SQL Editor** → **New query**. Şu sekiz dosyanın içeriğini **sırayla**, her biri için ayrı bir sorguya yapıştırıp **Run** de:
    1. `supabase/migrations/20261029090000_init.sql` (tablolar, güvenlik kuralları, fonksiyonlar)
    2. `supabase/migrations/20261029090100_question_bank.sql` (50 hazır soru)
    3. `supabase/migrations/20261101090000_editors_polls_social.sql` (editörler, anketler, sesli notlar, tepkiler, yorumlar, otomatik sayılar ve 14 yeni hazır soru)
@@ -60,6 +60,7 @@ npm install
    5. `supabase/migrations/20261110090000_more_questions.sql` (46 yeni hazır soru)
    6. `supabase/migrations/20261112090000_comments_and_questions.sql` (anketlere ve "Kim daha çok?" sorularına yorum, 32 yeni hazır soru)
    7. `supabase/migrations/20261113090000_editors_see_drafts.sql` (editörler taslak sayıları görür)
+   8. `supabase/migrations/20261211090000_open_issue_questions.sql` (yöneticiler devam eden sayıya soru ekler)
 
    Her dosya **bir kez** çalıştırılır. Bir dosyayı yanlışlıkla ikinci kez çalıştırırsan "already exists" hatası alırsın. Bu, dosyanın zaten uygulandığı anlamına gelir; hiçbir şey bozulmaz.
 3. **Authentication → Sign In / Providers → Email**: **"Confirm email" seçeneğini kapat** ve kaydet. Böylece kayıt olan kişi hemen giriş yapmış olur.

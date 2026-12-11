@@ -27,6 +27,7 @@ const DB_MESSAGES_EN: Record<string, string> = {
   "Bunu sadece grup yöneticileri yapabilir.": "Only group admins can do this.",
   "Fotoğraf çok büyük (en fazla 3 MB).": "The photo is too large (3 MB at most).",
   "Sadece devam eden bir sayı yayımlanabilir.": "Only a running issue can be published.",
+  "Sadece devam eden bir sayıya soru eklenebilir.": "Questions can only be added to a running issue.",
   "Sayı bulunamadı.": "Issue not found.",
   "Son teslim tarihi en az 1 saat sonra olmalı.": "The deadline must be at least 1 hour from now.",
   "Soru bulunamadı.": "Question not found.",

@@ -13,7 +13,7 @@ import { MAX_QUESTIONS_PER_ISSUE, TEMPLATE_IDS } from "@/lib/issues";
 import { mediaPrefix } from "@/lib/media/limits";
 import { runNotifications } from "@/lib/notifications";
 import { createClient } from "@/lib/supabase/server";
-import type { TemplateId } from "@/lib/types";
+import type { QuestionKind, TemplateId } from "@/lib/types";
 import { isUuid } from "@/lib/utils";
 import { questionFields, withPollRules } from "@/lib/questions";
 
@@ -121,6 +121,39 @@ export async function publishIssueNow(issueId: string) {
   const { error } = await supabase.rpc("publish_issue", { p_issue_id: issueId });
   if (error) return { ok: false, error: dbErrorMessage(error, t) };
   after(() => runNotifications({ issueId }));
+  revalidatePath(`/sayi/${issueId}`);
+  return { ok: true };
+}
+
+export interface AddQuestionInput {
+  text: string;
+  kind: QuestionKind;
+  options?: string[] | null;
+  sourceId?: string | null;
+  saveToBank?: boolean;
+}
+
+/**
+ * Yönetici devam eden sayının sonuna soru ekler; yazılmış yanıtlar olduğu gibi kalır. Kurallar
+ * (sadece yönetici, süre dolmadan, en fazla 10 soru) veritabanında: add_issue_question.
+ */
+export async function addIssueQuestion(issueId: string, input: AddQuestionInput): Promise<{ ok: true } | { ok: false; error: string }> {
+  await requireUser();
+  const t = await getT();
+  if (!isUuid(issueId)) return { ok: false, error: invalid(t) };
+  const parsed = withPollRules(
+    z.object({ ...questionFields(t), sourceId: z.uuid().nullable().optional(), saveToBank: z.boolean().optional() }),
+    t,
+  ).safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  const q = parsed.data;
+  const supabase = await createClient();
+  // "Havuza da kaydet" de veritabanında, aynı işlemde: soru eklenmezse havuza da girmez.
+  const { error } = await supabase.rpc("add_issue_question", {
+    p_issue_id: issueId,
+    p_question: { text: q.text, kind: q.kind, options: q.options, source_id: q.sourceId ?? null, save_to_bank: !!q.saveToBank },
+  });
+  if (error) return { ok: false, error: dbErrorMessage(error, t) };
   revalidatePath(`/sayi/${issueId}`);
   return { ok: true };
 }

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { after } from "next/server";
 import { cache } from "react";
 import { AnswerForm } from "@/components/answer/answer-form";
+import { AddIssueQuestion } from "@/components/issues/add-question";
 import { DraftIssueAdminControls, OpenIssueAdminControls } from "@/components/issues/admin-controls";
 import { Newspaper } from "@/components/newspaper/newspaper";
 import { SocialProvider } from "@/components/newspaper/social";
@@ -19,7 +20,15 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { ShareButtons } from "@/components/ui/share-buttons";
 import { requireUser } from "@/lib/auth";
 import { getMembers } from "@/lib/data/groups";
-import { getIssue, getIssueQuestions, getMyAnswers, getMyVotes, getParticipantIds } from "@/lib/data/issues";
+import {
+  getIssue,
+  getIssueQuestions,
+  getMyAnswers,
+  getMyVotes,
+  getParticipantIds,
+  getQuestionBank,
+  getUsedQuestionIds,
+} from "@/lib/data/issues";
 import { getNewspaperData, getSocialData } from "@/lib/data/newspaper";
 import { parseDesign } from "@/lib/design";
 import { requestTime } from "@/lib/format";
@@ -150,14 +159,18 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
   }
 
   // ── Açık: yanıt yazma ───────────────────────────────────────────────────
-  const [questions, mine, myVotes, writerIds, members, active] = await Promise.all([
+  const [questions, mine, myVotes, writerIds, members, active, bank, usedIds] = await Promise.all([
     getIssueQuestions(issue.id, locale),
     getMyAnswers(issue.id, user.id),
     getMyVotes(issue.id, user.id),
     getParticipantIds(issue.id),
     getMembers(issue.group_id),
     activeMemberIdsOrAll(issue.group_id),
+    // Soru ekleme sadece yöneticide: havuz ve daha önce sorulmuş sorular.
+    isAdmin ? getQuestionBank(issue.group_id, locale) : [],
+    isAdmin ? getUsedQuestionIds(issue.group_id) : [],
   ]);
+  const inIssue = questions.map((q) => q.source_question_id).filter((qid): qid is string => !!qid);
   const byQuestion = new Map(mine.map((a) => [a.questionId, a]));
   const writers = members.filter((m) => writerIds.includes(m.user_id));
   const voteMembers = whoCandidates(members, active, writerIds, Object.values(myVotes).map((v) => v?.votedUserId));
@@ -246,6 +259,13 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
               <Palette className="size-4" aria-hidden="true" /> {t("Gazete tasarımı", "Newspaper design")}
             </ButtonLink>
           </div>
+          <AddIssueQuestion
+            issueId={issue.id}
+            count={questions.length}
+            bank={bank}
+            usedIds={usedIds.filter((qid) => !inIssue.includes(qid))}
+            inIssueIds={inIssue}
+          />
           <OpenIssueAdminControls issueId={issue.id} deadlineAt={issue.deadline_at} />
         </Card>
       ) : null}
