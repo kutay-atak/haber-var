@@ -4,7 +4,7 @@ Uzaktaki arkadaşlarınla periyodik olarak aynı soruları yanıtladığın, sü
 
 - **Giriş:** Google ile ya da e-posta + şifre (onay e-postası beklemeden, Magic Link yok)
 - **Gruplar:** Grup kur, davet linkini WhatsApp/Discord/Telegram'da paylaş
-- **Sayılar:** 142 hazır soruluk havuzdan seç (yazılı sorular, anketler ve "Kim daha çok?" soruları) ya da kendi sorunu yaz, son teslim tarihini belirle
+- **Sayılar:** 142 hazır soruluk havuzdan seç (yazılı sorular, anketler ve "Kim daha çok?" soruları) ya da kendi sorunu yaz, son teslim tarihini belirle. Sayı devam ederken yönetici sonuna yeni soru ekleyebilir (en fazla 10 soru)
 - **Editörler:** Yöneticinin editör yaptığı üyeler sıradaki sayı için soru önerir ve taslak sayıları görür
 - **Otomatik sayılar:** Her hafta, iki haftada bir ya da her ay kendiliğinden başlayan sayılar
 - **Yanıtlar:** Metin + fotoğraf + video (tarayıcıda otomatik küçültülür) + isteğe bağlı sesli not, otomatik kayıt
@@ -13,7 +13,8 @@ Uzaktaki arkadaşlarınla periyodik olarak aynı soruları yanıtladığın, sü
 - **Tepkiler ve yorumlar:** Yayımlanan gazetedeki her yanıtın altına emoji ve yorum
 - **Bildirimler:** Sayı başlayınca, son 48 saatte ve gazete yayımlanınca e-posta ve telefon bildirimi; yanıtına yorum ya da tepki gelince telefon bildirimi. İkisi de profilde birer aç/kapa anahtarı
 - **Telefonda:** Mağaza gerekmeden ana ekrana eklenir, uygulama gibi açılır (Android'de tek dokunuş, iPhone'da Safari → Paylaş → Ana Ekrana Ekle)
-- **Dil:** Türkçe ve İngilizce (üst menüdeki TR | EN düğmesi; e-postalar herkese kendi seçtiği dilde gider)
+- **Dil:** Türkçe, İngilizce, Felemenkçe ve Fransızca (üst menüdeki TR | EN | NL | FR düğmesi; hazır sorular herkese kendi dilinde görünür, e-postalar herkese kendi seçtiği dilde gider)
+- **Temalar:** Yılbaşı, Sevgililer Günü, Cadılar Bayramı ve grubun yıl dönümünde Kutlama. Varsayılan **Otomatik** ayarda her tema tarihi gelince kendiliğinden açılıp kapanır; grubu kuran kişi grup ayarlarından bir temayı sabitleyebilir ya da temaları kapatabilir
 
 Tasarım Stüdyosu'nu giriş yapmadan, örnek bir sayıyla `/sablonlar` adresinde deneyebilirsin (orada hiçbir şey kaydedilmez).
 
