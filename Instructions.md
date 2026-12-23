@@ -75,7 +75,7 @@ npm install
 
    Eski projelerde bu anahtarların adı `anon` ve `service_role`'dür; onlar da aynı yerlere yazılabilir.
 
-> **Uyku modu:** Supabase ücretsiz projeleri 7 gün hiç kullanılmazsa duraklatır. Uygulamadaki günlük zamanlanmış iş her gün veritabanına uğradığı için bu normalde olmaz. Olursa Supabase panelinden **Restore** demen yeterli.
+> **Uyku modu:** Supabase ücretsiz projeleri 7 gün hiç kullanılmazsa duraklatır. Uygulamadaki günlük zamanlanmış iş her gün veritabanına uğradığı için bu normalde olmaz. İkinci bir önlem olarak GitHub Actions'taki **Uyanık tut** işi de her gün `/api/saglik` adresini çağırır; site ya da veritabanı cevap vermezse GitHub sana e-posta gönderir. Siten `haber-var.vercel.app` dışında bir adresteyse GitHub'da **Settings → Secrets and variables → Actions → Variables** altına `APP_URL` adında bir değişken ekle (ör. `https://senin-adresin.vercel.app`). GitHub, depoda 60 gün hiç değişiklik olmazsa zamanlanmış işleri durdurur; öncesinde e-postayla uyarır, uyarıdaki düğmeyle yeniden açabilirsin. Olursa Supabase panelinden **Restore** demen yeterli.
 
 ### 3. Google ile giriş
 

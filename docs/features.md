@@ -75,6 +75,7 @@ Media is the expensive part of an app like this, so Haber Var processes it **on 
 | Voice notes | Recorded in the browser as compressed audio at about 64 kbps, so 2 minutes is roughly 1 MB. |
 | Limits | Up to 4 photos, 1 video and 1 voice note per answer, and 2 videos per person per issue. Hard caps are 3 MB per photo, 30 MB per video and 10 MB per voice note, enforced by the database as well. |
 | Quota guard | When the monthly storage/bandwidth credit is 85% used, new videos are paused and photos keep working. |
+| Keep-alive | A daily GitHub Actions job calls `/api/saglik`, which runs one tiny database query, so the free Supabase project never sleeps even if the daily cron misses a day. If the site or database does not answer, the job fails and GitHub emails the owner. |
 
 Files go **directly from the browser to Cloudinary** using a short-lived signed permission, and the server verifies each upload's signature before saving it. In the newspaper, videos show a poster image and voice notes show a waveform; both only download when someone presses play, so readers don't burn bandwidth just by opening the page.
 

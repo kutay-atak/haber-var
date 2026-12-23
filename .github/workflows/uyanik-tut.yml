@@ -1,0 +1,18 @@
+name: Uyanık tut
+
+# Supabase'in ücretsiz projesi 7 gün kullanılmazsa uyku moduna geçer. Uygulamanın günlük
+# zamanlanmış işi bunu zaten önler; bu iş ondan bağımsız ikinci bir önlem. Site ya da
+# veritabanı cevap vermezse iş başarısız olur ve GitHub e-postayla haber verir.
+on:
+  schedule:
+    - cron: "23 10 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Veritabanını uyandır
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --retry 3 --retry-delay 30 --retry-all-errors "${APP_URL}/api/saglik"
+        env:
+          APP_URL: ${{ vars.APP_URL || 'https://haber-var.vercel.app' }}
