@@ -210,7 +210,7 @@ export const NL: Record<string, string> = {
   "Start for free": "Gratis beginnen",
   "See a sample newspaper": "Bekijk een voorbeeldkrant",
   "Setup isn't finished yet:": "De installatie is nog niet klaar:",
-  "needs to be filled in before login and sign-up work (see the steps in Instructions.md).": "moet worden ingevuld voordat inloggen en aanmelden werken (zie de stappen in Instructions.md).",
+  "needs to be filled in before login and sign-up work.": "moet worden ingevuld voordat inloggen en aanmelden werken.",
   "How it works": "Zo werkt het",
   "completely free, no ads": "helemaal gratis, zonder advertenties",
   "Newspaper templates": "Kranten-sjablonen",

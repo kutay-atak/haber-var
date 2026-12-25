@@ -120,8 +120,8 @@ export default async function HomePage() {
               <p className="max-w-xl rounded-2xl bg-mustard-soft px-4 py-3 text-sm font-semibold text-mustard-ink">
                 {t("Kurulum henüz tamamlanmamış:", "Setup isn't finished yet:")} <code>.env.local</code>{" "}
                 {t(
-                  "dosyasını doldurduktan sonra giriş ve kayıt çalışır (Instructions.md dosyasındaki adımlara bak).",
-                  "needs to be filled in before login and sign-up work (see the steps in Instructions.md).",
+                  "dosyasını doldurduktan sonra giriş ve kayıt çalışır.",
+                  "needs to be filled in before login and sign-up work.",
                 )}
               </p>
             ) : null}

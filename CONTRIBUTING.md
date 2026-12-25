@@ -7,18 +7,9 @@ Thanks for your interest. Haber Var is a small, personal project that runs a rea
 - **Bug or idea?** Open an [issue](../../issues) first using one of the templates. For anything bigger than a few lines, agree on the approach there before writing code.
 - **Security problem?** Do not open an issue. Follow [SECURITY.md](SECURITY.md).
 
-## Development setup
+## Access
 
-You need Node.js 22+, a free [Supabase](https://supabase.com) project and a free [Cloudinary](https://cloudinary.com) account. The full walkthrough is in [Instructions.md](Instructions.md) (Turkish); the short version:
-
-```bash
-git clone https://github.com/kutay-atak/haber-var.git
-cd haber-var
-npm install
-cp .env.example .env.local      # fill in the Supabase and Cloudinary keys
-# run supabase/migrations/*.sql in the Supabase SQL editor, in filename order
-npm run dev
-```
+Haber Var is a hosted service at [haber-var.vercel.app](https://haber-var.vercel.app). The source is not licensed for running your own copy (see [LICENSE](LICENSE)); code changes come only from people the owner has given access to the repository.
 
 Before opening a pull request:
 

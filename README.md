@@ -2,14 +2,15 @@
 
 **A collaborative newspaper for groups of friends who live far apart, built as a complete, privacy-first data product on free infrastructure.**
 
-[![CI](https://github.com/kutay-atak/haber-var/actions/workflows/ci.yml/badge.svg)](https://github.com/kutay-atak/haber-var/actions/workflows/ci.yml) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6) ![PostgreSQL + RLS](https://img.shields.io/badge/PostgreSQL-row--level%20security-336791) ![License MIT](https://img.shields.io/badge/license-MIT-green) ![Status in production](https://img.shields.io/badge/status-in%20production-brightgreen)
+[![CI](https://github.com/kutay-atak/haber-var/actions/workflows/ci.yml/badge.svg)](https://github.com/kutay-atak/haber-var/actions/workflows/ci.yml) ![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6) ![PostgreSQL + RLS](https://img.shields.io/badge/PostgreSQL-row--level%20security-336791) ![License: all rights reserved](https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey) ![Status in production](https://img.shields.io/badge/status-in%20production-brightgreen)
 
 Every few weeks a group answers the same handful of questions: text, photos, a short video, a voice note, a poll, a "most likely to…" vote. Answers stay sealed until a deadline, then everything is typeset into a newspaper the whole group reads at once. *Haber Var* is Turkish for "there's news".
 
 It has run a real newspaper for one group since October 2026 on the free tiers of Vercel, Supabase, Cloudinary and Cloudflare. It speaks Turkish, English, Dutch and French.
 
 - **Feature tour (what members see):** [docs/features.md](docs/features.md)
-- **Setup guide (Turkish, 30–45 min, no cost):** [Instructions.md](Instructions.md)
+- **Use it:** [haber-var.vercel.app](https://haber-var.vercel.app), no installation needed
+- **User guide (Turkish):** [Instructions.md](Instructions.md)
 
 ---
 
@@ -23,7 +24,7 @@ It has run a real newspaper for one group since October 2026 on the free tiers o
 6. [Data produced, and what could be done with it](#data-produced-and-what-could-be-done-with-it)
 7. [Engineering practices](#engineering-practices)
 8. [Repository map](#repository-map)
-9. [Running your own copy](#running-your-own-copy)
+9. [Using Haber Var](#using-haber-var)
 10. [Roadmap](#roadmap)
 11. [Contributing, security, licence](#contributing-security-licence)
 
@@ -249,24 +250,16 @@ supabase/migrations/          Schema, policies, functions, question pool (8 file
 cloudflare-worker.js          Mirror address for networks that block vercel.app
 tests/                        SQL policy tests · unit tests with fakes · Playwright browser tests
 docs/features.md              Feature tour
-Instructions.md               Setup and operations guide (Turkish)
+Instructions.md               User guide (Turkish)
 ```
 
 ---
 
-## Running your own copy
+## Using Haber Var
 
-Everything runs on free plans; setup takes 30–45 minutes and is documented step by step in [Instructions.md](Instructions.md) (Turkish). In short:
+Haber Var is offered as a hosted service at **[haber-var.vercel.app](https://haber-var.vercel.app)**: sign up with Google or email, create a group and share the invite link. There is nothing to install. The design studio demo at [haber-var.vercel.app/sablonlar](https://haber-var.vercel.app/sablonlar) works without an account, using a sample issue.
 
-1. Create a Supabase project and run the SQL files in `supabase/migrations/` in order.
-2. Create a Google OAuth client (for sign-in) and a Cloudinary account (for media).
-3. Copy `.env.example` to `.env.local`, fill in the keys, `npm install && npm run dev`.
-4. Deploy to Vercel; the cron job in `vercel.json` handles scheduling, publication, notifications and backups.
-5. Optionally add the Cloudflare mirror and connect Google Drive for backups.
-
-A public demo of the design studio runs at `/sablonlar` on any deployment, using a sample issue.
-
-Tests: `npm run test:unit` (no setup), `npm run test:sql` (needs a Postgres reachable through the usual `PG*` variables, or `bash tests/sql/run.sh --local` with Postgres 16 installed), `npm run test:e2e` (builds the app and runs Playwright; `npx playwright install chromium` once).
+Tests: `npm run test:unit`, `npm run test:sql` and `npm run test:e2e` (builds the app and runs Playwright); GitHub Actions runs them on every push.
 
 ---
 
@@ -282,9 +275,9 @@ Tests: `npm run test:unit` (no setup), `npm run test:sql` (needs a Postgres reac
 
 ## Contributing, security, licence
 
-- Contributions are welcome; please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Bug reports and ideas: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Security and privacy issues: [SECURITY.md](SECURITY.md). Please do not open public issues for them.
 - Accessibility status and how to report barriers: [ACCESSIBILITY.md](ACCESSIBILITY.md).
-- Licence: [MIT](LICENSE).
+- Licence: all rights reserved, see [LICENSE](LICENSE). The source is not licensed for running your own copy.
 
-Built by **Kutay Atak** for one group of friends spread across several countries, and shared in case it is useful to others.
+Built by **Kutay Atak** for one group of friends spread across several countries.

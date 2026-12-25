@@ -210,7 +210,7 @@ export const FR: Record<string, string> = {
   "Start for free": "Commencer gratuitement",
   "See a sample newspaper": "Voir un journal d'exemple",
   "Setup isn't finished yet:": "L'installation n'est pas encore terminée\u00a0:",
-  "needs to be filled in before login and sign-up work (see the steps in Instructions.md).": "doit être rempli avant que la connexion et l'inscription fonctionnent (voir les étapes dans Instructions.md).",
+  "needs to be filled in before login and sign-up work.": "doit être rempli avant que la connexion et l'inscription fonctionnent.",
   "How it works": "Comment ça marche",
   "completely free, no ads": "entièrement gratuit, sans pub",
   "Newspaper templates": "Modèles de journal",
