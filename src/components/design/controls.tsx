@@ -52,7 +52,7 @@ export function Chips<T extends string>({
             onClick={() => onChange(o.value)}
             className={cn(
               "min-h-9 rounded-full px-3.5 text-sm font-bold transition",
-              value === o.value ? "bg-ink text-white" : "bg-sand text-ink-soft hover:bg-line hover:text-ink",
+              value === o.value ? "bg-ink text-on-accent" : "bg-sand text-ink-soft hover:bg-line hover:text-ink",
             )}
           >
             {o.label}

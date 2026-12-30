@@ -154,13 +154,13 @@ export function TemplatePicker({
             />
             <div
               className={cn(
-                "h-full rounded-2xl border-2 border-line bg-white transition",
+                "h-full rounded-2xl border-2 border-line bg-surface transition",
                 compact ? "p-2" : "p-3",
                 "group-hover:border-terracotta/40 peer-checked:border-terracotta-deep peer-checked:shadow-lift",
                 "peer-focus-visible:ring-4 peer-focus-visible:ring-terracotta/25",
               )}
             >
-              <TemplateThumb id={id} className={compact ? "h-16" : undefined} />
+              <div className="hv-light"><TemplateThumb id={id} className={compact ? "h-16" : undefined} /></div>
               <p className={cn("font-bold", compact ? "mt-1.5 text-sm" : "mt-2.5")}>
                 {t.emoji} {t.name}
               </p>

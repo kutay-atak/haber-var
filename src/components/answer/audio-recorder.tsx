@@ -161,7 +161,7 @@ export function AudioRecorder({ onDone, onCancel }: { onDone: (file: File, secon
         </div>
       )}
 
-      {error ? <p className="mt-3 text-sm font-semibold text-[#8e2a20]">{error}</p> : null}
+      {error ? <p className="mt-3 text-sm font-semibold text-danger-ink">{error}</p> : null}
     </div>
   );
 }

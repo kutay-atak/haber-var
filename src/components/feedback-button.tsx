@@ -48,7 +48,7 @@ export function FeedbackButton() {
       <dialog
         ref={dialog}
         aria-labelledby="feedback-title"
-        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-[1.75rem] border border-line bg-paper p-5 text-ink shadow-lift backdrop:bg-ink/40 sm:p-6"
+        className="m-auto w-[calc(100%-2rem)] max-w-md rounded-[1.75rem] border border-line bg-paper p-5 text-ink shadow-lift backdrop:bg-black/40 sm:p-6"
       >
         <form
           className="space-y-4"

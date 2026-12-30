@@ -58,7 +58,7 @@ export function QuestionPool({
             onClick={() => setCategory(c)}
             className={cn(
               "rounded-full px-3.5 py-1.5 text-sm font-bold transition",
-              category === c ? "bg-ink text-white" : "bg-white text-ink-soft hover:bg-sand hover:text-ink",
+              category === c ? "bg-ink text-on-accent" : "bg-surface text-ink-soft hover:bg-sand hover:text-ink",
             )}
           >
             {c === ALL ? t("Tümü", "All") : c === OUR_QUESTIONS ? t("Bizim sorular", "Our questions") : c}
@@ -88,7 +88,7 @@ export function QuestionPool({
                   "flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition",
                   selected
                     ? "border-sage/50 bg-sage-soft text-sage-deep"
-                    : "border-line bg-white hover:border-terracotta/50 hover:shadow-soft disabled:opacity-60",
+                    : "border-line bg-surface hover:border-terracotta/50 hover:shadow-soft disabled:opacity-60",
                 )}
               >
                 <span className="min-w-0 flex-1">

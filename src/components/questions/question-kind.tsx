@@ -21,7 +21,7 @@ export function PollOptionsPreview({ options, className }: { options: string[] |
   return (
     <span className={cn("flex flex-wrap gap-1", className)}>
       {options.map((o, i) => (
-        <span key={i} className="rounded-full border border-line bg-white px-2 py-0.5 text-xs font-semibold text-ink-soft">
+        <span key={i} className="rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-semibold text-ink-soft">
           {o}
         </span>
       ))}

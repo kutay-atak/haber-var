@@ -58,7 +58,7 @@ function PromptCard({ title, onClose, children }: { title: ReactNode; onClose: (
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-3 top-3 rounded-full p-2 text-ink-soft transition hover:bg-white/70 hover:text-ink"
+        className="absolute right-3 top-3 rounded-full p-2 text-ink-soft transition hover:bg-surface/70 hover:text-ink"
         aria-label={t("Daha sonra", "Later")}
         title={t("Daha sonra", "Later")}
       >

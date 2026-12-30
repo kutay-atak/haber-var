@@ -47,7 +47,7 @@ export async function AppHeader({ profile, theme = null }: { profile: Profile | 
               <SignOutForm>
                 <button
                   type="submit"
-                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-[#8e2a20] hover:bg-[#fbe4e1]"
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-danger-ink hover:bg-danger-soft"
                 >
                   <LogOut className="size-4" aria-hidden="true" />
                   {t("Çıkış yap", "Log out")}

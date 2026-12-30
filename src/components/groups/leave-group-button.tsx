@@ -22,7 +22,7 @@ export function LeaveGroupButton({ groupId, groupName }: { groupId: string; grou
 
   return (
     <div className="space-y-2">
-      <Button variant="ghost" size="sm" onClick={leave} disabled={pending} className="-ml-3 text-[#8e2a20]">
+      <Button variant="ghost" size="sm" onClick={leave} disabled={pending} className="-ml-3 text-danger-ink">
         <LogOut className="size-4" aria-hidden="true" /> {t("Gruptan ayrıl", "Leave group")}
       </Button>
       {error ? <Alert tone="error">{error}</Alert> : null}

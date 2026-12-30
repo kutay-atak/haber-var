@@ -44,7 +44,7 @@ export function GoogleButton({ next }: { next?: string | null }) {
         {t("Google ile devam et", "Continue with Google")}
       </Button>
       {error ? (
-        <p role="alert" className="text-center text-sm font-semibold text-[#8e2a20]">
+        <p role="alert" className="text-center text-sm font-semibold text-danger-ink">
           {error}
         </p>
       ) : null}

@@ -86,7 +86,7 @@ export function VoteCard({
       "relative flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left font-semibold transition",
       selected
         ? "border-terracotta-deep bg-terracotta-soft/70 shadow-soft"
-        : "border-line bg-white hover:border-terracotta/50 hover:shadow-soft",
+        : "border-line bg-surface hover:border-terracotta/50 hover:shadow-soft",
     );
 
   return (
@@ -124,7 +124,7 @@ export function VoteCard({
                   <span
                     className={cn(
                       "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
-                      selected ? "border-terracotta-deep bg-terracotta-deep text-white" : "border-line",
+                      selected ? "border-terracotta-deep bg-terracotta-deep text-on-accent" : "border-line",
                     )}
                     aria-hidden="true"
                   >
@@ -169,7 +169,7 @@ export function VoteCard({
               <Check className="size-4" aria-hidden="true" /> {t("Oyun kaydedildi", "Vote saved")}
             </span>
           ) : status === "error" ? (
-            <span className="flex items-center gap-1.5 text-[#8e2a20]">
+            <span className="flex items-center gap-1.5 text-danger-ink">
               <CircleAlert className="size-4" aria-hidden="true" /> {error}
             </span>
           ) : null}

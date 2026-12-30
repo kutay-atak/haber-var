@@ -306,7 +306,7 @@ export function DesignStudio({ mode, targetId, initialTemplate, initialDesign, d
                   aria-label={t("Özel vurgu rengi", "Custom accent colour")}
                   value={design.accentColor || palette.accent}
                   onChange={(e) => set("accentColor", e.target.value)}
-                  className="h-10 w-14 cursor-pointer rounded-lg border border-line bg-white p-1"
+                  className="h-10 w-14 cursor-pointer rounded-lg border border-line bg-surface p-1"
                 />
                 {design.accentColor ? (
                   <Button variant="ghost" size="sm" onClick={() => set("accentColor", "")}>
@@ -325,7 +325,7 @@ export function DesignStudio({ mode, targetId, initialTemplate, initialDesign, d
                 const pair = FONT_PAIRS[id === "template" ? defaults.fontPair : id];
                 return (
                   <Tile key={id} selected={design.fontPair === id} onClick={() => set("fontPair", id)} label={id === "template" ? templateLabel : name(pair.name)}>
-                    <span className="flex h-12 flex-col items-center justify-center rounded-lg bg-white">
+                    <span className="flex h-12 flex-col items-center justify-center rounded-lg bg-surface">
                       <span className="text-xl leading-none" style={{ fontFamily: pair.head, fontWeight: pair.headWeight }}>
                         Ağ
                       </span>
@@ -529,7 +529,7 @@ export function DesignStudio({ mode, targetId, initialTemplate, initialDesign, d
                 type="button"
                 aria-pressed={device === "desktop"}
                 onClick={() => setDevice("desktop")}
-                className={cn("flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold", device === "desktop" ? "bg-ink text-white" : "text-ink-soft")}
+                className={cn("flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold", device === "desktop" ? "bg-ink text-on-accent" : "text-ink-soft")}
               >
                 <Monitor className="size-3.5" aria-hidden="true" /> {t("Bilgisayar", "Desktop")}
               </button>
@@ -537,7 +537,7 @@ export function DesignStudio({ mode, targetId, initialTemplate, initialDesign, d
                 type="button"
                 aria-pressed={device === "phone"}
                 onClick={() => setDevice("phone")}
-                className={cn("flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold", device === "phone" ? "bg-ink text-white" : "text-ink-soft")}
+                className={cn("flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold", device === "phone" ? "bg-ink text-on-accent" : "text-ink-soft")}
               >
                 <Smartphone className="size-3.5" aria-hidden="true" /> {t("Telefon", "Phone")}
               </button>
@@ -552,7 +552,7 @@ export function DesignStudio({ mode, targetId, initialTemplate, initialDesign, d
       {/* Telefonda panel uzun; önizlemeye tek dokunuşla atla. */}
       <a
         href="#onizleme"
-        className="no-print fixed bottom-4 right-4 z-20 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white shadow-lift lg:hidden"
+        className="no-print fixed bottom-4 right-4 z-20 rounded-full bg-ink px-5 py-3 text-sm font-bold text-on-accent shadow-lift lg:hidden"
       >
         👀 {t("Önizleme", "Preview")}
       </a>

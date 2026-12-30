@@ -41,7 +41,7 @@ const steps = (t: T) => [
 
 function PaperStack({ t }: { t: T }) {
   return (
-    <div className="relative mx-auto h-80 w-full max-w-sm sm:h-96" aria-hidden="true">
+    <div className="hv-light relative mx-auto h-80 w-full max-w-sm sm:h-96" aria-hidden="true">
       <div
         className="absolute left-2 top-10 w-60 animate-float rounded-2xl border border-line bg-[#fbf7ee] p-4 shadow-lift [--tilt:-8deg] sm:w-64"
         style={{ animationDelay: "-2s" }}

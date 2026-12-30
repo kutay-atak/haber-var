@@ -49,7 +49,7 @@ export async function CurrentIssueCard({
           </span>
           {writers.length ? <AvatarStack size="xs" people={writers.map((w) => ({ name: w.profiles?.display_name ?? t("Arkadaş", "Friend"), src: w.profiles?.avatar_url }))} /> : null}
         </div>
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-white/80" role="progressbar" aria-valuenow={Math.round(ratio * 100)} aria-valuemin={0} aria-valuemax={100}>
+        <div className="mt-2 h-3 overflow-hidden rounded-full bg-surface/80" role="progressbar" aria-valuenow={Math.round(ratio * 100)} aria-valuemin={0} aria-valuemax={100}>
           <div className="h-full rounded-full bg-sage transition-[width] duration-700" style={{ width: `${Math.max(ratio * 100, 3)}%` }} />
         </div>
       </div>

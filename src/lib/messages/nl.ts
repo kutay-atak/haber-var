@@ -181,7 +181,6 @@ export const NL: Record<string, string> = {
   "Phone notifications travel encrypted through your browser's own service (Google, Apple, Mozilla, Microsoft), which can't read them.": "Telefoonmeldingen gaan versleuteld via de eigen dienst van je browser (Google, Apple, Mozilla, Microsoft), die ze niet kan lezen.",
   "No ads, no tracking": "Geen advertenties, geen tracking",
   "There are no ads. Your data isn't sold or shared for any other purpose, and your visits aren't tracked.": "Er zijn geen advertenties. Je gegevens worden niet verkocht of voor iets anders gedeeld, en je bezoeken worden niet gevolgd.",
-  "Cookies are only used to keep you signed in and to remember your language.": "Cookies worden alleen gebruikt om je ingelogd te houden en je taal te onthouden.",
   "Your choices": "Jij hebt de controle",
   "You can turn email and phone notifications off on your profile.": "Je kunt e-mail- en telefoonmeldingen uitzetten op je profiel.",
   "You can change your answers until the deadline and delete your comments at any time.": "Je kunt je antwoorden aanpassen tot de deadline en je reacties op elk moment verwijderen.",
@@ -816,4 +815,9 @@ export const NL: Record<string, string> = {
   "Type your email address to confirm": "Typ je e-mailadres om te bevestigen",
   "Delete permanently": "Definitief verwijderen",
   "Cancel": "Annuleren",
+  "Light": "Licht",
+  "Dark": "Donker",
+  "Appearance": "Weergave",
+  "For this device. Newspapers keep their own colors.": "Voor dit apparaat. Kranten houden hun eigen kleuren.",
+  "Cookies are only used to keep you signed in and to remember your language and appearance.": "Cookies worden alleen gebruikt om je ingelogd te houden en je taal en weergave te onthouden.",
 };

@@ -46,7 +46,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           onClick={() => choose(locale)}
           className={cn(
             "rounded-full px-2 py-1 transition",
-            locale === current ? "bg-ink text-white" : "text-ink-soft hover:text-ink",
+            locale === current ? "bg-ink text-on-accent" : "text-ink-soft hover:text-ink",
           )}
         >
           {LABELS[locale].short}

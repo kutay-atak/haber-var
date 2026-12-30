@@ -52,7 +52,7 @@ export function InviteCard({
       </p>
       {current ? (
         <>
-          <p className="mt-4 break-all rounded-2xl border-2 border-dashed border-line bg-white px-4 py-3 font-mono text-sm">
+          <p className="mt-4 break-all rounded-2xl border-2 border-dashed border-line bg-surface px-4 py-3 font-mono text-sm">
             {url}
           </p>
           <div className="mt-4">

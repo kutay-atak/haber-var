@@ -14,7 +14,7 @@ import type { IssueSchedule, ScheduleFrequency } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const selectClass =
-  "min-h-10 rounded-xl border-2 border-line bg-white px-3 font-semibold text-ink focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-terracotta/15";
+  "min-h-10 rounded-xl border-2 border-line bg-surface px-3 font-semibold text-ink focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-terracotta/15";
 
 /** Otomatik tekrarlayan sayılar: "her ayın 1'inde, 7 gün süreyle, 4 soru". */
 export function ScheduleCard({ groupId, schedule }: { groupId: string; schedule: IssueSchedule | null }) {
@@ -97,7 +97,7 @@ export function ScheduleCard({ groupId, schedule }: { groupId: string; schedule:
               onClick={() => setFrequency(f.value)}
               className={cn(
                 "rounded-full px-4 py-2 text-sm font-bold transition",
-                frequency === f.value ? "bg-ink text-white" : "bg-sand text-ink-soft hover:text-ink",
+                frequency === f.value ? "bg-ink text-on-accent" : "bg-sand text-ink-soft hover:text-ink",
               )}
             >
               {f.label}
@@ -164,7 +164,7 @@ export function ScheduleCard({ groupId, schedule }: { groupId: string; schedule:
           <Repeat className="size-4" aria-hidden="true" /> {pending ? t("Kaydediliyor…", "Saving…") : t("Kaydet", "Save")}
         </Button>
         {schedule ? (
-          <Button variant="ghost" onClick={turnOff} disabled={pending} className="text-[#8e2a20]">
+          <Button variant="ghost" onClick={turnOff} disabled={pending} className="text-danger-ink">
             {t("Tamamen kapat", "Turn off completely")}
           </Button>
         ) : null}

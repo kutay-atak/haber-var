@@ -289,7 +289,7 @@ export function IssueForm({ groupId, issueId, nextNumber, initial, bank, usedIds
         {questions.length ? (
           <ol className="space-y-2.5">
             {questions.map((q, i) => (
-              <li key={q.key} className="flex items-start gap-2 rounded-2xl border border-line bg-white p-2.5 pl-3.5">
+              <li key={q.key} className="flex items-start gap-2 rounded-2xl border border-line bg-surface p-2.5 pl-3.5">
                 <span className="mt-2 font-hand text-2xl leading-none text-terracotta-deep">{i + 1}.</span>
                 <div className="min-w-0 flex-1 space-y-1">
                   <Input
@@ -297,7 +297,7 @@ export function IssueForm({ groupId, issueId, nextNumber, initial, bank, usedIds
                     value={q.text}
                     maxLength={300}
                     onChange={(e) => editText(q.key, e.target.value)}
-                    className="border-transparent bg-transparent px-2 py-1.5 font-semibold focus:bg-white"
+                    className="border-transparent bg-transparent px-2 py-1.5 font-semibold focus:bg-surface"
                   />
                   {q.kind !== "text" || q.askedBy ? (
                     <div className="flex flex-wrap items-center gap-2 px-2">
@@ -333,7 +333,7 @@ export function IssueForm({ groupId, issueId, nextNumber, initial, bank, usedIds
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="px-2 text-[#8e2a20]"
+                    className="px-2 text-danger-ink"
                     onClick={() => setQuestions((list) => list.filter((x) => x.key !== q.key))}
                     aria-label={t("Soruyu çıkar", "Remove question")}
                   >
@@ -357,7 +357,7 @@ export function IssueForm({ groupId, issueId, nextNumber, initial, bank, usedIds
             <p className="text-sm font-bold text-sage-deep">✍️ {t("Editörlerin önerileri", "Suggestions from the editors")}</p>
             <ul className="space-y-2">
               {waitingQueue.map((q) => (
-                <li key={q.id} className="flex items-center gap-3 rounded-2xl bg-white px-3 py-2.5">
+                <li key={q.id} className="flex items-center gap-3 rounded-2xl bg-surface px-3 py-2.5">
                   {q.profiles ? <Avatar name={q.profiles.display_name} src={q.profiles.avatar_url} size="xs" /> : null}
                   <span className="min-w-0 flex-1">
                     <span className="font-semibold">{q.text}</span> <QuestionKindBadge kind={q.kind} className="ml-1 align-middle" />

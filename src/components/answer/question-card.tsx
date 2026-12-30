@@ -219,7 +219,7 @@ export function QuestionCard({
         onBlur={() => void persist(body)}
         placeholder={t("Yanıtını yaz.", "Write your answer.")}
         className={cn(
-          "mt-4 min-h-36 w-full resize-y rounded-2xl border-2 border-line bg-white px-4 py-3 text-[1.05rem] leading-relaxed",
+          "mt-4 min-h-36 w-full resize-y rounded-2xl border-2 border-line bg-surface px-4 py-3 text-[1.05rem] leading-relaxed",
           "placeholder:text-ink-soft/70 focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-terracotta/15",
           "[field-sizing:content] max-h-[70vh]",
         )}
@@ -236,7 +236,7 @@ export function QuestionCard({
               <Check className="size-4" aria-hidden="true" /> {t("Kaydedildi", "Saved")}
             </span>
           ) : status === "error" ? (
-            <span className="flex items-center gap-1.5 text-[#8e2a20]">
+            <span className="flex items-center gap-1.5 text-danger-ink">
               <CircleAlert className="size-4" aria-hidden="true" /> {saveError}
               <button type="button" className="underline" onClick={() => void persist(body)}>
                 {t("Tekrar dene", "Try again")}
@@ -248,7 +248,7 @@ export function QuestionCard({
       </div>
 
       {audios.map((m) => (
-        <div key={m.id} className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-white p-3">
+        <div key={m.id} className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
           <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-terracotta-soft text-terracotta-deep">
             <Mic className="size-5" aria-hidden="true" />
           </span>
@@ -256,7 +256,7 @@ export function QuestionCard({
           <button
             type="button"
             onClick={() => void handleRemove(m)}
-            className="flex size-9 shrink-0 items-center justify-center rounded-full text-ink-soft transition hover:bg-[#fbe4e1] hover:text-[#8e2a20]"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full text-ink-soft transition hover:bg-danger-soft hover:text-danger-ink"
             aria-label={t("Sesli notu sil", "Delete voice note")}
           >
             <X className="size-4" aria-hidden="true" />
@@ -287,7 +287,7 @@ export function QuestionCard({
               />
               {m.kind === "video" ? (
                 <span className="absolute inset-0 flex items-center justify-center bg-black/15">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-white/90 shadow">
+                  <span className="flex size-10 items-center justify-center rounded-full bg-surface/90 shadow">
                     <Play className="size-5 fill-ink text-ink" aria-hidden="true" />
                   </span>
                 </span>
@@ -295,7 +295,7 @@ export function QuestionCard({
               <button
                 type="button"
                 onClick={() => void handleRemove(m)}
-                className="absolute right-1.5 top-1.5 flex size-8 items-center justify-center rounded-full bg-white/95 text-ink shadow transition hover:bg-[#fbe4e1] hover:text-[#8e2a20]"
+                className="absolute right-1.5 top-1.5 flex size-8 items-center justify-center rounded-full bg-surface/95 text-ink shadow transition hover:bg-danger-soft hover:text-danger-ink"
                 aria-label={t("Sil", "Delete")}
               >
                 <X className="size-4" aria-hidden="true" />
@@ -315,7 +315,7 @@ export function QuestionCard({
                   )}
                 </span>
               )}
-              <span className="absolute inset-x-2 bottom-2 rounded-xl bg-white/95 px-2 py-1.5 text-center text-xs font-bold shadow">
+              <span className="absolute inset-x-2 bottom-2 rounded-xl bg-surface/95 px-2 py-1.5 text-center text-xs font-bold shadow">
                 {u.stage === "compressing" ? t("Küçültülüyor", "Compressing") : t("Yükleniyor", "Uploading")} {u.progress > 0 ? t(`%${Math.round(u.progress * 100)}`, `${Math.round(u.progress * 100)}%`) : "…"}
                 <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-sand">
                   <span

@@ -82,8 +82,8 @@ export default async function PrivacyPage() {
           "There are no ads. Your data isn't sold or shared for any other purpose, and your visits aren't tracked.",
         ),
         t(
-          "Çerezler sadece oturumunu açık tutmak ve dil tercihini hatırlamak için kullanılır.",
-          "Cookies are only used to keep you signed in and to remember your language.",
+          "Çerezler sadece oturumunu açık tutmak, dil ve görünüm tercihini hatırlamak için kullanılır.",
+          "Cookies are only used to keep you signed in and to remember your language and appearance.",
         ),
       ],
     },

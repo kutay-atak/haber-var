@@ -181,7 +181,6 @@ export const FR: Record<string, string> = {
   "Phone notifications travel encrypted through your browser's own service (Google, Apple, Mozilla, Microsoft), which can't read them.": "Les notifications sur téléphone passent, chiffrées, par le service de ton navigateur (Google, Apple, Mozilla, Microsoft), qui ne peut pas les lire.",
   "No ads, no tracking": "Pas de pub, pas de pistage",
   "There are no ads. Your data isn't sold or shared for any other purpose, and your visits aren't tracked.": "Il n'y a pas de publicité. Tes données ne sont ni vendues ni partagées à d'autres fins, et tes visites ne sont pas suivies.",
-  "Cookies are only used to keep you signed in and to remember your language.": "Les cookies servent uniquement à te garder connecté et à retenir ta langue.",
   "Your choices": "Tu gardes la main",
   "You can turn email and phone notifications off on your profile.": "Tu peux désactiver les notifications par e-mail et sur téléphone depuis ton profil.",
   "You can change your answers until the deadline and delete your comments at any time.": "Tu peux modifier tes réponses jusqu'à la date limite et supprimer tes commentaires à tout moment.",
@@ -816,4 +815,9 @@ export const FR: Record<string, string> = {
   "Type your email address to confirm": "Saisis ton adresse e-mail pour confirmer",
   "Delete permanently": "Supprimer définitivement",
   "Cancel": "Annuler",
+  "Light": "Clair",
+  "Dark": "Sombre",
+  "Appearance": "Apparence",
+  "For this device. Newspapers keep their own colors.": "Pour cet appareil. Les journaux gardent leurs propres couleurs.",
+  "Cookies are only used to keep you signed in and to remember your language and appearance.": "Les cookies servent uniquement à te garder connecté et à retenir ta langue et ton apparence.",
 };

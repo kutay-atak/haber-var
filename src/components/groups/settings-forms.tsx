@@ -91,7 +91,7 @@ export function MemberManager({
                   disabled={pending}
                   aria-label={t(`${name} için rol`, `Role for ${name}`)}
                   onChange={(e) => run(() => setMemberRole(groupId, m.user_id, e.target.value as MemberRole))}
-                  className="min-h-9 rounded-full border-2 border-line bg-white px-3 text-sm font-bold text-ink focus:border-terracotta focus:outline-none"
+                  className="min-h-9 rounded-full border-2 border-line bg-surface px-3 text-sm font-bold text-ink focus:border-terracotta focus:outline-none"
                 >
                   <option value="member">{t("Üye", "Member")}</option>
                   <option value="editor">{t("Editör", "Editor")}</option>
@@ -102,7 +102,7 @@ export function MemberManager({
                     variant="ghost"
                     size="sm"
                     disabled={pending}
-                    className="text-[#8e2a20]"
+                    className="text-danger-ink"
                     onClick={() => run(() => removeMember(groupId, m.user_id), t(`${name} gruptan çıkarılsın mı?`, `Remove ${name} from the group?`))}
                   >
                     <UserMinus className="size-4" aria-hidden="true" /> {t("Çıkar", "Remove")}
@@ -178,7 +178,7 @@ export function AppThemeSelect({
           value={choice}
           disabled={saving}
           onChange={(e) => choose(isThemeChoice(e.target.value) ? e.target.value : "auto")}
-          className="min-h-11 w-full cursor-pointer rounded-xl border-2 border-line bg-white px-3 font-semibold text-ink focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-terracotta/15 disabled:opacity-60"
+          className="min-h-11 w-full cursor-pointer rounded-xl border-2 border-line bg-surface px-3 font-semibold text-ink focus:border-terracotta focus:outline-none focus:ring-4 focus:ring-terracotta/15 disabled:opacity-60"
         >
           {options.map((o) => (
             <option key={o.value} value={o.value}>

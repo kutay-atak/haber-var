@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Karanlık görünüm: <html data-mode> "dark" ise ya da "auto" iken cihaz karanlıktaysa
+   (bkz. lib/color-mode.ts). Sadece ekranda; baskı ve PDF hep açık. */
+@custom-variant dark {
+  @media screen {
+    &:where([data-mode="dark"], [data-mode="dark"] *) {
+      @slot;
+    }
+    @media (prefers-color-scheme: dark) {
+      &:where([data-mode="auto"], [data-mode="auto"] *) {
+        @slot;
+      }
+    }
+  }
+}
+
 /* ── Tasarım belirteçleri ─────────────────────────────────────────────────
    Metin/arka plan çiftleri WCAG AA kontrastını (≥ 4.5) sağlayacak şekilde seçildi:
    "-deep" ve "-ink" tonları yazı için, açık tonlar yüzey ve süs için. */
@@ -26,6 +41,14 @@
   --color-sky-soft: #e5eff6;
   --color-blush: #f8e1e4;
   --color-blush-ink: #9a4a5c;
+
+  /* Alanların beyazı, renkli düğmelerin yazısı ve uyarı kırmızıları */
+  --color-surface: #ffffff;
+  --color-on-accent: #ffffff;
+  --color-sage-ink: #2b5841;
+  --color-danger-ink: #8e2a20;
+  --color-danger-soft: #fbe4e1;
+  --color-danger-line: #f3c9c2;
 
   --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
@@ -656,6 +679,88 @@
 }
 :root:has(.hv-theme-halloween) body {
   background-image: radial-gradient(rgb(58 45 76 / 0.06) 1.2px, transparent 1.3px);
+}
+
+/* ── Karanlık görünüm ─────────────────────────────────────────────────────
+   Roller açık paletteki gibi: "-deep" ve "-ink" tonları yazı ve düğme (burada açık),
+   "-soft" tonları yüzey (burada koyu). Çiftler AA ≥ 4.5; tests/unit/color-mode.test.mjs denetler.
+   Üç kez :root: tema paletlerinin de önüne geçsin (temaların süsleri kalır). */
+:root:root:root {
+  @variant dark {
+    color-scheme: dark;
+    --color-cream: #1a1b26;
+    --color-paper: #242634;
+    --color-sand: #30334a;
+    --color-line: #444963;
+    --color-ink: #eceaf2;
+    --color-ink-soft: #b4b6ca;
+    --color-surface: #1f212e;
+    --color-on-accent: #1a1b26;
+    --color-terracotta: #e58a71;
+    --color-terracotta-deep: #f0a48f;
+    --color-terracotta-ink: #f8c3b4;
+    --color-terracotta-soft: #4a2f2a;
+    --color-sage: #6fa388;
+    --color-sage-deep: #93cfae;
+    --color-sage-ink: #b3e0c7;
+    --color-sage-soft: #243b31;
+    --color-mustard: #8a6a2f;
+    --color-mustard-ink: #f0cd8c;
+    --color-mustard-soft: #3e3424;
+    --color-sky: #5f87a3;
+    --color-sky-ink: #a4cde8;
+    --color-sky-soft: #243646;
+    --color-blush: #46303a;
+    --color-blush-ink: #f2b6c5;
+    --color-danger-ink: #f6ada4;
+    --color-danger-soft: #4a2a2b;
+    --color-danger-line: #6e3c3c;
+  }
+}
+/* Kâğıt gibi görünen yerler (gazete, şablon küçük resimleri, arşiv) hep açık paletle. */
+.np-root,
+.hv-light {
+  @variant dark {
+    color-scheme: light;
+    --color-cream: #fff8f0;
+    --color-paper: #fffdf9;
+    --color-sand: #f6ecdf;
+    --color-line: #ecdccb;
+    --color-ink: #3d405b;
+    --color-ink-soft: #64677f;
+    --color-terracotta: #e07a5f;
+    --color-terracotta-deep: #b4523a;
+    --color-terracotta-ink: #993f29;
+    --color-terracotta-soft: #fbe3da;
+    --color-sage: #81b29a;
+    --color-sage-deep: #356a4f;
+    --color-sage-soft: #e3f0e8;
+    --color-mustard: #f2cc8f;
+    --color-mustard-ink: #7b4f10;
+    --color-mustard-soft: #fcf0d9;
+    --color-sky: #a8c5da;
+    --color-sky-ink: #2f5d7c;
+    --color-sky-soft: #e5eff6;
+    --color-blush: #f8e1e4;
+    --color-blush-ink: #9a4a5c;
+    --color-surface: #ffffff;
+    --color-on-accent: #ffffff;
+    --color-sage-ink: #2b5841;
+    --color-danger-ink: #8e2a20;
+    --color-danger-soft: #fbe4e1;
+    --color-danger-line: #f3c9c2;
+  }
+}
+.hv-light {
+  @variant dark {
+    color: var(--color-ink);
+  }
+}
+/* Açık yazının altında fosforlu sarı okunmaz. */
+.marker {
+  @variant dark {
+    background-image: linear-gradient(transparent 58%, rgb(138 106 47 / 0.75) 58%, rgb(138 106 47 / 0.75) 88%, transparent 88%);
+  }
 }
 
 /* Süzülen süsler: her parçanın yeri, hızı (--dur), gecikmesi (--delay) ve yana kayması

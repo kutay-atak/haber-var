@@ -69,7 +69,7 @@ Ayrı bir yönetici hesabı ya da paneli yok; yöneticilik **grup bazında**:
 | Sayı sayfası (taslak) | Soruları düzenle · Gazete tasarımı · Sayıyı başlat · Taslağı sil |
 | Sayı sayfası (yanıtlar toplanırken) | Son teslim tarihini değiştir · Şimdi yayımla · Gazete tasarımı · Sayıyı sil |
 | Yayımlanmış gazete | Üstteki **Tasarımı düzenle** düğmesi · uygunsuz yorumları silme (yöneticiler her yorumu silebilir) |
-| Profil (sağ üstteki adın) | Profil fotoğrafın, gazetede görünen adın, bildirim ayarları (e-posta ve mobil), dil, geri bildirim kutusu, çıkış, tüm cihazlardan çıkış, hesabını silme |
+| Profil (sağ üstteki adın) | Profil fotoğrafın, gazetede görünen adın, bildirim ayarları (e-posta ve mobil), dil, görünüm (açık / karanlık), geri bildirim kutusu, çıkış, tüm cihazlardan çıkış, hesabını silme |
 
 ---
 

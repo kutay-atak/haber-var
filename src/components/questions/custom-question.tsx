@@ -72,7 +72,7 @@ export function CustomQuestion({
             onClick={() => setKind(k.value)}
             className={cn(
               "rounded-full px-3 py-1.5 text-sm font-bold transition",
-              kind === k.value ? "bg-ink text-white" : "bg-white text-ink-soft hover:text-ink",
+              kind === k.value ? "bg-ink text-on-accent" : "bg-surface text-ink-soft hover:text-ink",
             )}
           >
             {k.label}
@@ -112,7 +112,7 @@ export function CustomQuestion({
                 <button
                   type="button"
                   onClick={() => setOptions((list) => list.filter((_, j) => j !== i))}
-                  className="rounded-full p-1.5 text-ink-soft hover:bg-white hover:text-[#8e2a20]"
+                  className="rounded-full p-1.5 text-ink-soft hover:bg-surface hover:text-danger-ink"
                   aria-label={t("Seçeneği çıkar", "Remove option")}
                 >
                   <X className="size-4" aria-hidden="true" />

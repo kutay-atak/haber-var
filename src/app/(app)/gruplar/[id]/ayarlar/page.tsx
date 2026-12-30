@@ -92,8 +92,8 @@ export default async function GroupSettingsPage({ params }: PageProps<"/gruplar/
         <MemberManager groupId={id} members={data.members} myId={user.id} inactiveIds={inactiveIds} />
       </Card>
 
-      <Card className="space-y-3 border-[#f3c9c2]">
-        <SectionTitle className="text-[#8e2a20]">{t("Tehlikeli bölge", "Danger zone")}</SectionTitle>
+      <Card className="space-y-3 border-danger-line">
+        <SectionTitle className="text-danger-ink">{t("Tehlikeli bölge", "Danger zone")}</SectionTitle>
         <DeleteGroupForm groupId={id} groupName={data.group.name} />
       </Card>
     </Container>

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const TONES = {
-  error: { box: "bg-[#fbe4e1] text-[#8e2a20]", Icon: CircleAlert },
+  error: { box: "bg-danger-soft text-danger-ink", Icon: CircleAlert },
   success: { box: "bg-sage-soft text-sage-deep", Icon: CircleCheck },
   info: { box: "bg-sky-soft text-sky-ink", Icon: Info },
 } as const;

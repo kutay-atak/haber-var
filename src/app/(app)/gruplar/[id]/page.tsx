@@ -162,7 +162,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/gr
                   <Link
                     key={issue.id}
                     href={`/sayi/${issue.id}`}
-                    className="group rounded-[1.5rem] border border-line/80 bg-[#fbf7ee] p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
+                    className="hv-light group rounded-[1.5rem] border border-line/80 bg-[#fbf7ee] p-5 shadow-soft transition hover:-translate-y-0.5 hover:shadow-lift"
                   >
                     <p className="border-b-2 border-double border-ink/40 pb-2 text-xs font-extrabold uppercase tracking-[0.2em] text-ink-soft">
                       {TEMPLATES[issue.template].emoji} {t("Sayı", "Issue")} {issue.number} ·{" "}

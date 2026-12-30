@@ -133,7 +133,7 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
           </p>
           <ol className="space-y-2">
             {questions.map((q, i) => (
-              <li key={q.id} className="flex gap-3 rounded-2xl bg-white px-4 py-3 font-semibold">
+              <li key={q.id} className="flex gap-3 rounded-2xl bg-surface px-4 py-3 font-semibold">
                 <span className="font-hand text-2xl leading-none text-terracotta-deep">{i + 1}.</span>
                 <span className="min-w-0 flex-1">
                   {q.question_text}

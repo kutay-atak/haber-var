@@ -85,7 +85,7 @@ export function QueueCard({
       {queue.length ? (
         <ol className="space-y-2">
           {queue.map((q, i) => (
-            <li key={q.id} className="flex items-start gap-3 rounded-2xl border border-line bg-white px-3 py-2.5">
+            <li key={q.id} className="flex items-start gap-3 rounded-2xl border border-line bg-surface px-3 py-2.5">
               <span className="mt-0.5 font-hand text-xl leading-none text-terracotta-deep">{i + 1}.</span>
               <span className="min-w-0 flex-1">
                 <span className="font-semibold">{q.text}</span> <QuestionKindBadge kind={q.kind} className="ml-1 align-middle" />
@@ -102,7 +102,7 @@ export function QueueCard({
                   type="button"
                   onClick={() => remove(q)}
                   disabled={pending}
-                  className="rounded-full p-1.5 text-ink-soft transition hover:bg-[#fbe4e1] hover:text-[#8e2a20]"
+                  className="rounded-full p-1.5 text-ink-soft transition hover:bg-danger-soft hover:text-danger-ink"
                   aria-label={t("Sıradan çıkar", "Remove from the queue")}
                 >
                   <X className="size-4" aria-hidden="true" />
