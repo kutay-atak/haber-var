@@ -55,8 +55,8 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/gr
     getSchedule(group.id),
     isEditor ? getQuestionQueue(group.id, locale) : Promise.resolve([]),
     isEditor ? getQuestionBank(group.id, locale) : Promise.resolve([]),
-    // AFK etiketini sadece yönetici görür (null: etiket yok).
-    isAdmin ? activeMemberIdsOrAll(group.id) : Promise.resolve(null),
+    // "İnaktif" etiketini herkes görür (null: okunamadı, etiket yok).
+    activeMemberIdsOrAll(group.id),
   ]);
   const isNew = query.yeni === "1";
   const frequencyLabel = schedule
@@ -207,7 +207,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/gr
                   </span>
                   {m.role === "admin" ? <Badge tone="sky">{t("Yönetici", "Admin")}</Badge> : null}
                   {m.role === "editor" ? <Badge tone="sage">{t("Editör", "Editor")}</Badge> : null}
-                  {active && !active.has(m.user_id) ? <Badge tone="neutral">AFK</Badge> : null}
+                  {active && !active.has(m.user_id) ? <Badge tone="neutral">{t("İnaktif", "Inactive")}</Badge> : null}
                 </li>
               ))}
             </ul>

@@ -2,13 +2,16 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-// "Aktif yazar": son 3 yayımlanmış sayının en az birinde yanıt yazmış ya da oy vermiş üye.
-// Gruba sonradan katılan biri, katıldıktan sonra 3 sayı geçene kadar aktif sayılır;
-// grubun henüz 3 yayımlanmış sayısı yoksa herkes aktiftir.
-// Yeni sayı ve hatırlatma bildirimlerinin metni ile yönetici listesindeki etiket buna göre değişir.
+// "Aktif üye": yayımlanmış son sayıya soru eklemiş, yanıt yazmış ya da oy vermiş üye. Hiçbirini
+// yapmayan inaktiftir. O sayı başladıktan sonra katılan biri aktif sayılır; grubun henüz
+// yayımlanmış sayısı yoksa herkes aktiftir.
+// Soru ekleyen, issue_questions.asked_by'dır (sıradaki sayıya önerilen sorular). Yöneticinin sayıya
+// doğrudan koyduğu sorularda ekleyen kayıtlı değildir.
+// Yeni sayı ve hatırlatma bildirimlerinin metni ile üye listesindeki etiket buna göre değişir.
 // "Kim daha çok?" seçeneklerini etkilemez: orada bütün üyeler çıkar.
 
-export const ACTIVE_WINDOW = 3;
+/** Kaç yayımlanmış sayıya bakılır. */
+export const ACTIVE_WINDOW = 1;
 
 export interface ActivityIssue {
   id: string;
@@ -47,7 +50,7 @@ export function computeActiveMembers(members: ActivityMember[], issues: Activity
 type ResponseRow = { issue_id: string; user_id: string; body: string; response_media: unknown[] | null };
 
 /**
- * Grubun aktif yazarları. Yönetici istemcisiyle okur ("Kim daha çok?" oyları gizli olduğu için
+ * Grubun aktif üyeleri. Yönetici istemcisiyle okur ("Kim daha çok?" oyları gizli olduğu için
  * üyenin kendi oturumu herkesin katılımını göremez); dışarı sadece kimlik listesi çıkar.
  */
 export async function activeMemberIds(groupId: string, admin: SupabaseClient = createAdminClient()): Promise<Set<string>> {
@@ -68,15 +71,20 @@ export async function activeMemberIds(groupId: string, admin: SupabaseClient = c
 
   let participation: Participation[] = [];
   if (ids.length) {
-    const [responsesRes, votesRes] = await Promise.all([
+    const [responsesRes, votesRes, questionsRes] = await Promise.all([
       admin.from("responses").select("issue_id, user_id, body, response_media ( id )").in("issue_id", ids),
       admin.from("votes").select("issue_id, user_id").in("issue_id", ids),
+      admin.from("issue_questions").select("issue_id, asked_by").in("issue_id", ids),
     ]);
     if (responsesRes.error) throw responsesRes.error;
     if (votesRes.error) throw votesRes.error;
+    if (questionsRes.error) throw questionsRes.error;
     // Boş bırakılmış taslak katılım sayılmaz (issue_participants ile aynı kural).
     const wrote = ((responsesRes.data ?? []) as ResponseRow[]).filter((r) => r.body.trim() || r.response_media?.length);
-    participation = [...wrote, ...((votesRes.data ?? []) as Participation[])].map(({ issue_id, user_id }) => ({ issue_id, user_id }));
+    const asked = ((questionsRes.data ?? []) as { issue_id: string; asked_by: string | null }[]).flatMap((q) =>
+      q.asked_by ? [{ issue_id: q.issue_id, user_id: q.asked_by }] : [],
+    );
+    participation = [...wrote, ...((votesRes.data ?? []) as Participation[]), ...asked].map(({ issue_id, user_id }) => ({ issue_id, user_id }));
   }
   return computeActiveMembers((membersRes.data ?? []) as ActivityMember[], issues, participation);
 }

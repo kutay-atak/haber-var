@@ -17,7 +17,7 @@ import type { ReactionKey } from "@/lib/types";
 // E-posta kuralları:
 //  • Sayı başlayınca herkese "yeni sayı" e-postası.
 //  • Son 48 saatte herkese tek bir hatırlatma; yazmış olana "henüz yazmadın" denmez.
-//  • Son 3 sayıda yazmamış olana yeni sayı ve hatırlatmada "hayatta mısın?" diye sorulur (lib/activity.ts).
+//  • Son sayıya katılmamış olana yeni sayı ve hatırlatmada "hayatta mısın?" diye sorulur (lib/activity.ts).
 //  • Sayı yayımlanınca herkese "gazete yayında" e-postası.
 // Her e-posta email_log tablosuna yazılır; aynı e-posta asla iki kez gitmez.
 // Telefon bildirimleri aynı kurallarla, bildirimleri açmış cihazlara gider ve
@@ -131,7 +131,7 @@ async function processIssue(admin: SupabaseClient, issue: IssueRow, summary: Not
   const msLeft = new Date(issue.deadline_at).getTime() - Date.now();
   let questions: string[] | null = null;
   let writers: Set<string> | null = null;
-  // Son 3 sayıda yazmayanlara "hayatta mısın?" (null: okunamadı, herkes aktif sayılır).
+  // Son sayıya katılmayanlara "hayatta mısın?" (null: okunamadı, herkes aktif sayılır).
   let active: Set<string> | null | undefined;
   const isActive = async (userId: string) => {
     if (active === undefined) active = await activeMemberIdsOrAll(issue.group_id, admin);
@@ -296,7 +296,7 @@ function pushMessage(kind: EmailKind, issue: IssueRow, locale: Locale, stats: Is
       title: groupName,
       body: active
         ? t(`${label} başladı. Son teslim: ${deadline}.`, `${label} has started. Deadline: ${deadline}.`)
-        : t(`Hayatta mısın? Son üç sayı sensiz çıktı. ${label} başladı.`, `Still alive? The last three issues came out without you. ${label} has started.`),
+        : t(`Hayatta mısın? Son sayı sensiz çıktı. ${label} başladı.`, `Still alive? The last issue came out without you. ${label} has started.`),
     };
   }
   if (kind === "reminder") {

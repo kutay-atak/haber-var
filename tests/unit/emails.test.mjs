@@ -1,4 +1,4 @@
-// New-issue and reminder emails: "still alive?" goes only to members who missed the last three issues.
+// New-issue and reminder emails: "still alive?" goes only to members who missed the last issue.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { issueOpenEmail, reminderEmail } from "@/lib/email/templates";
@@ -21,11 +21,11 @@ describe("new-issue email", () => {
     assert.doesNotMatch(email.text, /Hayatta mısın/);
   });
 
-  test("members who missed the last three issues are asked if they are still alive, with the questions", () => {
+  test("members who missed the last issue are asked if they are still alive, with the questions", () => {
     const email = issueOpenEmail({ ...ctx(), questions: ["Soru 1"], active: false });
     assert.equal(email.subject, "Kuzenler: hayatta mısın? 12. sayı başladı");
     assert.match(email.text, /Hayatta mısın, Can\?/);
-    assert.match(email.text, /Son üç sayı sensiz çıktı\./);
+    assert.match(email.text, /Son sayı sensiz çıktı\./);
     assert.doesNotMatch(email.text, /yeter|lütfen|bekliyor/i, "no pleading");
     assert.match(email.text, /Soru 1/);
     assert.match(email.html, /Hayatta mısın, Can\?/);

@@ -105,7 +105,7 @@ const footer = (ctx: IssueEmailContext) =>
     `You're getting this email because you're a member of "${ctx.groupName}". You can change your notification settings here: ${ctx.profileUrl}`,
   );
 
-/** active: son 3 sayının birinde yazmış ya da oy vermiş (bkz. lib/activity.ts). Değilse "hayatta mısın?" diye sorar. */
+/** active: son sayıya soru, yanıt ya da oyla katılmış (bkz. lib/activity.ts). Değilse "hayatta mısın?" diye sorar. */
 export function issueOpenEmail(ctx: IssueEmailContext & { deadline: string; questions: string[]; active?: boolean }) {
   const t = translator(ctx.locale);
   const away = ctx.active === false;
@@ -120,7 +120,7 @@ export function issueOpenEmail(ctx: IssueEmailContext & { deadline: string; ques
           ? t(`Hayatta mısın, ${ctx.name}?`, `Still alive, ${ctx.name}?`)
           : t(`Yeni sayı başladı, ${ctx.name}`, `A new issue has started, ${ctx.name}`),
         paragraphs: [
-          ...(away ? [t("Son üç sayı sensiz çıktı.", "The last three issues came out without you.")] : []),
+          ...(away ? [t("Son sayı sensiz çıktı.", "The last issue came out without you.")] : []),
           t(`"${ctx.groupName}" grubunda ${ctx.issueLabel} için sorular hazır.`, `The questions for ${ctx.issueLabel} in "${ctx.groupName}" are ready.`),
           t(`Son teslim: ${ctx.deadline}.`, `Deadline: ${ctx.deadline}.`),
           t("Bu sayının soruları:", "This issue's questions:"),
@@ -135,7 +135,7 @@ export function issueOpenEmail(ctx: IssueEmailContext & { deadline: string; ques
 }
 
 /**
- * Herkese gider; yazmış olana "henüz yazmadın" denmez. Son 3 sayıda da yazmamış olana
+ * Herkese gider; yazmış olana "henüz yazmadın" denmez. Son sayıya da katılmamış olana
  * (active === false) "hayatta mısın?" diye sorulur.
  */
 export function reminderEmail(ctx: IssueEmailContext & { deadline: string; timeLeft: string; wrote: boolean; active?: boolean }) {
