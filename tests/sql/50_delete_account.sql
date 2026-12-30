@@ -13,11 +13,11 @@ $$;
 grant execute on all functions in schema pg_temp to authenticated, service_role, anon;
 
 \echo '── deleting an account (src/lib/account.ts relies on these cascades)'
-\set A '00000000-0000-0000-0000-0000000000d1'
-\set M '00000000-0000-0000-0000-0000000000d2'
+\set A '00000000-0000-0000-0000-00000000ae01'
+\set M '00000000-0000-0000-0000-00000000ae02'
 insert into auth.users (id, email, raw_user_meta_data) values
-  (:'A', 'd1@example.com', '{"full_name": "Arda"}'),
-  (:'M', 'd2@example.com', '{"full_name": "Mina"}');
+  (:'A', 'silme1@example.com', '{"full_name": "Arda"}'),
+  (:'M', 'silme2@example.com', '{"full_name": "Mina"}');
 
 set role authenticated;
 select pg_temp.login(:'A');
