@@ -58,10 +58,27 @@ test.describe("privacy page", () => {
     const response = await page.goto("/gizlilik");
     expect(response?.status()).toBe(200);
     expect(new URL(page.url()).pathname).toBe("/gizlilik");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gizlilik");
-    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(5);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Gizlilik Politikası");
+    await expect(page.getByRole("heading", { level: 2 })).toHaveCount(13);
+    const found = await page
+      .locator('nav[aria-labelledby="icindekiler"] a')
+      .evaluateAll((links) => links.map((a) => Boolean(document.querySelector(a.getAttribute("href")!))));
+    expect(found, "every entry in the contents leads to a section").toEqual(Array(13).fill(true));
     expect(await noHorizontalScroll(page)).toBe(true);
   });
+
+  for (const [locale, title] of [
+    ["en", "Privacy Policy"],
+    ["nl", "Privacybeleid"],
+    ["fr", "Politique de confidentialité"],
+  ]) {
+    test(`fits the screen in ${locale}`, async ({ page, context, baseURL }) => {
+      await context.addCookies([{ name: "hv-locale", value: locale, url: baseURL! }]);
+      await page.goto("/gizlilik");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+      expect(await noHorizontalScroll(page)).toBe(true);
+    });
+  }
 });
 
 test.describe("design studio demo", () => {
