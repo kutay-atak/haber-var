@@ -53,6 +53,8 @@ interface Folders {
   root: string;
   db: string;
   media: string;
+  /** Gazetelerin PDF'leri; ilk PDF'te oluşur (lib/archive.ts). */
+  pdf?: string;
 }
 
 export function googleConfigured() {
@@ -163,9 +165,25 @@ async function folders(admin: SupabaseClient, drive: Drive): Promise<Folders> {
   let f = stored ? (JSON.parse(stored) as Folders) : null;
   if (f && (await drive.exists(f.root)) && (await drive.exists(f.db)) && (await drive.exists(f.media))) return f;
   const root = f && (await drive.exists(f.root)) ? f.root : await drive.createFolder("Haber Var yedek");
-  f = { root, db: await drive.createFolder("veritabani", root), media: await drive.createFolder("medya", root) };
+  f = { ...f, root, db: await drive.createFolder("veritabani", root), media: await drive.createFolder("medya", root) };
   await setSecret(admin, "backup_folders", JSON.stringify(f));
   return f;
+}
+
+/** Bağlı Drive; bağlantı kurulmamışsa null. */
+export async function connectDrive(admin: SupabaseClient): Promise<Drive | null> {
+  if (!googleConfigured()) return null;
+  const token = await accessToken(admin);
+  return token ? new Drive(token) : null;
+}
+
+/** "Haber Var yedek / gazeteler" klasörü. */
+export async function pdfFolder(admin: SupabaseClient, drive: Drive): Promise<string> {
+  const f = await folders(admin, drive);
+  if (f.pdf && (await drive.exists(f.pdf))) return f.pdf;
+  const pdf = await drive.createFolder("gazeteler", f.root);
+  await setSecret(admin, "backup_folders", JSON.stringify({ ...f, pdf }));
+  return pdf;
 }
 
 async function allRows(admin: SupabaseClient, table: string, orderBy: string) {
@@ -270,13 +288,11 @@ async function backupMedia(admin: SupabaseClient, drive: Drive, f: Folders, dead
  */
 export async function runBackup(budgetMs: number, now = new Date(), options: { force?: boolean } = {}): Promise<BackupSummary> {
   const deadline = Date.now() + budgetMs;
-  if (!googleConfigured()) return { configured: false };
   const admin = createAdminClient();
   const summary: BackupSummary = { configured: true };
   try {
-    const token = await accessToken(admin);
-    if (!token) return { configured: false };
-    const drive = new Drive(token);
+    const drive = await connectDrive(admin);
+    if (!drive) return { configured: false };
     const f = await folders(admin, drive);
     try {
       // Veritabanı haftada bir (pazartesi); medya her gün. Elle istenince (force) hemen.

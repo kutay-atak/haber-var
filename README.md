@@ -268,7 +268,6 @@ Tests: `npm run test:unit`, `npm run test:sql` and `npm run test:e2e` (builds th
 - Browser tests for signed-in flows (answering, voting, publishing) against a disposable Supabase project.
 - An analytics notebook over the weekly export: participation, response latency and prompt quality (see [above](#data-produced-and-what-could-be-done-with-it)).
 - An opt-in "year in review" issue generated from a group's own statistics.
-- PDF archive of every published issue in the backup folder.
 - Screen-reader audit of the newspaper templates (see [ACCESSIBILITY.md](ACCESSIBILITY.md)).
 
 ---

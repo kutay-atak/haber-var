@@ -1,3 +1,4 @@
+import { requestArchive } from "@/lib/archive-trigger";
 import { runBackup } from "@/lib/backup";
 import { runNotifications } from "@/lib/notifications";
 import { runSchedules } from "@/lib/schedule-runner";
@@ -19,8 +20,9 @@ export async function GET(request: Request) {
     const schedules = await runSchedules();
     const summary = await runNotifications();
     // Yedek en son: hata verse de bildirimler gitmiş olur. 4 dakikaya sığmayan medya yarına kalır.
-    const backup = await runBackup(240_000 - (Date.now() - started));
-    return Response.json({ ok: true, schedules, ...summary, backup });
+    // Gazete PDF'leri kendi isteğinde, yedekle aynı anda hazırlanır.
+    const [backup, archive] = await Promise.all([runBackup(240_000 - (Date.now() - started)), requestArchive()]);
+    return Response.json({ ok: true, schedules, ...summary, backup, archive });
   } catch (error) {
     console.error("[cron]", error);
     return Response.json({ ok: false }, { status: 500 });

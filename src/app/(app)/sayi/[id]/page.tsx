@@ -34,6 +34,7 @@ import { parseDesign } from "@/lib/design";
 import { requestTime } from "@/lib/format";
 import { effectiveStatus, issueLabel, templateFromSlug, TEMPLATES, templateText } from "@/lib/issues";
 import { runNotifications } from "@/lib/notifications";
+import { requestArchive } from "@/lib/archive-trigger";
 import { appUrl } from "@/lib/server-env";
 import { isUuid } from "@/lib/utils";
 import { translator } from "@/lib/i18n";
@@ -69,7 +70,12 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
   // ── Yayımlandı: gazete ──────────────────────────────────────────────────
   if (status === "published") {
     // Süre yeni dolduysa sayıyı kapat ve "gazete yayında" e-postalarını gönder (sayfayı bekletmeden).
-    if (issue.status === "open") after(() => runNotifications({ issueId: issue.id }).catch(console.error));
+    if (issue.status === "open") {
+      after(async () => {
+        await runNotifications({ issueId: issue.id }).catch(console.error);
+        await requestArchive();
+      });
+    }
 
     const [data, social] = await Promise.all([
       getNewspaperData(issue, issue.group.name),

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth";
+import { requestArchive } from "@/lib/archive-trigger";
 import { deleteFolder } from "@/lib/cloudinary";
 import { dbErrorMessage } from "@/lib/errors";
 import type { T } from "@/lib/i18n";
@@ -121,6 +122,7 @@ export async function publishIssueNow(issueId: string) {
   const { error } = await supabase.rpc("publish_issue", { p_issue_id: issueId });
   if (error) return { ok: false, error: dbErrorMessage(error, t) };
   after(() => runNotifications({ issueId }));
+  after(requestArchive);
   revalidatePath(`/sayi/${issueId}`);
   return { ok: true };
 }

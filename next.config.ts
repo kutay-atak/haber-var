@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   // Next 16'nın Cache Components modelini bilinçli olarak kullanmıyoruz:
   // sayfalar her istekte sunucuda oluşturulur, bu da kodu sade tutar.
   poweredByHeader: false,
+  // PDF'leri hazırlayan Chromium'un dosyaları koddan içe aktarılmadığı için elle eklenir.
+  outputFileTracingIncludes: { "/api/arsiv": ["./node_modules/@sparticuz/chromium/bin/**"] },
   experimental: {
     serverActions: { allowedOrigins: publicHost() },
   },

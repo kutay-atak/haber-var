@@ -131,7 +131,7 @@ Haber Var sends three kinds of notification, each at most once per person per is
 Members who did not add a question, answer or vote in the last published issue get a different tone in the first two, by email and on the phone: *"Still alive, Can? The last issue came out without you."* and, near the deadline, *"Still alive? This one is about to come out without you too."* Everyone in the group can see who that applies to: the member list on the group page labels them *Inactive*.
 3. **"The newspaper is out!"**, with a short summary such as "4 friends took part: 15 answers, 6 photos, 1 voice note and 9 votes."
 
-An optional backup copies the whole database (weekly) and every photo, video and voice note (daily) to the owner's Google Drive. Anyone can turn emails off from their profile; phone notifications are switched on or off per device, independently of email. A daily scheduled job starts recurring issues, publishes issues whose deadline has passed and sends the reminders. Starting or publishing an issue notifies everyone right away.
+An optional backup copies the whole database (weekly) and every photo, video and voice note (daily) to the owner's Google Drive, and saves a PDF of every newspaper there as soon as it is published. Anyone can turn emails off from their profile; phone notifications are switched on or off per device, independently of email. A daily scheduled job starts recurring issues, publishes issues whose deadline has passed and sends the reminders. Starting or publishing an issue notifies everyone right away.
 
 ### On your phone, without an app store
 Haber Var installs to the home screen like an app, for free and without the App Store or Google Play:

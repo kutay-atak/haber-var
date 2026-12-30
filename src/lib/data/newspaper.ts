@@ -1,4 +1,5 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import QRCode from "qrcode";
 import { getFormerMembers } from "@/lib/data/former-members";
 import { audioUrl, imageSrcSet, imageUrl, videoPosterUrl, videoUrl } from "@/lib/cloudinary-url";
@@ -90,14 +91,40 @@ function tally(q: Row, votes: VoteRow[], whoCounts: WhoCount[], person: (id: str
   return { kind: "who", questionId: q.id, total: options.reduce((sum, o) => sum + o.votes, 0), options };
 }
 
-/** Yayımlanmış bir sayının tüm içeriği (RLS sayesinde sadece yayından sonra görünür). */
+// who_vote_counts() ve issue_participants() oturumdaki üyeye göre çalışır; oturumsuz PDF
+// sayfasında aynı sonuçlar oylardan hesaplanır. Kimin kime oy verdiği burada da dışarı çıkmaz.
+async function countWhoVotes(admin: SupabaseClient, issueId: string) {
+  const { data, error } = await admin.from("votes").select("issue_question_id, voted_user_id").eq("issue_id", issueId).not("voted_user_id", "is", null);
+  if (error) throw error;
+  const counts = new Map<string, WhoCount>();
+  for (const v of (data ?? []) as Array<{ issue_question_id: string; voted_user_id: string }>) {
+    const key = `${v.issue_question_id}:${v.voted_user_id}`;
+    const count = counts.get(key) ?? { question_id: v.issue_question_id, person_id: v.voted_user_id, vote_count: 0 };
+    count.vote_count += 1;
+    counts.set(key, count);
+  }
+  return { data: [...counts.values()] };
+}
+
+/** Oy verenler; yazanlar zaten yanıtlardan bilinir. */
+async function votersOf(admin: SupabaseClient, issueId: string) {
+  const { data, error } = await admin.from("votes").select("user_id").eq("issue_id", issueId);
+  if (error) throw error;
+  return { data: [...new Set(((data ?? []) as Array<{ user_id: string }>).map((v) => v.user_id))] };
+}
+
+/**
+ * Yayımlanmış bir sayının tüm içeriği (RLS sayesinde sadece yayından sonra görünür).
+ * admin: oturumsuz çalışan PDF sayfası için; sayının yayımlandığını çağıran denetler.
+ */
 export async function getNewspaperData(
   issue: Pick<Issue, "id" | "group_id" | "number" | "title" | "published_at" | "deadline_at">,
   groupName: string,
+  admin?: SupabaseClient,
 ): Promise<NewspaperData> {
   const t = await getT();
   const locale = await getLocale();
-  const supabase = await createClient();
+  const supabase = admin ?? (await createClient());
   const [questionsRes, votesRes, whoRes, participantsRes, membersRes] = await Promise.all([
     supabase
       .from("issue_questions")
@@ -108,8 +135,8 @@ export async function getNewspaperData(
       .order("position"),
     // Anket oyları (adlarıyla) ve kendi oyun; başkalarının "kim daha çok?" oyları RLS ile gizli.
     supabase.from("votes").select("issue_question_id, user_id, choice").eq("issue_id", issue.id),
-    supabase.rpc("who_vote_counts", { p_issue_id: issue.id }),
-    supabase.rpc("issue_participants", { p_issue_id: issue.id }),
+    admin ? countWhoVotes(admin, issue.id) : supabase.rpc("who_vote_counts", { p_issue_id: issue.id }),
+    admin ? votersOf(admin, issue.id) : supabase.rpc("issue_participants", { p_issue_id: issue.id }),
     supabase.from("group_members").select("user_id, profiles ( display_name, avatar_url )").eq("group_id", issue.group_id),
   ]);
   if (questionsRes.error) throw questionsRes.error;

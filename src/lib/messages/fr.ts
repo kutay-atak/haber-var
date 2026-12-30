@@ -799,4 +799,5 @@ export const FR: Record<string, string> = {
   "Change photo": "Changer la photo",
   "Remove photo": "Retirer la photo",
   "Your profile photo: if you upload one, the people in your groups see it. You can change or remove it at any time; the old one is deleted.": "Ta photo de profil\u00a0: si tu en ajoutes une, les membres de tes groupes la voient. Tu peux la changer ou la retirer à tout moment\u00a0; l'ancienne est supprimée.",
+  "Google Drive: a backup is kept in the account of the person who makes Haber Var. It holds a copy of the database, the shared files and PDFs of the published newspapers; something deleted from the app may remain in the backup.": "Google Drive\u00a0: une sauvegarde est conservée dans le compte de la personne qui développe Haber Var. Elle contient une copie de la base de données, des fichiers partagés et des PDF des journaux parus\u00a0; un contenu supprimé de l'application peut y rester.",
 };

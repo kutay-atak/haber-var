@@ -1,6 +1,6 @@
 // In-memory stand-in for the Supabase admin client. Supports the subset of the
 // query builder the server code uses: select / eq / neq / in / like (prefix%) / lt / order /
-// range / limit / single / maybeSingle / insert (unique key) / upsert / delete, plus auth.admin.getUserById and listUsers.
+// range / limit / single / maybeSingle / insert (unique key) / upsert / update / delete, plus auth.admin.getUserById and listUsers.
 // Nested selects ("profiles ( display_name )") are not interpreted: rows are
 // returned as stored, so test data embeds the joined objects directly.
 
@@ -21,6 +21,7 @@ function query(table: string) {
   let rows = [...(db[table] ?? [])];
   let range: [number, number] | null = null;
   let deleting = false;
+  let changes: Row | null = null;
   // Chainable like the real builder; typed loosely on purpose, the tests only need it to behave.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const builder: any = {
@@ -31,6 +32,7 @@ function query(table: string) {
     like: (column: string, pattern: string) => ((rows = rows.filter((row) => String(row[column]).startsWith(pattern.replace(/%$/, "")))), builder),
     lt: (column: string, value: string) => ((rows = rows.filter((row) => String(row[column]) < value)), builder),
     delete: () => ((deleting = true), builder),
+    update: (values: Row) => ((changes = values), builder),
     insert: async (row: Row) => {
       const list = (db[table] ??= []);
       if ("key" in row && list.some((existing) => existing.key === row.key)) return { error: { code: "23505", message: "duplicate key" } };
@@ -59,6 +61,7 @@ function query(table: string) {
       return { error: null };
     },
     then: (resolve: (value: { data: Row[]; error: null }) => unknown) => {
+      if (changes) rows.forEach((row) => Object.assign(row, changes));
       if (deleting) db[table] = (db[table] ?? []).filter((row) => !rows.includes(row));
       return resolve({ data: range ? rows.slice(range[0], range[1] + 1) : rows, error: null });
     },
