@@ -1,6 +1,7 @@
 import { LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AccountActions } from "@/components/account-actions";
 import { AvatarEditor } from "@/components/avatar-editor";
 import { FeedbackButton } from "@/components/feedback-button";
 import { ProfileForm } from "@/components/profile-form";
@@ -49,6 +50,11 @@ export default async function ProfilePage() {
         </div>
         <FeedbackButton />
       </Card>
+      {user.email ? (
+        <Card>
+          <AccountActions email={user.email} />
+        </Card>
+      ) : null}
       <SignOutForm>
         <SubmitButton variant="ghost" className="-ml-3 text-[#8e2a20]">
           <LogOut className="size-4" aria-hidden="true" /> {t("Çıkış yap", "Log out")}

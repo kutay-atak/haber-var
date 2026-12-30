@@ -1,6 +1,6 @@
 // In-memory stand-in for the Supabase admin client. Supports the subset of the
 // query builder the server code uses: select / eq / neq / in / like (prefix%) / lt / order /
-// range / limit / single / maybeSingle / insert (unique key) / upsert / update / delete, plus auth.admin.getUserById and listUsers.
+// range / limit / single / maybeSingle / insert (unique key) / upsert / update / delete, plus auth.admin.getUserById, listUsers and deleteUser (no cascade).
 // Nested selects ("profiles ( display_name )") are not interpreted: rows are
 // returned as stored, so test data embeds the joined objects directly.
 
@@ -75,6 +75,11 @@ export function createAdminClient() {
     auth: {
       admin: {
         getUserById: async (id: string) => ({ data: { user: { user_metadata: { locale: users[id]?.locale } } } }),
+        deleteUser: async (id: string) => {
+          if (!users[id]) return { error: { message: "User not found" } };
+          delete users[id];
+          return { error: null };
+        },
         listUsers: async ({ page = 1, perPage = 50 }: { page?: number; perPage?: number } = {}) => {
           const all = Object.entries(users).map(([id, u]) => ({
             id,

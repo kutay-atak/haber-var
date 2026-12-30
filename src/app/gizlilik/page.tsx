@@ -96,8 +96,8 @@ export default async function PrivacyPage() {
           "You can change your answers until the deadline and delete your comments at any time.",
         ),
         t(
-          "Hesabının ve paylaştıklarının tamamen silinmesini istersen grubunun yöneticisine ya da Haber Var'ı kuran kişiye yaz.",
-          "To have your account and everything you shared deleted, ask your group's admin or the person who runs Haber Var.",
+          "Hesabını profilinden silebilirsin; yazdıkların ve paylaştıkların eski gazetelerden de silinir.",
+          "You can delete your account on your profile; what you wrote and shared is removed from past newspapers too.",
         ),
       ],
     },

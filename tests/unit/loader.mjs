@@ -13,6 +13,7 @@ const FAKES = path.join(ROOT, "tests/unit/fakes");
 const STUBS = {
   "@/lib/supabase/admin": path.join(FAKES, "supabase-admin.ts"),
   "@/lib/push": path.join(FAKES, "push.ts"),
+  "@/lib/cloudinary": path.join(FAKES, "cloudinary.ts"),
 };
 
 const tryFile = (base) => [".ts", ".tsx", "/index.ts"].map((ext) => base + ext).find(existsSync);

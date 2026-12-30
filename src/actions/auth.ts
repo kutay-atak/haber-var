@@ -114,6 +114,7 @@ export async function updatePassword(_prev: FormState, formData: FormData): Prom
 
 export async function signOut() {
   const supabase = await createClient();
-  await supabase.auth.signOut();
+  // Varsayılan bütün cihazlardan çıkarır; bu düğme sadece bu cihaz için (hepsi: actions/account.ts).
+  await supabase.auth.signOut({ scope: "local" });
   redirect("/");
 }

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { getT } from "@/lib/i18n-server";
 
-export default function AuthLayout({ children }: LayoutProps<"/">) {
+export default async function AuthLayout({ children }: LayoutProps<"/">) {
+  const t = await getT();
   return (
     <div className="relative flex flex-1 flex-col items-center overflow-hidden px-4 py-10 sm:py-16">
       {/* Dekoratif kâğıt şekilleri */}
@@ -18,6 +20,11 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <LanguageSwitcher />
       </div>
       <main className="w-full max-w-md">{children}</main>
+      <footer className="mt-6 text-sm text-ink-soft">
+        <Link href="/gizlilik" className="underline underline-offset-2 hover:text-ink">
+          {t("Gizlilik", "Privacy")}
+        </Link>
+      </footer>
     </div>
   );
 }
