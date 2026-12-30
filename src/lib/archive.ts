@@ -1,12 +1,12 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { connectDrive, pdfFolder } from "@/lib/backup";
+import { connectDrive, ownerGroups, pdfFolder } from "@/lib/backup";
 import { LOCALE_COOKIE } from "@/lib/i18n";
 import { createPdfPass, PDF_PASS_COOKIE } from "@/lib/pdf-pass";
 import { appUrl } from "@/lib/server-env";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-// Yayımlanan her sayının PDF'i site sahibinin Drive'ındaki "Haber Var yedek / gazeteler"
+// Site sahibinin üye olduğu gruplarda yayımlanan her sayının PDF'i Drive'ındaki "Haber Var yedek / gazeteler"
 // klasörüne bir kez kaydedilir. Yayımlanınca hemen, kaçan olursa günlük zamanlanmış işte.
 // Hangi sayının kaydedildiği app_secrets tablosunda durur: "pdf:<sayı>" → "done" ya da başlama zamanı.
 
@@ -66,9 +66,11 @@ export async function archiveIssues(render: Render, budgetMs: number): Promise<A
     if (!drive) return summary;
     summary.configured = true;
 
+    const groups = await ownerGroups(admin, drive);
+    if (!groups.length) return summary;
     const [issuesRes, doneRes] = await Promise.all([
       // En yeni sayı önce: yeni çıkan gazete eskileri beklemesin.
-      admin.from("issues").select("id, number, published_at, groups ( name )").eq("status", "published").order("published_at", { ascending: false }),
+      admin.from("issues").select("id, number, published_at, groups ( name )").eq("status", "published").in("group_id", groups).order("published_at", { ascending: false }),
       admin.from("app_secrets").select("key").like("key", "pdf:%").eq("value", "done"),
     ]);
     if (issuesRes.error) throw issuesRes.error;

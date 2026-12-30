@@ -17,6 +17,7 @@ let uploadFails;
 let folders;
 async function fakeGoogle(url, init = {}) {
   if (url.includes("oauth2")) return Response.json({ access_token: "at" });
+  if (url.includes("/about")) return Response.json({ user: { emailAddress: "owner@x.y" } });
   if (url.includes("/upload/")) {
     if (uploadFails) return new Response("no", { status: 500 });
     uploads.push(JSON.parse(Buffer.from(init.body).toString("utf8").split("\r\n\r\n")[1].split("\r\n--")[0]));
@@ -30,7 +31,7 @@ async function fakeGoogle(url, init = {}) {
   return Response.json({ trashed: false });
 }
 
-const issue = (id, number, day) => ({ id, number, status: "published", published_at: `2026-12-${day}T20:00:00Z`, groups: { name: "Kuzenler" } });
+const issue = (id, number, day) => ({ id, number, group_id: "g1", status: "published", published_at: `2026-12-${day}T20:00:00Z`, groups: { name: "Kuzenler" } });
 const render = async () => Buffer.from("%PDF");
 const state = (id) => db.app_secrets.find((r) => r.key === `pdf:${id}`)?.value;
 
@@ -42,9 +43,10 @@ describe("archiveIssues", () => {
     folders = [];
     uploadFails = false;
     reset({
-      issues: [issue("i1", 1, "01"), issue("i2", 2, "20"), { ...issue("i3", 3, "28"), status: "open" }],
+      issues: [issue("i1", 1, "01"), issue("i2", 2, "20"), { ...issue("i3", 3, "28"), status: "open" }, { ...issue("i9", 9, "29"), group_id: "g2" }],
+      group_members: [{ group_id: "g1", user_id: "me" }, { group_id: "g2", user_id: "stranger" }],
       app_secrets: [{ key: "google_drive", value: JSON.stringify({ refresh_token: "rt" }) }],
-    });
+    }, { me: { email: "owner@x.y" }, stranger: { email: "s@x.y" } });
   });
 
   test("saves every published issue once, newest first", async () => {
@@ -56,6 +58,13 @@ describe("archiveIssues", () => {
     assert.equal(again.saved, 0);
     assert.equal(uploads.length, 2);
     assert.equal(folders.filter((n) => n === "gazeteler").length, 1);
+  });
+
+  test("newspapers of groups the owner is not in are never printed", async () => {
+    const seen = [];
+    await archiveIssues(async (id) => (seen.push(id), render()), 1000);
+    assert.deepEqual(seen, ["i2", "i1"]);
+    assert.equal(state("i9"), undefined);
   });
 
   test("two runs at the same moment do not save the same issue twice", async () => {

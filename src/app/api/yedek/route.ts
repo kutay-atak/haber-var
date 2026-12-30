@@ -59,7 +59,9 @@ export async function GET(request: NextRequest) {
 function report(summary: BackupSummary, justConnected: boolean) {
   if (!summary.configured) return new Response("Yedek henüz bağlı değil: önce /api/yedek?anahtar=… adresini aç.", { status: 400 });
   const database =
-    summary.database === "ok"
+    summary.error && !summary.database
+      ? `Yedek alınamadı: ${summary.error}`
+      : summary.database === "ok"
       ? "Veritabanı yedeklendi (veritabani klasörü)."
       : summary.database === "partial"
         ? "Veritabanı yedeklendi ama bazı tablolar alınamadı; dosyadaki _errors ve Vercel loglarına bak."

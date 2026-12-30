@@ -73,7 +73,7 @@ flowchart LR
 | Media | Browser-side transcoding (720p H.264, WebP, 64 kbps audio), signed direct-to-Cloudinary uploads | Keeps a group of ten inside a 25 GB/month free quota; server never touches media bytes |
 | Scheduling | One Vercel cron call per day | Free tier allows one daily job; all time-based behaviour is idempotent and catch-up safe |
 | Reachability | Cloudflare Worker reverse proxy | `*.vercel.app` is unreachable from some networks in Türkiye; the mirror costs nothing |
-| Durability | Weekly full database export and daily incremental media copy to the owner's Google Drive | Supabase's free plan has no backups; restoring from a vendor outage must be possible |
+| Durability | Weekly database export and daily incremental media copy to the owner's Google Drive, limited to the groups the owner is a member of | Supabase's free plan has no backups; restoring from a vendor outage must be possible |
 
 ---
 
@@ -171,7 +171,7 @@ flowchart LR
     A["1 · Schedules<br/>open recurring issues whose date has come<br/>(skips if another issue is still running)"]
     B["2 · Publication<br/>status open → published<br/>where deadline_at ≤ now"]
     C["3 · Notifications<br/>new-issue · 48 h reminder · published<br/>email + push, exactly once per person per kind<br/>'still alive?' tone for inactive members"]
-    D["4 · Backup<br/>Mondays: full DB export<br/>daily: new media → Google Drive"]
+    D["4 · Backup<br/>Mondays: DB export (owner's groups)<br/>daily: new media → Google Drive"]
     A --> B --> C --> D
 ```
 

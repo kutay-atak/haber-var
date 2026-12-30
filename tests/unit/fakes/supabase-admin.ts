@@ -1,5 +1,5 @@
 // In-memory stand-in for the Supabase admin client. Supports the subset of the
-// query builder the server code uses: select / eq / neq / in / like (prefix%) / lt / order /
+// query builder the server code uses: select / eq / neq / is / in / like (prefix%) / lt / order /
 // range / limit / single / maybeSingle / insert (unique key) / upsert / update / delete, plus auth.admin.getUserById, listUsers and deleteUser (no cascade).
 // Nested selects ("profiles ( display_name )") are not interpreted: rows are
 // returned as stored, so test data embeds the joined objects directly.
@@ -28,6 +28,7 @@ function query(table: string) {
     select: () => builder,
     eq: (column: string, value: unknown) => ((rows = rows.filter((row) => row[column] === value)), builder),
     neq: (column: string, value: unknown) => ((rows = rows.filter((row) => row[column] !== value)), builder),
+    is: (column: string, value: null) => ((rows = rows.filter((row) => (row[column] ?? null) === value)), builder),
     in: (column: string, values: unknown[]) => ((rows = rows.filter((row) => values.includes(row[column]))), builder),
     like: (column: string, pattern: string) => ((rows = rows.filter((row) => String(row[column]).startsWith(pattern.replace(/%$/, "")))), builder),
     lt: (column: string, value: string) => ((rows = rows.filter((row) => String(row[column]) < value)), builder),

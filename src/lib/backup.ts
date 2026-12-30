@@ -5,10 +5,10 @@ import { publicEnv } from "@/lib/env";
 import { serverEnv } from "@/lib/server-env";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-// Yedek: her pazartesi veritabanının tamamı (tek dosya, üstüne yazılır), her gün
-// yeni fotoğraf, video ve ses kayıtları site sahibinin Google Drive'ına kopyalanır
-// ("Haber Var yedek" klasörü).
-// Bir servis kapanırsa her şey buradan yeniden kurulabilir.
+// Yedek: her pazartesi veritabanı (tek dosya, üstüne yazılır), her gün yeni fotoğraf,
+// video ve ses kayıtları site sahibinin Google Drive'ına kopyalanır ("Haber Var yedek"
+// klasörü). Sadece sahibinin üye olduğu gruplar yedeklenir: başka grupların yazıları,
+// dosyaları ve üyeleri Drive'a hiç gitmez. Sahip bulunamazsa hiçbir şey kopyalanmaz.
 //
 // Bağlantı bir kez /api/yedek üzerinden kurulur; Google'ın verdiği yenileme
 // anahtarı app_secrets tablosunda durur. Drive'a sadece bu uygulamanın
@@ -19,25 +19,26 @@ const UPLOAD = "https://www.googleapis.com/upload/drive/v3";
 const FOLDER = "application/vnd.google-apps.folder";
 const PAGE = 1000;
 
-// Yedeklenen tablolar ve sayfalama için sıralama sütunu. app_secrets yedeklenmez.
-const TABLES: Record<string, string> = {
-  profiles: "id",
-  groups: "id",
-  group_members: "group_id",
-  invites: "id",
-  question_bank: "id",
-  issues: "id",
-  issue_questions: "id",
-  responses: "id",
-  response_media: "id",
-  email_log: "issue_id",
-  question_queue: "id",
-  votes: "issue_question_id",
-  reactions: "response_id",
-  comments: "id",
-  issue_schedules: "group_id",
-  push_subscriptions: "id",
-  push_log: "issue_id",
+// Yedeklenen tablolar: hangi sütunla sınırlandıkları (grup, sayı ya da kişi) ve sayfalama
+// için sıralama sütunu. app_secrets yedeklenmez.
+type Scope = "groups" | "issues" | "people";
+const TABLES: Record<string, { scope: Scope; column: string; orderBy: string }> = {
+  groups: { scope: "groups", column: "id", orderBy: "id" },
+  group_members: { scope: "groups", column: "group_id", orderBy: "group_id" },
+  invites: { scope: "groups", column: "group_id", orderBy: "id" },
+  issues: { scope: "groups", column: "group_id", orderBy: "id" },
+  question_queue: { scope: "groups", column: "group_id", orderBy: "id" },
+  issue_schedules: { scope: "groups", column: "group_id", orderBy: "group_id" },
+  issue_questions: { scope: "issues", column: "issue_id", orderBy: "id" },
+  responses: { scope: "issues", column: "issue_id", orderBy: "id" },
+  response_media: { scope: "issues", column: "issue_id", orderBy: "id" },
+  votes: { scope: "issues", column: "issue_id", orderBy: "issue_question_id" },
+  reactions: { scope: "issues", column: "issue_id", orderBy: "response_id" },
+  comments: { scope: "issues", column: "issue_id", orderBy: "id" },
+  email_log: { scope: "issues", column: "issue_id", orderBy: "issue_id" },
+  push_log: { scope: "issues", column: "issue_id", orderBy: "issue_id" },
+  profiles: { scope: "people", column: "id", orderBy: "id" },
+  push_subscriptions: { scope: "people", column: "user_id", orderBy: "id" },
 };
 
 export interface BackupSummary {
@@ -105,6 +106,12 @@ class Drive {
     const res = await fetch(url, { ...init, headers: { authorization: `Bearer ${this.token}`, ...(init.headers ?? {}) } });
     if (!res.ok) throw new Error(`Drive ${init.method ?? "GET"} ${res.status}: ${(await res.text()).slice(0, 200)}`);
     return res;
+  }
+
+  /** Bağlı Google hesabının e-posta adresi. */
+  async ownerEmail(): Promise<string | null> {
+    const res = await this.call(`${DRIVE}/about?fields=user(emailAddress)`);
+    return ((await res.json()) as { user?: { emailAddress?: string } }).user?.emailAddress ?? null;
   }
 
   async exists(id: string) {
@@ -186,18 +193,44 @@ export async function pdfFolder(admin: SupabaseClient, drive: Drive): Promise<st
   return pdf;
 }
 
-async function allRows(admin: SupabaseClient, table: string, orderBy: string) {
-  const rows: unknown[] = [];
-  for (let from = 0; ; from += PAGE) {
-    const { data, error } = await admin.from(table).select("*").order(orderBy).range(from, from + PAGE - 1);
-    if (error) throw new Error(`${table}: ${error.message}`);
-    rows.push(...(data ?? []));
-    if (!data || data.length < PAGE) return rows;
+const CHUNK = 100;
+
+/** column değeri ids içinde olan satırlar (kimlikler adrese sığsın diye parça parça). */
+async function rowsIn(admin: SupabaseClient, table: string, column: string, ids: string[], orderBy: string) {
+  const rows: Record<string, unknown>[] = [];
+  for (let start = 0; start < ids.length; start += CHUNK) {
+    for (let from = 0; ; from += PAGE) {
+      const { data, error } = await admin
+        .from(table)
+        .select("*")
+        .in(column, ids.slice(start, start + CHUNK))
+        .order(orderBy)
+        .range(from, from + PAGE - 1);
+      if (error) throw new Error(`${table}: ${error.message}`);
+      rows.push(...((data ?? []) as Record<string, unknown>[]));
+      if (!data || data.length < PAGE) break;
+    }
   }
+  return rows;
+}
+
+/**
+ * Site sahibinin üye olduğu gruplar. Sahip: BACKUP_OWNER_EMAIL, yoksa bağlı Drive hesabı, o da
+ * uygulamada yoksa GMAIL_USER. Hiçbirinin hesabı yoksa hata: herkesi yedeklemektense hiç yedekleme.
+ */
+export async function ownerGroups(admin: SupabaseClient, drive: Drive): Promise<string[]> {
+  const explicit = process.env.BACKUP_OWNER_EMAIL;
+  const emails = (explicit ? [explicit] : [await drive.ownerEmail(), serverEnv.gmailUser]).flatMap((e) => (e ? [e.trim().toLowerCase()] : []));
+  const users = (await allUsers(admin)) as Array<{ id: string; email?: string }>;
+  const owner = emails.map((email) => users.find((u) => u.email?.toLowerCase() === email)).find(Boolean);
+  if (!owner) throw new Error("Yedeğin sahibi bulunamadı: BACKUP_OWNER_EMAIL, Haber Var'a girdiğin e-posta adresi olmalı.");
+  const { data, error } = await admin.from("group_members").select("group_id").eq("user_id", owner.id);
+  if (error) throw error;
+  return (data ?? []).map((m) => m.group_id as string);
 }
 
 async function allUsers(admin: SupabaseClient) {
-  const users: unknown[] = [];
+  const users: Array<Record<string, unknown> & { id: string }> = [];
   for (let page = 1; ; page++) {
     const { data, error } = await admin.auth.admin.listUsers({ page, perPage: PAGE });
     if (error) throw error;
@@ -215,11 +248,11 @@ async function allUsers(admin: SupabaseClient) {
   }
 }
 
-/** Bir tablo okunamazsa diğerleri yine yazılır; hata dosyanın içinde (_errors) ve logda görünür. */
-async function backupDatabase(admin: SupabaseClient, drive: Drive, f: Folders, now: Date): Promise<"ok" | "partial"> {
-  const tables: Record<string, unknown[]> = {};
+/** Verilen grupların verisi. Bir tablo okunamazsa diğerleri yine yazılır; hata dosyanın içinde (_errors) ve logda görünür. */
+async function backupDatabase(admin: SupabaseClient, drive: Drive, f: Folders, now: Date, groups: string[]): Promise<"ok" | "partial"> {
+  const tables: Record<string, Record<string, unknown>[]> = {};
   const errors: Record<string, string> = {};
-  const attempt = async (name: string, read: () => Promise<unknown[]>) => {
+  const attempt = async (name: string, read: () => Promise<Record<string, unknown>[]>) => {
     try {
       tables[name] = await read();
     } catch (err) {
@@ -227,8 +260,31 @@ async function backupDatabase(admin: SupabaseClient, drive: Drive, f: Folders, n
       console.error("[yedek] tablo", name, errors[name]);
     }
   };
-  for (const [table, orderBy] of Object.entries(TABLES)) await attempt(table, () => allRows(admin, table, orderBy));
-  await attempt("auth_users", () => allUsers(admin));
+  const copy = async (scope: Scope, ids: string[]) => {
+    for (const [table, t] of Object.entries(TABLES)) {
+      if (t.scope === scope) await attempt(table, () => rowsIn(admin, table, t.column, ids, t.orderBy));
+    }
+  };
+  const idsOf = (rows: Record<string, unknown>[] | undefined, ...columns: string[]) =>
+    (rows ?? []).flatMap((row) => columns.map((c) => row[c])).filter((id): id is string => typeof id === "string");
+
+  await copy("groups", groups);
+  // Grubun kendi soruları ve herkese ortak hazır havuz (kişisel bir şey içermez).
+  await attempt("question_bank", async () => {
+    const { data, error } = await admin.from("question_bank").select("*").is("group_id", null).order("id");
+    if (error) throw new Error(`question_bank: ${error.message}`);
+    return [...((data ?? []) as Record<string, unknown>[]), ...(await rowsIn(admin, "question_bank", "group_id", groups, "id"))];
+  });
+  await copy("issues", idsOf(tables.issues, "id"));
+  // Üyeler ve gruptan ayrılmış olsa da eski sayılarda adı geçenler.
+  const people = new Set([
+    ...idsOf(tables.group_members, "user_id"),
+    ...idsOf(tables.issue_questions, "asked_by"),
+    ...idsOf(tables.votes, "user_id", "voted_user_id"),
+    ...[tables.responses, tables.comments, tables.reactions].flatMap((rows) => idsOf(rows, "user_id")),
+  ]);
+  await copy("people", [...people]);
+  await attempt("auth_users", async () => (await allUsers(admin)).filter((u) => people.has(u.id)));
   const dump = { taken_at: now.toISOString(), users: tables.auth_users ?? [], tables: { ...tables, auth_users: undefined }, _errors: errors };
   // Tek dosya, her seferinde üstüne yazılır; Drive eski sürümleri 30 gün saklar.
   const name = "veritabani.json.gz";
@@ -252,13 +308,13 @@ const EXT: Record<string, string> = {
 };
 
 /** Drive'da olmayan medya dosyalarını kopyalar; süre bitince kalanı ertesi güne bırakır. */
-async function backupMedia(admin: SupabaseClient, drive: Drive, f: Folders, deadline: number) {
-  const { data, error } = await admin.from("response_media").select("public_id, kind").order("created_at");
-  if (error) throw error;
+async function backupMedia(admin: SupabaseClient, drive: Drive, f: Folders, deadline: number, groups: string[]) {
+  const issues = await rowsIn(admin, "issues", "group_id", groups, "id");
+  const data = await rowsIn(admin, "response_media", "issue_id", issues.map((i) => i.id as string), "created_at");
   const have = new Set([...(await drive.list(f.media)).keys()].map((n) => n.replace(/\.[a-z0-9]+$/i, "")));
   const result = { copied: 0, pending: 0, failed: 0 };
   const cloud = publicEnv.cloudinaryCloudName;
-  for (const row of (data ?? []) as Array<{ public_id: string; kind: string }>) {
+  for (const row of data as Array<{ public_id: string; kind: string }>) {
     const stem = row.public_id.replaceAll("/", "__");
     if (have.has(stem)) continue;
     if (Date.now() > deadline) {
@@ -293,15 +349,16 @@ export async function runBackup(budgetMs: number, now = new Date(), options: { f
   try {
     const drive = await connectDrive(admin);
     if (!drive) return { configured: false };
+    const groups = await ownerGroups(admin, drive);
     const f = await folders(admin, drive);
     try {
       // Veritabanı haftada bir (pazartesi); medya her gün. Elle istenince (force) hemen.
-      summary.database = options.force || now.getUTCDay() === 1 ? await backupDatabase(admin, drive, f, now) : "skipped";
+      summary.database = options.force || now.getUTCDay() === 1 ? await backupDatabase(admin, drive, f, now, groups) : "skipped";
     } catch (err) {
       summary.database = "error";
       console.error("[yedek] veritabanı", err);
     }
-    summary.media = await backupMedia(admin, drive, f, deadline);
+    summary.media = await backupMedia(admin, drive, f, deadline, groups);
   } catch (err) {
     summary.error = err instanceof Error ? err.message : String(err);
     console.error("[yedek]", err);

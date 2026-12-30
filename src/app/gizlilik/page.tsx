@@ -58,8 +58,8 @@ export default async function PrivacyPage() {
       items: [
         t("Supabase: hesaplar ve paylaşılan her şey (veritabanı).", "Supabase: accounts and everything shared (the database)."),
         t(
-          "Google Drive: Haber Var'ı yapan kişinin hesabında bir yedek durur. Veritabanının, paylaşılan dosyaların ve yayımlanan gazetelerin PDF'lerinin bir kopyası buradadır; uygulamadan silinen bir şey yedekte kalabilir.",
-          "Google Drive: a backup is kept in the account of the person who makes Haber Var. It holds a copy of the database, the shared files and PDFs of the published newspapers; something deleted from the app may remain in the backup.",
+          "Google Drive: Haber Var'ı yapan kişi, yalnızca kendisinin üye olduğu grupların yedeğini kendi hesabında tutar. Bu yedekte o grupların veritabanı kayıtları, paylaşılan dosyaları ve yayımlanan gazetelerinin PDF'leri vardır; uygulamadan silinen bir şey yedekte kalabilir. Diğer gruplar yedeklenmez.",
+          "Google Drive: the person who makes Haber Var keeps a backup of only the groups they are a member of, in their own account. It holds those groups' database records, shared files and PDFs of their published newspapers; something deleted from the app may remain in the backup. Other groups are not backed up.",
         ),
         t("Cloudinary: fotoğraflar, videolar ve ses kayıtları.", "Cloudinary: photos, videos and voice notes."),
         t("Vercel: sitenin çalıştığı sunucu.", "Vercel: the server the site runs on."),

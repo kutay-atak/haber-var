@@ -17,6 +17,7 @@ const drive = { files: new Map(), nextId: 1 };
 const requests = [];
 let cloudinaryDelayMs = 0;
 let tokenRequests = 0;
+let driveEmail = "a@b.c";
 const realFetch = globalThis.fetch;
 
 const BOUNDARY = "haber-var-yedek";
@@ -49,6 +50,7 @@ async function fakeFetch(input, init = {}) {
     return new Response("IMG", { headers: { "content-type": "image/jpeg" } });
   }
   const u = new URL(url);
+  if (u.pathname === "/drive/v3/about") return Response.json({ user: { emailAddress: driveEmail } });
   if (u.pathname.startsWith("/drive/v3/files/") && method === "GET") {
     const file = drive.files.get(u.pathname.split("/").pop());
     return file ? Response.json({ trashed: file.trashed ?? false }) : new Response("not found", { status: 404 });
@@ -82,24 +84,24 @@ const folderId = (name) => [...drive.files.entries()].find(([, f]) => f.name ===
 const namesIn = (folder) => [...drive.files.values()].filter((f) => f.parent === folderId(folder)).map((f) => f.name).sort();
 const dump = () => JSON.parse(gunzipSync(byName("veritabani.json.gz").content).toString());
 
-const media = (id, kind, created_at) => ({ id: `m-${id}`, public_id: `haber-var/${id}`, kind, created_at });
+const media = (id, kind, created_at, issue_id = "i1") => ({ id: `m-${id}`, public_id: `haber-var/${id}`, kind, created_at, issue_id });
 const dataset = () => ({
   app_secrets: [{ key: "google_drive", value: JSON.stringify({ refresh_token: "rt-1" }) }],
-  profiles: [{ id: "u1", display_name: "Kutay" }, { id: "u2", display_name: "Ayşe" }],
-  groups: [{ id: "g1", name: "Kuzenler" }],
-  group_members: [{ group_id: "g1", user_id: "u1" }, { group_id: "g1", user_id: "u2" }],
+  profiles: [{ id: "u1", display_name: "Kutay" }, { id: "u2", display_name: "Ayşe" }, { id: "former", display_name: "Eski üye" }, { id: "stranger", display_name: "Yabancı" }],
+  groups: [{ id: "g1", name: "Kuzenler" }, { id: "g2", name: "Başkalarının grubu" }],
+  group_members: [{ group_id: "g1", user_id: "u1" }, { group_id: "g1", user_id: "u2" }, { group_id: "g2", user_id: "stranger" }],
   invites: [],
-  question_bank: [],
-  issues: [{ id: "i1" }],
+  question_bank: [{ id: "b1", group_id: null }, { id: "b2", group_id: "g1" }, { id: "b3", group_id: "g2" }],
+  issues: [{ id: "i1", group_id: "g1" }, { id: "i2", group_id: "g2" }],
   issue_questions: [],
-  responses: [],
-  response_media: [media("a1", "image", "2026-11-01"), media("v1", "video", "2026-11-02"), media("s1", "audio", "2026-11-03"), media("broken", "image", "2026-11-04")],
+  responses: [{ id: "r1", issue_id: "i1", user_id: "former", body: "Eski yazım" }, { id: "r2", issue_id: "i2", user_id: "stranger", body: "ÇOK GİZLİ" }],
+  response_media: [media("a1", "image", "2026-11-01"), media("v1", "video", "2026-11-02"), media("s1", "audio", "2026-11-03"), media("broken", "image", "2026-11-04"), media("secret", "image", "2026-11-05", "i2")],
   email_log: [],
   question_queue: [],
-  votes: [{ issue_question_id: "q1", user_id: "u1" }],
+  votes: [{ issue_question_id: "q1", issue_id: "i1", user_id: "u1" }],
   reactions: [],
   // 2,500 rows: more than two pages of 1,000.
-  comments: Array.from({ length: 2500 }, (_, i) => ({ id: `c${String(i).padStart(5, "0")}`, body: "x" })),
+  comments: Array.from({ length: 2500 }, (_, i) => ({ id: `c${String(i).padStart(5, "0")}`, body: "x", issue_id: "i1", user_id: "u2" })),
   issue_schedules: [{ group_id: "g1", enabled: true }],
   push_subscriptions: [],
   push_log: [],
@@ -120,7 +122,9 @@ describe("Google Drive backup", () => {
     drive.nextId = 1;
     requests.length = 0;
     cloudinaryDelayMs = 0;
-    reset(dataset(), { u1: { email: "a@b.c", locale: "tr", providers: ["google"] } });
+    driveEmail = "a@b.c";
+    delete process.env.BACKUP_OWNER_EMAIL;
+    reset(dataset(), { u1: { email: "a@b.c", locale: "tr", providers: ["google"] }, stranger: { email: "stranger@x.y" } });
   });
 
   test("first run creates the folders, exports every table and copies the media", async () => {
@@ -141,6 +145,24 @@ describe("Google Drive backup", () => {
     assert.deepEqual(data._errors, {});
     const stored = JSON.parse(db.app_secrets.find((r) => r.key === "backup_folders").value);
     assert.equal(stored.root, folderId("Haber Var yedek"));
+  });
+
+  test("only the owner's groups are copied: nothing of other groups reaches Drive", async () => {
+    await runBackup(60_000, SUNDAY, { force: true });
+    const data = dump();
+    assert.doesNotMatch(JSON.stringify(data), /stranger|GİZLİ|Başkalarının|"g2"|"i2"|"b3"/);
+    assert.deepEqual(data.tables.profiles.map((p) => p.id), ["former", "u1", "u2"], "members, and people who left but wrote");
+    assert.deepEqual(data.tables.question_bank.map((q) => q.id), ["b1", "b2"]);
+    assert.ok(!requests.some((r) => r.endsWith("/haber-var/secret")), "other groups' files are not even downloaded");
+  });
+
+  test("if the owner has no account in the app, nothing is copied", async () => {
+    driveEmail = "someone@else.com";
+    const summary = await runBackup(60_000, SUNDAY, { force: true });
+    assert.match(summary.error, /BACKUP_OWNER_EMAIL/);
+    assert.equal(drive.files.size, 0);
+    process.env.BACKUP_OWNER_EMAIL = "A@B.c";
+    assert.equal((await runBackup(60_000, SUNDAY, { force: true })).database, "ok");
   });
 
   test("a second run overwrites the database file and does not re-download media", async () => {
@@ -182,11 +204,11 @@ describe("Google Drive backup", () => {
   });
 
   test("a table that cannot be read is reported without losing the rest", async () => {
-    db.push_log = [{ unexpected: 1 }];
+    db.reactions = [{ issue_id: "i1" }];
     const summary = await runBackup(60_000, MONDAY);
     assert.equal(summary.database, "partial");
     const data = dump();
-    assert.match(data._errors.push_log, /issue_id/);
+    assert.match(data._errors.reactions, /response_id/);
     assert.equal(data.tables.comments.length, 2500);
   });
 

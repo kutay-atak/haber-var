@@ -796,7 +796,6 @@ export const NL: Record<string, string> = {
   "Change photo": "Foto wijzigen",
   "Remove photo": "Foto verwijderen",
   "Your profile photo: if you upload one, the people in your groups see it. You can change or remove it at any time; the old one is deleted.": "Je profielfoto: als je er een uploadt, zien de mensen in je groepen die. Je kunt hem altijd wijzigen of verwijderen; de oude wordt gewist.",
-  "Google Drive: a backup is kept in the account of the person who makes Haber Var. It holds a copy of the database, the shared files and PDFs of the published newspapers; something deleted from the app may remain in the backup.": "Google Drive: in het account van de maker van Haber Var staat een back-up met een kopie van de database, de gedeelde bestanden en pdf's van de verschenen kranten; iets wat in de app is verwijderd, kan in de back-up blijven staan.",
   "You can delete your account on your profile; what you wrote and shared is removed from past newspapers too.": "Je kunt je account verwijderen op je profiel; wat je schreef en deelde, verdwijnt ook uit eerdere kranten.",
   "Type your email address exactly to confirm.": "Typ je e-mailadres precies over om te bevestigen.",
   "You're the only admin of: {0}. Make someone else an admin first.": "Je bent de enige beheerder van: {0}. Maak eerst iemand anders beheerder.",
@@ -823,4 +822,5 @@ export const NL: Record<string, string> = {
   "When a new issue starts": "Als er een nieuwe editie begint",
   "Last-day reminder": "Herinnering op de laatste dag",
   "When the newspaper is out": "Als de krant uit is",
+  "Google Drive: the person who makes Haber Var keeps a backup of only the groups they are a member of, in their own account. It holds those groups' database records, shared files and PDFs of their published newspapers; something deleted from the app may remain in the backup. Other groups are not backed up.": "Google Drive: de maker van Haber Var bewaart in het eigen account alleen een back-up van de groepen waarvan die zelf lid is. Daarin staan de databasegegevens, gedeelde bestanden en pdf's van de verschenen kranten van die groepen; iets wat in de app is verwijderd, kan in de back-up blijven staan. Van andere groepen wordt geen back-up gemaakt.",
 };
