@@ -1,7 +1,7 @@
 // "Aktif yazar" kuralı: son 3 yayımlanmış sayının en az birinde yanıt ya da oy.
 import assert from "node:assert/strict";
 import { beforeEach, describe, test } from "node:test";
-import { activeMemberIds, computeActiveMembers, whoCandidates } from "@/lib/activity";
+import { activeMemberIds, computeActiveMembers } from "@/lib/activity";
 import { reset } from "./fakes/supabase-admin.ts";
 
 const day = (n) => new Date(Date.UTC(2026, 9, n, 10)).toISOString();
@@ -81,23 +81,5 @@ describe("activeMemberIds (reads the database)", () => {
   test("answers in the still-open issue do not count yet (the page and reminders handle those separately)", async () => {
     const active = await activeMemberIds("g1");
     assert.equal(active.has("acik"), false);
-  });
-});
-
-describe("whoCandidates (the people you can vote for in \"Most likely to…\")", () => {
-  const members = ["a", "b", "c", "d"].map((user_id) => ({ user_id }));
-  const ids = (list) => list.map((m) => m.user_id);
-
-  test("active members plus anyone who took part in this issue", () => {
-    assert.deepEqual(ids(whoCandidates(members, new Set(["a", "b"]), ["c"], [])), ["a", "b", "c"]);
-  });
-
-  test("keeps someone you already voted for, so your vote doesn't vanish from the list", () => {
-    assert.deepEqual(ids(whoCandidates(members, new Set(["a", "b"]), [], ["d", null])), ["a", "b", "d"]);
-  });
-
-  test("falls back to everyone when activity is unknown or fewer than two people are left", () => {
-    assert.deepEqual(ids(whoCandidates(members, null, [], [])), ["a", "b", "c", "d"]);
-    assert.deepEqual(ids(whoCandidates(members, new Set(["a"]), [], [])), ["a", "b", "c", "d"]);
   });
 });

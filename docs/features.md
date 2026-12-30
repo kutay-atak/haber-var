@@ -47,7 +47,7 @@ An *issue* (in Turkish, *sayı*) is one edition of the group's newspaper.
 - **Three kinds of question.**
   - ✍️ **Written:** the classic open question, answered with text, photos, video or a voice note.
   - 📊 **Poll:** 2 to 6 options, one tap to vote.
-  - 🏆 **Most likely to…:** everyone votes for a member of the group ("Who is always late?"). The list shows **active writers**: people who answered or voted in at least one of the last three published issues, plus anyone taking part in the current one. Newcomers count as active until three issues have started since they joined.
+  - 🏆 **Most likely to…:** everyone votes for a member of the group ("Who is always late?"). The list shows **every member of the group**, including people who have not written for a while.
 - **The question pool.** Pick from 142 built-in prompts: 112 open-ended questions ("What made you laugh the most this month?", "Show us the inside of your fridge"), plus 10 ready-made polls and 20 "most likely to" questions. Write your own, or let 🎲 *Random 5* choose. Each issue has 1 to 10 questions, and questions you write can be saved to the group's own pool.
 - **Co-editing.** Editors and admins add questions to a shared **queue for the next issue**, either from the pool or written by them. When an admin prepares the next issue, the queued questions are filled in first, and the newspaper credits whoever asked each one ("Asked by Ayşe").
 - **Deadline.** Must be at least an hour away and can be extended while the issue is running.

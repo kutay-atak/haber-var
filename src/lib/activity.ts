@@ -5,7 +5,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 // "Aktif yazar": son 3 yayımlanmış sayının en az birinde yanıt yazmış ya da oy vermiş üye.
 // Gruba sonradan katılan biri, katıldıktan sonra 3 sayı geçene kadar aktif sayılır;
 // grubun henüz 3 yayımlanmış sayısı yoksa herkes aktiftir.
-// "Kim daha çok?" seçenekleri ile yeni sayı ve hatırlatma bildirimlerinin metni buna göre değişir.
+// Yeni sayı ve hatırlatma bildirimlerinin metni ile yönetici listesindeki etiket buna göre değişir.
+// "Kim daha çok?" seçeneklerini etkilemez: orada bütün üyeler çıkar.
 
 export const ACTIVE_WINDOW = 3;
 
@@ -41,23 +42,6 @@ export function computeActiveMembers(members: ActivityMember[], issues: Activity
     if (chances < ACTIVE_WINDOW || recent.some((i) => tookPart.has(`${i.id}:${m.user_id}`))) active.add(m.user_id);
   }
   return active;
-}
-
-/**
- * "Kim daha çok?" seçenekleri: aktif yazarlar, bu sayıda yazan ya da oy veren herkes ve kişinin
- * daha önce oy verdiği üye (listeden düşmüş birine verilmiş oy kaybolmasın). Aktiflik okunamadıysa
- * (null) ya da ikiden az kişi kalıyorsa bütün üyeler.
- */
-export function whoCandidates<M extends { user_id: string }>(
-  members: M[],
-  active: Set<string> | null,
-  participantIds: string[],
-  myPicks: Array<string | null | undefined>,
-): M[] {
-  if (!active) return members;
-  const keep = new Set<string>([...active, ...participantIds, ...myPicks.filter((id): id is string => Boolean(id))]);
-  const candidates = members.filter((m) => keep.has(m.user_id));
-  return candidates.length >= 2 ? candidates : members;
 }
 
 type ResponseRow = { issue_id: string; user_id: string; body: string; response_media: unknown[] | null };

@@ -34,7 +34,6 @@ import { parseDesign } from "@/lib/design";
 import { requestTime } from "@/lib/format";
 import { effectiveStatus, issueLabel, templateFromSlug, TEMPLATES, templateText } from "@/lib/issues";
 import { runNotifications } from "@/lib/notifications";
-import { activeMemberIdsOrAll, whoCandidates } from "@/lib/activity";
 import { appUrl } from "@/lib/server-env";
 import { isUuid } from "@/lib/utils";
 import { translator } from "@/lib/i18n";
@@ -159,13 +158,12 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
   }
 
   // ── Açık: yanıt yazma ───────────────────────────────────────────────────
-  const [questions, mine, myVotes, writerIds, members, active, bank, usedIds] = await Promise.all([
+  const [questions, mine, myVotes, writerIds, members, bank, usedIds] = await Promise.all([
     getIssueQuestions(issue.id, locale),
     getMyAnswers(issue.id, user.id),
     getMyVotes(issue.id, user.id),
     getParticipantIds(issue.id),
     getMembers(issue.group_id),
-    activeMemberIdsOrAll(issue.group_id),
     // Soru ekleme sadece yöneticide: havuz ve daha önce sorulmuş sorular.
     isAdmin ? getQuestionBank(issue.group_id, locale) : [],
     isAdmin ? getUsedQuestionIds(issue.group_id) : [],
@@ -173,7 +171,6 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
   const inIssue = questions.map((q) => q.source_question_id).filter((qid): qid is string => !!qid);
   const byQuestion = new Map(mine.map((a) => [a.questionId, a]));
   const writers = members.filter((m) => writerIds.includes(m.user_id));
-  const voteMembers = whoCandidates(members, active, writerIds, Object.values(myVotes).map((v) => v?.votedUserId));
   const issueUrl = `${appUrl()}/sayi/${issue.id}`;
 
   return (
@@ -238,7 +235,7 @@ export default async function IssuePage({ params, searchParams }: PageProps<"/sa
           media: byQuestion.get(q.id)?.media ?? [],
           vote: myVotes[q.id] ?? null,
         }))}
-        members={voteMembers.map((m) => ({
+        members={members.map((m) => ({
           id: m.user_id,
           name: m.profiles?.display_name ?? t("Arkadaş", "Friend"),
           avatarUrl: m.profiles?.avatar_url ?? null,
