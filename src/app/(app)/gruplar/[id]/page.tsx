@@ -13,6 +13,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card, SectionTitle } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { EmptyState } from "@/components/ui/empty-state";
+import { activeMemberIdsOrAll } from "@/lib/activity";
 import { requireUser } from "@/lib/auth";
 import { getActiveInviteToken, getGroupPageData, getSchedule } from "@/lib/data/groups";
 import { getParticipantIds, getQuestionBank, getQuestionQueue } from "@/lib/data/issues";
@@ -48,12 +49,14 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/gr
   const archive = issues.filter((i) => effectiveStatus(i, now) === "published");
   const locale = await getLocale();
   const t = translator(locale);
-  const [writerIds, inviteToken, schedule, queue, bank] = await Promise.all([
+  const [writerIds, inviteToken, schedule, queue, bank, active] = await Promise.all([
     current ? getParticipantIds(current.id) : Promise.resolve([]),
     isAdmin ? getActiveInviteToken(group.id) : Promise.resolve(null),
     getSchedule(group.id),
     isEditor ? getQuestionQueue(group.id, locale) : Promise.resolve([]),
     isEditor ? getQuestionBank(group.id, locale) : Promise.resolve([]),
+    // AFK etiketini sadece yönetici görür (null: etiket yok).
+    isAdmin ? activeMemberIdsOrAll(group.id) : Promise.resolve(null),
   ]);
   const isNew = query.yeni === "1";
   const frequencyLabel = schedule
@@ -204,6 +207,7 @@ export default async function GroupPage({ params, searchParams }: PageProps<"/gr
                   </span>
                   {m.role === "admin" ? <Badge tone="sky">{t("Yönetici", "Admin")}</Badge> : null}
                   {m.role === "editor" ? <Badge tone="sage">{t("Editör", "Editor")}</Badge> : null}
+                  {active && !active.has(m.user_id) ? <Badge tone="neutral">AFK</Badge> : null}
                 </li>
               ))}
             </ul>
