@@ -22,7 +22,7 @@ function getTransport(user: string, pass: string) {
 }
 
 /** E-posta gönderir. Ayarlanmamışsa göndermeden false döner. */
-export async function sendEmail(message: { to: string; subject: string; html: string; text: string }): Promise<boolean> {
+export async function sendEmail(message: { to: string; subject: string; html: string; text: string; replyTo?: string }): Promise<boolean> {
   const user = serverEnv.gmailUser;
   const pass = serverEnv.gmailAppPassword;
   if (!user || !pass) {

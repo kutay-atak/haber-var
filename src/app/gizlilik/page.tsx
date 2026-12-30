@@ -60,6 +60,10 @@ export default async function PrivacyPage() {
           "Telefon bildirimleri tarayıcının kendi servisi (Google, Apple, Mozilla, Microsoft) üzerinden şifreli gider; bu servisler içeriği okuyamaz.",
           "Phone notifications travel encrypted through your browser's own service (Google, Apple, Mozilla, Microsoft), which can't read them.",
         ),
+        t(
+          "Geri bildirim kutusuna yazdıkların, adın ve e-posta adresinle birlikte Haber Var'ı yapan kişiye e-postayla gider; uygulamada saklanmaz.",
+          "What you write in the feedback box is emailed to the person who makes Haber Var, with your name and email address; the app doesn't store it.",
+        ),
       ],
     },
     {
@@ -119,7 +123,7 @@ export default async function PrivacyPage() {
             </ul>
           </section>
         ))}
-        <p className="text-sm text-ink-soft">{t("Son güncelleme: 12 Kasım 2026", "Last updated: 12 November 2026")}</p>
+        <p className="text-sm text-ink-soft">{t("Son güncelleme: 30 Aralık 2026", "Last updated: 30 December 2026")}</p>
       </Container>
     </div>
   );

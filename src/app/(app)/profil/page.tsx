@@ -1,6 +1,7 @@
 import { LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FeedbackButton } from "@/components/feedback-button";
 import { ProfileForm } from "@/components/profile-form";
 import { AppSettings } from "@/components/pwa/app-settings";
 import { SignOutForm } from "@/components/pwa/sign-out-form";
@@ -46,6 +47,13 @@ export default async function ProfilePage() {
           <p className="text-sm text-ink-soft">{t("Arayüz ve e-postalar bu dilde olur.", "The app and your emails will use this language.")}</p>
         </div>
         <LanguageSwitcher />
+      </Card>
+      <Card className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-bold">{t("Geri bildirim", "Feedback")}</p>
+          <p className="text-sm text-ink-soft">{t("Önerini ya da gördüğün hatayı yaz.", "Share a suggestion or report a bug.")}</p>
+        </div>
+        <FeedbackButton />
       </Card>
       <SignOutForm>
         <SubmitButton variant="ghost" className="-ml-3 text-[#8e2a20]">

@@ -1,6 +1,6 @@
 // In-memory stand-in for the Supabase admin client. Supports the subset of the
-// query builder the server code uses: select / eq / neq / in / order / range / limit /
-// single / maybeSingle / upsert, plus auth.admin.getUserById and listUsers.
+// query builder the server code uses: select / eq / neq / in / like (prefix%) / lt / order /
+// range / limit / single / maybeSingle / insert (unique key) / upsert / delete, plus auth.admin.getUserById and listUsers.
 // Nested selects ("profiles ( display_name )") are not interpreted: rows are
 // returned as stored, so test data embeds the joined objects directly.
 
@@ -20,6 +20,7 @@ export function reset(tables: Record<string, Row[]>, people: typeof users = {}) 
 function query(table: string) {
   let rows = [...(db[table] ?? [])];
   let range: [number, number] | null = null;
+  let deleting = false;
   // Chainable like the real builder; typed loosely on purpose, the tests only need it to behave.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const builder: any = {
@@ -27,6 +28,15 @@ function query(table: string) {
     eq: (column: string, value: unknown) => ((rows = rows.filter((row) => row[column] === value)), builder),
     neq: (column: string, value: unknown) => ((rows = rows.filter((row) => row[column] !== value)), builder),
     in: (column: string, values: unknown[]) => ((rows = rows.filter((row) => values.includes(row[column]))), builder),
+    like: (column: string, pattern: string) => ((rows = rows.filter((row) => String(row[column]).startsWith(pattern.replace(/%$/, "")))), builder),
+    lt: (column: string, value: string) => ((rows = rows.filter((row) => String(row[column]) < value)), builder),
+    delete: () => ((deleting = true), builder),
+    insert: async (row: Row) => {
+      const list = (db[table] ??= []);
+      if ("key" in row && list.some((existing) => existing.key === row.key)) return { error: { code: "23505", message: "duplicate key" } };
+      list.push({ ...row });
+      return { error: null };
+    },
     order: (column: string, options: { ascending?: boolean } = {}) => {
       if (rows.length && !(column in rows[0])) throw new Error(`column ${table}.${column} does not exist`);
       const direction = options.ascending === false ? -1 : 1;
@@ -48,8 +58,10 @@ function query(table: string) {
       else list.push({ ...row });
       return { error: null };
     },
-    then: (resolve: (value: { data: Row[]; error: null }) => unknown) =>
-      resolve({ data: range ? rows.slice(range[0], range[1] + 1) : rows, error: null }),
+    then: (resolve: (value: { data: Row[]; error: null }) => unknown) => {
+      if (deleting) db[table] = (db[table] ?? []).filter((row) => !rows.includes(row));
+      return resolve({ data: range ? rows.slice(range[0], range[1] + 1) : rows, error: null });
+    },
   };
   return builder;
 }

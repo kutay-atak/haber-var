@@ -19,6 +19,10 @@ export const serverEnv = {
     // Google uygulama şifresini boşluklu gösterir; boşluklar önemsiz.
     return process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "") || null;
   },
+  /** Geri bildirimlerin gideceği adres. */
+  get feedbackEmail() {
+    return process.env.FEEDBACK_EMAIL || process.env.GMAIL_USER || null;
+  },
   get cronSecret() {
     return process.env.CRON_SECRET || null;
   },
