@@ -823,4 +823,10 @@ export const NL: Record<string, string> = {
   "Last-day reminder": "Herinnering op de laatste dag",
   "When the newspaper is out": "Als de krant uit is",
   "Google Drive: the person who makes Haber Var keeps a backup of only the groups they are a member of, in their own account. It holds those groups' database records, shared files and PDFs of their published newspapers; something deleted from the app may remain in the backup. Other groups are not backed up.": "Google Drive: de maker van Haber Var bewaart in het eigen account alleen een back-up van de groepen waarvan die zelf lid is. Daarin staan de databasegegevens, gedeelde bestanden en pdf's van de verschenen kranten van die groepen; iets wat in de app is verwijderd, kan in de back-up blijven staan. Van andere groepen wordt geen back-up gemaakt.",
+  "Terms of use": "Gebruiksvoorwaarden",
+  "Haber Var is a free, personal project. It is offered as is, with no guarantee that it will always work or that no data will ever be lost.": "Haber Var is een gratis, persoonlijk project. Het wordt aangeboden zoals het is, zonder garantie dat het altijd werkt of dat er nooit gegevens verloren gaan.",
+  "You can delete your account on your profile at any time.": "Je kunt je account op elk moment verwijderen op je profiel.",
+  "If the terms change, they are published on this page. For questions, use the feedback box on your profile.": "Als de voorwaarden veranderen, staan ze op deze pagina. Gebruik voor vragen het feedbackvak op je profiel.",
+  "What you write and share is yours. Haber Var uses it to show it to your group and make the newspaper.": "Wat je schrijft en deelt, is van jou. Haber Var gebruikt het om het aan je groep te tonen en de krant te maken.",
+  "Content or accounts that go against common decency may be removed. Group admins can remove members and delete comments.": "Inhoud of accounts die tegen de algemene fatsoensnormen ingaan, kunnen worden verwijderd. Groepsbeheerders kunnen leden en reacties verwijderen.",
 };

@@ -153,6 +153,10 @@ export default async function HomePage() {
         {t("tamamen ücretsiz, reklamsız", "completely free, no ads")} ·{" "}
         <Link href="/gizlilik" className="underline underline-offset-2 hover:text-ink">
           {t("Gizlilik", "Privacy")}
+        </Link>{" "}
+        ·{" "}
+        <Link href="/kosullar" className="underline underline-offset-2 hover:text-ink">
+          {t("Kullanım koşulları", "Terms of use")}
         </Link>
       </footer>
     </div>

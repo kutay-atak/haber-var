@@ -823,4 +823,10 @@ export const FR: Record<string, string> = {
   "Last-day reminder": "Rappel du dernier jour",
   "When the newspaper is out": "Quand le journal paraît",
   "Google Drive: the person who makes Haber Var keeps a backup of only the groups they are a member of, in their own account. It holds those groups' database records, shared files and PDFs of their published newspapers; something deleted from the app may remain in the backup. Other groups are not backed up.": "Google Drive\u00a0: la personne qui développe Haber Var conserve dans son propre compte une sauvegarde des seuls groupes dont elle est membre. Elle contient les données, les fichiers partagés et les PDF des journaux parus de ces groupes\u00a0; un contenu supprimé de l'application peut y rester. Les autres groupes ne sont pas sauvegardés.",
+  "Terms of use": "Conditions d'utilisation",
+  "Haber Var is a free, personal project. It is offered as is, with no guarantee that it will always work or that no data will ever be lost.": "Haber Var est un projet personnel et gratuit. Il est proposé tel quel, sans garantie qu'il fonctionne toujours ni qu'aucune donnée ne soit jamais perdue.",
+  "You can delete your account on your profile at any time.": "Tu peux supprimer ton compte depuis ton profil à tout moment.",
+  "If the terms change, they are published on this page. For questions, use the feedback box on your profile.": "Si les conditions changent, elles sont publiées sur cette page. Pour toute question, utilise la zone d'avis de ton profil.",
+  "What you write and share is yours. Haber Var uses it to show it to your group and make the newspaper.": "Ce que tu écris et partages t'appartient. Haber Var l'utilise pour le montrer à ton groupe et faire le journal.",
+  "Content or accounts that go against common decency may be removed. Group admins can remove members and delete comments.": "Les contenus ou comptes contraires aux règles de bienséance peuvent être supprimés. Les administrateurs du groupe peuvent retirer des membres et supprimer des commentaires.",
 };

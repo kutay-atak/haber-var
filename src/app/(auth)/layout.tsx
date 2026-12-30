@@ -23,6 +23,10 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
       <footer className="mt-6 text-sm text-ink-soft">
         <Link href="/gizlilik" className="underline underline-offset-2 hover:text-ink">
           {t("Gizlilik", "Privacy")}
+        </Link>{" "}
+        ·{" "}
+        <Link href="/kosullar" className="underline underline-offset-2 hover:text-ink">
+          {t("Kullanım koşulları", "Terms of use")}
         </Link>
       </footer>
     </div>

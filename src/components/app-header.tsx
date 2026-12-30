@@ -69,6 +69,10 @@ export async function AppFooter() {
       <span className="font-hand text-xl text-ink">Haber Var</span> · {t("uzaktaki dostlar için", "for friends far away")} ·{" "}
       <Link href="/gizlilik" className="underline underline-offset-2 hover:text-ink">
         {t("Gizlilik", "Privacy")}
+      </Link>{" "}
+      ·{" "}
+      <Link href="/kosullar" className="underline underline-offset-2 hover:text-ink">
+        {t("Kullanım koşulları", "Terms of use")}
       </Link>
     </footer>
   );
