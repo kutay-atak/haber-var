@@ -553,7 +553,6 @@ export const FR: Record<string, string> = {
   "Add Haber Var to your home screen and it opens like an app.": "Ajoute Haber Var à ton écran d'accueil et il s'ouvrira comme une application.",
   "Notification settings": "Réglages des notifications",
   "Email notifications": "Notifications par e-mail",
-  "An email when a new issue starts, on the last day and when the newspaper is out.": "Un e-mail quand un nouveau numéro commence, le dernier jour et quand le journal paraît.",
   "Mobile notifications": "Notifications mobiles",
   "A notification on this device when a new issue starts, on the last day, when the newspaper is out and when someone comments on or reacts to your answer.": "Une notification sur cet appareil quand un nouveau numéro commence, le dernier jour, quand le journal paraît et quand quelqu'un commente ou réagit à ta réponse.",
   "This browser doesn't support notifications. Try Chrome or Safari on your phone.": "Ce navigateur ne prend pas en charge les notifications. Essaie Chrome ou Safari sur ton téléphone.",
@@ -820,4 +819,8 @@ export const FR: Record<string, string> = {
   "Appearance": "Apparence",
   "For this device. Newspapers keep their own colors.": "Pour cet appareil. Les journaux gardent leurs propres couleurs.",
   "Cookies are only used to keep you signed in and to remember your language and appearance.": "Les cookies servent uniquement à te garder connecté et à retenir ta langue et ton apparence.",
+  "Choose below which ones you get.": "Choisis ci-dessous ceux que tu reçois.",
+  "When a new issue starts": "Quand un nouveau numéro commence",
+  "Last-day reminder": "Rappel du dernier jour",
+  "When the newspaper is out": "Quand le journal paraît",
 };

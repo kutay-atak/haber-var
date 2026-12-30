@@ -62,6 +62,7 @@ else
 fi
 "${PSQL[@]}" -1 -f "$MIGRATIONS/20261113090000_editors_see_drafts.sql" && echo "  ok  re-running the drafts SQL works" || { echo "  FAIL re-running the drafts SQL"; status=1; }
 "${PSQL[@]}" -1 -f "$MIGRATIONS/20261211090000_open_issue_questions.sql" && echo "  ok  re-running the open-issue questions SQL works" || { echo "  FAIL re-running the open-issue questions SQL"; status=1; }
+"${PSQL[@]}" -1 -f "$MIGRATIONS/20261230090000_email_kinds.sql" && echo "  ok  re-running the email kinds SQL works" || { echo "  FAIL re-running the email kinds SQL"; status=1; }
 set -e
 
 if [ "$status" = 0 ]; then echo "SQL tests passed"; else echo "SQL tests FAILED"; fi

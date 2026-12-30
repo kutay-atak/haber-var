@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import type { FormState } from "@/actions/auth";
 import { requireUser } from "@/lib/auth";
+import { EMAIL_KINDS, type EmailKind } from "@/lib/email/kinds";
 import { dbErrorMessage } from "@/lib/errors";
 import { getT } from "@/lib/i18n-server";
 import { createClient } from "@/lib/supabase/server";
@@ -38,6 +39,18 @@ export async function setEmailOptIn(on: boolean): Promise<FormState> {
   const t = await getT();
   const supabase = await createClient();
   const { error } = await supabase.from("profiles").update({ email_opt_in: on === true }).eq("id", user.id);
+  if (error) return { error: dbErrorMessage(error, t) };
+  revalidatePath("/profil");
+  return {};
+}
+
+/** Kapatılmış e-posta türleri (yeni sayı, hatırlatma, gazete yayında). */
+export async function setEmailOff(kinds: EmailKind[]): Promise<FormState> {
+  const user = await requireUser();
+  const t = await getT();
+  const off = EMAIL_KINDS.filter((kind) => Array.isArray(kinds) && kinds.includes(kind));
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").update({ email_off: off }).eq("id", user.id);
   if (error) return { error: dbErrorMessage(error, t) };
   revalidatePath("/profil");
   return {};

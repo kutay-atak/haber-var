@@ -553,7 +553,6 @@ export const NL: Record<string, string> = {
   "Add Haber Var to your home screen and it opens like an app.": "Zet Haber Var op je beginscherm en het opent als een app.",
   "Notification settings": "Meldingsinstellingen",
   "Email notifications": "E-mailmeldingen",
-  "An email when a new issue starts, on the last day and when the newspaper is out.": "Een e-mail als er een nieuwe editie begint, op de laatste dag en als de krant uitkomt.",
   "Mobile notifications": "Mobiele meldingen",
   "A notification on this device when a new issue starts, on the last day, when the newspaper is out and when someone comments on or reacts to your answer.": "Een melding op dit apparaat als er een nieuwe editie begint, op de laatste dag, als de krant uitkomt en als iemand reageert op je antwoord.",
   "This browser doesn't support notifications. Try Chrome or Safari on your phone.": "Deze browser ondersteunt geen meldingen. Probeer Chrome of Safari op je telefoon.",
@@ -820,4 +819,8 @@ export const NL: Record<string, string> = {
   "Appearance": "Weergave",
   "For this device. Newspapers keep their own colors.": "Voor dit apparaat. Kranten houden hun eigen kleuren.",
   "Cookies are only used to keep you signed in and to remember your language and appearance.": "Cookies worden alleen gebruikt om je ingelogd te houden en je taal en weergave te onthouden.",
+  "Choose below which ones you get.": "Kies hieronder welke je krijgt.",
+  "When a new issue starts": "Als er een nieuwe editie begint",
+  "Last-day reminder": "Herinnering op de laatste dag",
+  "When the newspaper is out": "Als de krant uit is",
 };

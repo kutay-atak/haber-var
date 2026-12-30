@@ -22,6 +22,8 @@ export interface Profile {
   display_name: string;
   avatar_url: string | null;
   email_opt_in: boolean;
+  /** Kapatılmış e-posta türleri (lib/email/kinds.ts). */
+  email_off: string[];
 }
 
 export type PersonSummary = Pick<Profile, "display_name" | "avatar_url">;

@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { skipTurnedOff, type EmailKind } from "@/lib/email/kinds";
 import { isEmailConfigured, sendEmail } from "@/lib/email/send";
 import { issueOpenEmail, publishedEmail, reminderEmail } from "@/lib/email/templates";
 import { formatDateTime, timeLeft } from "@/lib/format";
@@ -25,8 +26,6 @@ import type { ReactionKey } from "@/lib/types";
 // Yayımlanmış gazetede yorum yazılınca yanıtın sahibine ve aynı yerde yorum
 // yazmış olanlara da telefon bildirimi gider (bkz. notifyComment); bir yanıta
 // tepki gelince de yanıtın sahibine (bkz. notifyReaction).
-
-type EmailKind = "issue_open" | "reminder" | "published";
 
 const REMINDER_WINDOW_MS = 48 * 60 * 60 * 1000;
 const RECENT_PUBLISH_MS = 3 * 24 * 60 * 60 * 1000;
@@ -105,6 +104,9 @@ async function processIssue(admin: SupabaseClient, issue: IssueRow, summary: Not
   ]);
   const sent = new Set((logRes.data ?? []).map((row) => `${row.user_id}:${row.kind}`));
   const recipients = await withLocales(admin, (recipientsRes.data ?? []) as Omit<Recipient, "locale">[]);
+  const { data: choices, error: choicesError } = await admin.from("profiles").select("id, email_off").in("id", recipients.map((r) => r.user_id));
+  if (choicesError) throw choicesError;
+  skipTurnedOff(sent, (choices ?? []) as Array<{ id: string; email_off: string[] | null }>);
   const base = (person: Recipient) => {
     const t = translator(person.locale);
     return {

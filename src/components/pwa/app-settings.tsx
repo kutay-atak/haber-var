@@ -2,11 +2,12 @@
 
 import { LoaderCircle, Send } from "lucide-react";
 import { useState, useTransition, type ReactNode } from "react";
-import { setEmailOptIn } from "@/actions/profile";
+import { setEmailOff, setEmailOptIn } from "@/actions/profile";
 import { useT } from "@/components/i18n";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { EMAIL_KINDS, type EmailKind } from "@/lib/email/kinds";
 import { InstallSteps } from "./install-steps";
 import { usePush } from "./pwa";
 
@@ -24,11 +25,12 @@ function SettingRow({ title, hint, children }: { title: string; hint: string; ch
 }
 
 /** Profil sayfasında: ana ekrana ekleme ve bildirim ayarları (e-posta + bu cihaz). */
-export function AppSettings({ vapidKey, emailOptIn }: { vapidKey: string | null; emailOptIn: boolean }) {
+export function AppSettings({ vapidKey, emailOptIn, emailOff }: { vapidKey: string | null; emailOptIn: boolean; emailOff: string[] }) {
   const t = useT();
   const push = usePush(vapidKey);
   const { pwa } = push;
   const [emailOn, setEmailOn] = useState(emailOptIn);
+  const [off, setOff] = useState<EmailKind[]>(EMAIL_KINDS.filter((kind) => emailOff.includes(kind)));
   const [emailError, setEmailError] = useState<string | null>(null);
   const [savingEmail, startSaving] = useTransition();
 
@@ -43,6 +45,26 @@ export function AppSettings({ vapidKey, emailOptIn }: { vapidKey: string | null;
       }
     });
   }
+
+  function toggleKind(kind: EmailKind, on: boolean) {
+    const before = off;
+    const next = on ? off.filter((k) => k !== kind) : [...off, kind];
+    setOff(next);
+    setEmailError(null);
+    startSaving(async () => {
+      const { error } = await setEmailOff(next);
+      if (error) {
+        setOff(before);
+        setEmailError(error);
+      }
+    });
+  }
+
+  const kindLabels: Record<EmailKind, string> = {
+    issue_open: t("Yeni sayı başlayınca", "When a new issue starts"),
+    reminder: t("Son gün hatırlatması", "Last-day reminder"),
+    published: t("Gazete çıkınca", "When the newspaper is out"),
+  };
 
   return (
     <div className="space-y-6">
@@ -65,8 +87,8 @@ export function AppSettings({ vapidKey, emailOptIn }: { vapidKey: string | null;
         <SettingRow
           title={t("E-posta bildirimleri", "Email notifications")}
           hint={t(
-            "Yeni sayı başlayınca, son gün ve gazete çıkınca e-posta gelir.",
-            "An email when a new issue starts, on the last day and when the newspaper is out.",
+            "Hangilerinin geleceğini aşağıdan seçebilirsin.",
+            "Choose below which ones you get.",
           )}
         >
           <Switch
@@ -76,6 +98,18 @@ export function AppSettings({ vapidKey, emailOptIn }: { vapidKey: string | null;
             disabled={savingEmail}
           />
         </SettingRow>
+        {emailOn ? (
+          <ul className="space-y-3 border-l-2 border-line pl-4">
+            {EMAIL_KINDS.map((kind) => (
+              <li key={kind}>
+                <label className="flex cursor-pointer items-center justify-between gap-4 text-sm font-semibold">
+                  {kindLabels[kind]}
+                  <Switch checked={!off.includes(kind)} onChange={(on) => toggleKind(kind, on)} label={kindLabels[kind]} disabled={savingEmail} />
+                </label>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {emailError ? <Alert tone="error">{emailError}</Alert> : null}
 
         {vapidKey ? (
