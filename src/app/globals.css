@@ -704,7 +704,7 @@
     --color-sage-deep: #93cfae;
     --color-sage-ink: #b3e0c7;
     --color-sage-soft: #243b31;
-    --color-mustard: #8a6a2f;
+    --color-mustard: #7a5c26;
     --color-mustard-ink: #f0cd8c;
     --color-mustard-soft: #3e3424;
     --color-sky: #5f87a3;
@@ -759,7 +759,7 @@
 /* Açık yazının altında fosforlu sarı okunmaz. */
 .marker {
   @variant dark {
-    background-image: linear-gradient(transparent 58%, rgb(138 106 47 / 0.75) 58%, rgb(138 106 47 / 0.75) 88%, transparent 88%);
+    background-image: linear-gradient(transparent 58%, rgb(122 92 38 / 0.8) 58%, rgb(122 92 38 / 0.8) 88%, transparent 88%);
   }
 }
 
