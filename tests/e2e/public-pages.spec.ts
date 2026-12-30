@@ -120,31 +120,26 @@ test.describe("offline and install metadata", () => {
 });
 
 test.describe("dark mode", () => {
-  const background = (selector: string) => (el: Document | HTMLElement | SVGElement) => {
-    const node = (el as HTMLElement).ownerDocument.querySelector(selector)!;
-    return getComputedStyle(node).backgroundColor;
-  };
+  const background = (page: Page, selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).backgroundColor);
 
   test("follows the device, and the newspaper keeps its own paper", async ({ page }) => {
     await page.goto("/sablonlar");
-    const html = page.locator("html");
-    const [light, paper] = [await html.evaluate(background("body")), await html.evaluate(background(".np-root"))];
+    const [light, paper] = [await background(page, "body"), await background(page, ".np-root")];
     await page.emulateMedia({ colorScheme: "dark" });
-    expect(await html.evaluate(background("body"))).not.toBe(light);
-    expect(await html.evaluate(background(".np-root"))).toBe(paper);
+    expect(await background(page, "body")).not.toBe(light);
+    expect(await background(page, ".np-root")).toBe(paper);
   });
 
   test("a saved choice wins over the device, and print is always light", async ({ page, context, baseURL }) => {
     await context.addCookies([{ name: "hv-mode", value: "dark", url: baseURL! }]);
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto("/gizlilik");
-    const html = page.locator("html");
-    const dark = await html.evaluate(background("body"));
+    const dark = await background(page, "body");
     await page.emulateMedia({ media: "print" });
-    expect(await html.evaluate(background("body"))).toBe("rgb(255, 255, 255)");
+    expect(await background(page, "body")).toBe("rgb(255, 255, 255)");
     await context.addCookies([{ name: "hv-mode", value: "light", url: baseURL! }]);
     await page.emulateMedia({ media: "screen", colorScheme: "dark" });
     await page.reload();
-    expect(await html.evaluate(background("body"))).not.toBe(dark);
+    expect(await background(page, "body")).not.toBe(dark);
   });
 });

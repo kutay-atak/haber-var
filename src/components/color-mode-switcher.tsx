@@ -19,7 +19,7 @@ export function ColorModeSwitcher({ initial }: { initial: ColorMode }) {
 
   function choose(mode: ColorMode) {
     setCurrent(mode);
-    document.documentElement.dataset.mode = mode;
+    document.documentElement.setAttribute("data-mode", mode);
     startTransition(() => setColorMode(mode));
   }
 
