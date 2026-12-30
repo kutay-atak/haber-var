@@ -1,5 +1,6 @@
 import "server-only";
 import QRCode from "qrcode";
+import { getFormerMembers } from "@/lib/data/former-members";
 import { audioUrl, imageSrcSet, imageUrl, videoPosterUrl, videoUrl } from "@/lib/cloudinary-url";
 import type { NewsAnswer, NewsMedia, NewsPerson, NewspaperData, NewsQuestion, VoteResults } from "@/lib/newspaper";
 import { getLocale, getT } from "@/lib/i18n-server";
@@ -19,7 +20,6 @@ interface Row {
     body: string;
     user_id: string;
     updated_at: string;
-    profiles: PersonSummary | null;
     response_media: MediaRow[];
   }>;
 }
@@ -99,12 +99,10 @@ export async function getNewspaperData(
   const locale = await getLocale();
   const supabase = await createClient();
   const [questionsRes, votesRes, whoRes, participantsRes, membersRes] = await Promise.all([
-    // reactions tablosu yanıtlarla profiller arasında ikinci bir bağ kurduğu için
-    // yazarın profili, hangi yabancı anahtardan geleceği belirtilerek istenir.
     supabase
       .from("issue_questions")
       .select(
-        "id, position, question_text, kind, options, asked_by, responses ( id, body, user_id, updated_at, profiles!responses_user_id_fkey ( display_name, avatar_url ), response_media ( id, response_id, kind, public_id, width, height, duration_s, bytes, position ) )",
+        "id, position, question_text, kind, options, asked_by, responses ( id, body, user_id, updated_at, response_media ( id, response_id, kind, public_id, width, height, duration_s, bytes, position ) )",
       )
       .eq("issue_id", issue.id)
       .order("position"),
@@ -124,10 +122,19 @@ export async function getNewspaperData(
       avatarUrl: m.profiles?.avatar_url ?? null,
     });
   }
-  // Gruptan ayrılan biri de olsa yazdığı ya da oy aldığı gazetede yer alsın.
-  const person = (id: string): NewsPerson => people.get(id) ?? { id, name: t("Bir arkadaş", "A friend"), avatarUrl: null };
   const pollVotes = ((votesRes.data ?? []) as VoteRow[]).filter((v) => v.choice !== null);
   const whoCounts = (whoRes.data ?? []) as WhoCount[];
+  // Gruptan ayrılan biri de olsa yazdığı, sorduğu ya da oy aldığı gazetede adıyla yer alsın.
+  const inIssue = [
+    ...((questionsRes.data ?? []) as unknown as Row[]).flatMap((q) => [q.asked_by, ...(q.responses ?? []).map((r) => r.user_id)]),
+    ...pollVotes.map((v) => v.user_id),
+    ...whoCounts.map((c) => c.person_id),
+    ...((participantsRes.data ?? []) as string[]),
+  ];
+  for (const [id, p] of await getFormerMembers(inIssue.filter((id) => id && !people.has(id)))) {
+    people.set(id, { id, name: p.display_name, avatarUrl: p.avatar_url });
+  }
+  const person = (id: string): NewsPerson => people.get(id) ?? { id, name: t("Bir arkadaş", "A friend"), avatarUrl: null };
 
   const questions: NewsQuestion[] = await Promise.all(
     // Havuzdan gelen sorular (ve anket seçenekleri) okuyanın dilinde.
@@ -139,12 +146,7 @@ export async function getNewspaperData(
       const answers: NewsAnswer[] = await Promise.all(
         rows.map(async (r) => ({
           id: r.id,
-          // Gruptan ayrılan biri de olsa yazdığı gazetede adıyla kalsın.
-          author: people.get(r.user_id) ?? {
-            id: r.user_id,
-            name: r.profiles?.display_name ?? t("Bir arkadaş", "A friend"),
-            avatarUrl: r.profiles?.avatar_url ?? null,
-          },
+          author: person(r.user_id),
           body: r.body.trim(),
           media: await Promise.all([...(r.response_media ?? [])].sort((a, b) => a.position - b.position).map(toNewsMedia)),
         })),
@@ -229,6 +231,13 @@ export async function getSocialData(issueId: string, myId: string, isAdmin: bool
       .order("created_at"),
   ]);
 
+  // Gruptan ayrılanların profili RLS yüzünden boş gelir.
+  const former = await getFormerMembers(
+    ([...(reactionsRes.data ?? []), ...(commentsRes.data ?? [])] as unknown as Array<{ user_id: string; profiles: unknown }>)
+      .filter((row) => !row.profiles)
+      .map((row) => row.user_id),
+  );
+
   const names: Record<string, string> = {};
   const reactions: SocialData["reactions"] = {};
   for (const r of (reactionsRes.data ?? []) as unknown as Array<{
@@ -237,7 +246,7 @@ export async function getSocialData(issueId: string, myId: string, isAdmin: bool
     emoji: ReactionKey;
     profiles: { display_name: string } | null;
   }>) {
-    names[r.user_id] = r.profiles?.display_name ?? t("Bir arkadaş", "A friend");
+    names[r.user_id] = (r.profiles ?? former.get(r.user_id))?.display_name ?? t("Bir arkadaş", "A friend");
     const forResponse = (reactions[r.response_id] ??= {});
     (forResponse[r.emoji] ??= []).push(r.user_id);
   }
@@ -252,13 +261,14 @@ export async function getSocialData(issueId: string, myId: string, isAdmin: bool
     created_at: string;
     profiles: PersonSummary | null;
   }>) {
+    const profile = c.profiles ?? former.get(c.user_id);
     (comments[(c.response_id ?? c.issue_question_id)!] ??= []).push({
       id: c.id,
       userId: c.user_id,
       author: {
         id: c.user_id,
-        name: c.profiles?.display_name ?? t("Bir arkadaş", "A friend"),
-        avatarUrl: c.profiles?.avatar_url ?? null,
+        name: profile?.display_name ?? t("Bir arkadaş", "A friend"),
+        avatarUrl: profile?.avatar_url ?? null,
       },
       body: c.body,
       createdAt: c.created_at,
