@@ -83,7 +83,7 @@ export function MemberManager({
               {m.role === "admin" ? <Badge tone="sky">{t("Yönetici", "Admin")}</Badge> : null}
               {m.role === "editor" ? <Badge tone="sage">{t("Editör", "Editor")}</Badge> : null}
               {inactiveIds.includes(m.user_id) ? (
-                <Badge tone="neutral">{t("Son 3 sayıda yok", "Missed the last 3 issues")}</Badge>
+                <Badge tone="neutral">AFK</Badge>
               ) : null}
               <div className="flex items-center gap-1">
                 <select

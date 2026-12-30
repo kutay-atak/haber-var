@@ -423,7 +423,6 @@ export const FR: Record<string, string> = {
   "Something went wrong.": "Un problème est survenu.",
   "can suggest questions for the next issue (from the pool or their own). Admins still start the issue.": "peut proposer des questions pour le prochain numéro (de la banque ou les siennes). Ce sont toujours les administrateurs qui lancent le numéro.",
   "manages the group, issues and design.": "gère le groupe, les numéros et le design.",
-  "Missed the last 3 issues": "A manqué les 3 derniers numéros",
   "Role for {0}": "Rôle de {0}",
   "Member": "Membre",
   "Remove {0} from the group?": "Retirer {0} du groupe\u00a0?",

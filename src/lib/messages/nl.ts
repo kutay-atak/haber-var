@@ -423,7 +423,6 @@ export const NL: Record<string, string> = {
   "Something went wrong.": "Er ging iets mis.",
   "can suggest questions for the next issue (from the pool or their own). Admins still start the issue.": "kan vragen voorstellen voor de volgende editie (uit de vragenpot of eigen vragen). Beheerders starten de editie nog steeds.",
   "manages the group, issues and design.": "beheert de groep, de edities en het ontwerp.",
-  "Missed the last 3 issues": "Laatste 3 edities gemist",
   "Role for {0}": "Rol van {0}",
   "Member": "Lid",
   "Remove {0} from the group?": "{0} uit de groep verwijderen?",
