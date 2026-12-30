@@ -22,6 +22,10 @@ export default async function PrivacyPage() {
           "Your account: your name, email address and language. If you sign in with Google, only your name, email address and profile photo are taken from Google, and they're used only to set up your account.",
         ),
         t(
+          "Profil fotoğrafın: yüklersen grup arkadaşların görür. İstediğin zaman değiştirebilir ya da kaldırabilirsin; eskisi silinir.",
+          "Your profile photo: if you upload one, the people in your groups see it. You can change or remove it at any time; the old one is deleted.",
+        ),
+        t(
           "Paylaştıkların: yanıtların, fotoğrafların, videoların, ses kayıtların, oyların, tepkilerin ve yorumların.",
           "What you share: your answers, photos, videos, voice notes, votes, reactions and comments.",
         ),

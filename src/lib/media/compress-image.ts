@@ -1,7 +1,7 @@
 import { MEDIA_LIMITS } from "./limits";
 import { documentT } from "@/lib/i18n";
 
-// Fotoğrafı tarayıcıda küçültür: uzun kenar en fazla 1600 px, WebP (Safari'de JPEG).
+// Fotoğrafı tarayıcıda küçültür: uzun kenar en fazla 1600 px (ya da maxSide), WebP (Safari'de JPEG).
 // Yeniden çizim sırasında konum gibi EXIF bilgileri de silinir.
 
 export class MediaError extends Error {}
@@ -16,7 +16,7 @@ async function encode(canvas: HTMLCanvasElement, type: string, quality: number):
   return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
 }
 
-export async function compressImage(file: File): Promise<CompressedImage> {
+export async function compressImage(file: File, maxSide: number = MEDIA_LIMITS.imageMaxSide): Promise<CompressedImage> {
   if (!file.type.startsWith("image/")) throw new MediaError(documentT()("Bu bir fotoğraf dosyası değil.", "This isn't a photo file."));
 
   let bitmap: ImageBitmap;
@@ -31,7 +31,7 @@ export async function compressImage(file: File): Promise<CompressedImage> {
     );
   }
 
-  const scale = Math.min(1, MEDIA_LIMITS.imageMaxSide / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
   const width = Math.round(bitmap.width * scale);
   const height = Math.round(bitmap.height * scale);
 

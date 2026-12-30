@@ -797,4 +797,7 @@ export const NL: Record<string, string> = {
   "This is emailed to the person who makes Haber Var. Your name and email address are included so they can reply.": "Dit gaat per e-mail naar de maker van Haber Var. Je naam en e-mailadres worden meegestuurd, zodat je antwoord kunt krijgen.",
   "Share a suggestion or report a bug.": "Deel een idee of meld een fout.",
   "What you write in the feedback box is emailed to the person who makes Haber Var, with your name and email address; the app doesn't store it.": "Wat je in het feedbackvak schrijft, gaat met je naam en e-mailadres per e-mail naar de maker van Haber Var; de app bewaart het niet.",
+  "Change photo": "Foto wijzigen",
+  "Remove photo": "Foto verwijderen",
+  "Your profile photo: if you upload one, the people in your groups see it. You can change or remove it at any time; the old one is deleted.": "Je profielfoto: als je er een uploadt, zien de mensen in je groepen die. Je kunt hem altijd wijzigen of verwijderen; de oude wordt gewist.",
 };

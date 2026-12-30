@@ -797,4 +797,7 @@ export const FR: Record<string, string> = {
   "This is emailed to the person who makes Haber Var. Your name and email address are included so they can reply.": "Ton message est envoyé par e-mail à la personne qui développe Haber Var. Ton nom et ton adresse e-mail y sont joints pour qu'elle puisse te répondre.",
   "Share a suggestion or report a bug.": "Partage une suggestion ou signale un bug.",
   "What you write in the feedback box is emailed to the person who makes Haber Var, with your name and email address; the app doesn't store it.": "Ce que tu écris dans la zone d'avis est envoyé par e-mail à la personne qui développe Haber Var, avec ton nom et ton adresse e-mail\u00a0; l'application ne le conserve pas.",
+  "Change photo": "Changer la photo",
+  "Remove photo": "Retirer la photo",
+  "Your profile photo: if you upload one, the people in your groups see it. You can change or remove it at any time; the old one is deleted.": "Ta photo de profil\u00a0: si tu en ajoutes une, les membres de tes groupes la voient. Tu peux la changer ou la retirer à tout moment\u00a0; l'ancienne est supprimée.",
 };

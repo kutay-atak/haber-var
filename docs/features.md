@@ -139,6 +139,7 @@ Haber Var installs to the home screen like an app, for free and without the App 
 - **iPhone and iPad:** the app shows the three short steps (Safari → *Share* → *Add to Home Screen*).
 - Once installed, it opens full screen from its own icon, without the browser bar.
 - **Phone notifications** for new issues, the last-day reminder, the published newspaper, and comments or reactions on your answers (plus new comments on threads you've commented in). Reactions to the same answer are grouped into one notification. Tapping one opens that issue. Turn them on from the prompt on the groups page or from the profile page, which also has a *Send a test notification* button. On Android and computers they work right in the browser; on iPhone, Apple requires iOS 16.4 or later and the app opened from the home screen.
+- **Profile photo:** add, change or remove it on the profile page. It is shrunk in the browser (which also strips location data) and shown to the people in your groups; without one, your initials appear.
 - **Feedback:** a small box on the profile page emails a suggestion or bug report to the person who runs the app, with the writer's name and email address so they can reply. Limited to 5 a day per person and 50 a day in total.
 - With no connection, a friendly offline page replaces the browser's error screen.
 - On iPhone, the home-screen app keeps its own login, separate from Safari, so people log in once more there.

@@ -1,11 +1,11 @@
 import { LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { AvatarEditor } from "@/components/avatar-editor";
 import { FeedbackButton } from "@/components/feedback-button";
 import { ProfileForm } from "@/components/profile-form";
 import { AppSettings } from "@/components/pwa/app-settings";
 import { SignOutForm } from "@/components/pwa/sign-out-form";
-import { Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -28,13 +28,7 @@ export default async function ProfilePage() {
 
   return (
     <Container size="sm" className="space-y-6">
-      <div className="flex items-center gap-4">
-        <Avatar name={profile.display_name} src={profile.avatar_url} size="lg" />
-        <div>
-          <p className="font-hand text-2xl text-terracotta-deep">{t("Merhaba", "Hello")}</p>
-          <h1 className="text-4xl font-semibold">{profile.display_name}</h1>
-        </div>
-      </div>
+      <AvatarEditor name={profile.display_name} src={profile.avatar_url} />
       <Card>
         <ProfileForm profile={profile} email={user.email} />
       </Card>

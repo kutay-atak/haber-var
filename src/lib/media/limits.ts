@@ -11,6 +11,8 @@ export const MEDIA_LIMITS = {
   imageMaxBytes: 3 * 1024 * 1024,
   /** Fotoğrafın uzun kenarı en fazla bu kadar piksel olur. */
   imageMaxSide: 1600,
+  /** Profil fotoğrafının uzun kenarı. */
+  avatarMaxSide: 640,
 
   /** Videonun ilk 60 saniyesi kullanılır. */
   videoMaxSeconds: 60,
@@ -38,7 +40,7 @@ export const MEDIA_LIMITS = {
   videoQuotaCutoffPercent: 85,
 } as const;
 
-/** Cloudinary'de tüm dosyalar bu klasörün altında: haber-var/<grup>/<sayı>/<kişi>/<dosya> */
+/** Cloudinary'de tüm dosyalar bu klasörün altında: haber-var/<grup>/<sayı>/<kişi>/<dosya> (profil fotoğrafları: avatar.ts) */
 export const MEDIA_ROOT = "haber-var";
 
 export function mediaPrefix(groupId: string, issueId?: string, userId?: string): string {

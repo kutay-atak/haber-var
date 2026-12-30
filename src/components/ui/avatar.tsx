@@ -5,6 +5,7 @@ const SIZES = {
   sm: "size-9 text-xs",
   md: "size-11 text-sm",
   lg: "size-16 text-lg",
+  xl: "size-20 text-2xl",
 } as const;
 
 export function Avatar({
