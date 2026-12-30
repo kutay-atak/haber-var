@@ -71,15 +71,8 @@ export function FeedbackButton() {
                 required
                 disabled={pending}
                 aria-labelledby="feedback-title"
-                aria-describedby="feedback-hint"
                 placeholder={t("Bir öneri, bir hata, aklına gelen her şey…", "A suggestion, a bug, anything on your mind…")}
               />
-              <p id="feedback-hint" className="text-sm text-ink-soft">
-                {t(
-                  "Haber Var'ı yapan kişiye e-postayla gider. Yanıt verebilmesi için adın ve e-posta adresin de eklenir.",
-                  "This is emailed to the person who makes Haber Var. Your name and email address are included so they can reply.",
-                )}
-              </p>
               {error ? <Alert tone="error">{error}</Alert> : null}
             </>
           )}

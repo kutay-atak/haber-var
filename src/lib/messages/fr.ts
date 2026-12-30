@@ -794,7 +794,6 @@ export const FR: Record<string, string> = {
   "Feedback": "Ton avis",
   "Sent, thank you!": "Envoyé, merci\u00a0!",
   "A suggestion, a bug, anything on your mind…": "Une suggestion, un bug, tout ce qui te passe par la tête…",
-  "This is emailed to the person who makes Haber Var. Your name and email address are included so they can reply.": "Ton message est envoyé par e-mail à la personne qui développe Haber Var. Ton nom et ton adresse e-mail y sont joints pour qu'elle puisse te répondre.",
   "Share a suggestion or report a bug.": "Partage une suggestion ou signale un bug.",
   "What you write in the feedback box is emailed to the person who makes Haber Var, with your name and email address; the app doesn't store it.": "Ce que tu écris dans la zone d'avis est envoyé par e-mail à la personne qui développe Haber Var, avec ton nom et ton adresse e-mail\u00a0; l'application ne le conserve pas.",
   "Change photo": "Changer la photo",
